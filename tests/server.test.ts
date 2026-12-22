@@ -120,6 +120,34 @@ describe("server security and API guards", () => {
         body: JSON.stringify({ runId: "demo" }),
       });
       expect(notifyUnset.status).toBe(400);
+
+      const { mkdirSync } = await import("node:fs");
+      mkdirSync(join(tmp, "dist"), { recursive: true });
+      mkdirSync(join(tmp, "runs", "valid-run"), { recursive: true });
+      writeFileSync(join(tmp, "dist", "index.html"), "<html>ok</html>");
+      writeFileSync(join(tmp, "dist", "logo.svg"), "<svg></svg>");
+      writeFileSync(join(tmp, "runs", "valid-run", "ledger.json"), JSON.stringify({
+        runId: "valid-run",
+        generatedAt: new Date().toISOString(),
+        repoName: "demo",
+      }));
+      writeFileSync(join(tmp, "runs", "valid-run.jsonl"), JSON.stringify({ ts: "2026-12-23T00:00:00Z", runId: "valid-run", step: "s", status: "completed", detail: "ok" }) + "\n");
+
+      expect((await invoke(cfg, { url: "/logo.svg" })).status).toBe(200);
+      expect((await invoke(cfg, { url: "/api/ledgers/valid-run" })).status).toBe(200);
+      expect((await invoke(cfg, { url: "/api/runs/valid-run/events" })).status).toBe(200);
+      expect((await invoke(cfg, { url: "/api/ledgers" })).body).toContain("valid-run");
+      expect((await invoke(cfg, { url: "/api/runs" })).body).toContain("valid-run");
+
+      const oversized = await invoke(cfg, {
+        method: "POST",
+        url: "/api/scan",
+        origin: "http://127.0.0.1:4042",
+        secFetchSite: "same-origin",
+        contentType: "application/json",
+        body: "x".repeat(20_000),
+      });
+      expect(oversized.status).toBe(413);
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }

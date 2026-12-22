@@ -113,7 +113,9 @@ export function clampMaxMutants(raw: unknown): number {
 }
 
 export function isLoopbackAddress(addr: string | undefined): boolean {
-  return addr === "127.0.0.1" || addr === "::1" || addr === "::ffff:127.0.0.1";
+  if (!addr) return false;
+  const normalized = addr.startsWith("::ffff:") ? addr.slice(7) : addr;
+  return normalized === "127.0.0.1" || normalized === "::1";
 }
 
 function defaultCloneEnv(): NodeJS.ProcessEnv {

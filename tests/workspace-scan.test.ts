@@ -144,4 +144,31 @@ describe("workspace scan manager", () => {
       rmSync(tmp, { recursive: true, force: true });
     }
   });
+
+  it("rejects invalid webhook eagerly and records clone failures safely", async () => {
+    const tmp = mkdtempSync(join(tmpdir(), "glassjaw-wsfail-"));
+    try {
+      const badWebhook = new WorkspaceScanManager({
+        runsDir: join(tmp, "runs"),
+        stateDir: join(tmp, "state"),
+        configuredWebhookUrl: "http://not-https.example.com/hook",
+      });
+      expect(() => badWebhook.start({ repoInput: "https://github.com/unjs/defu", maxMutants: 5 })).toThrow();
+
+      const failing = new WorkspaceScanManager({
+        runsDir: join(tmp, "runs"),
+        stateDir: join(tmp, "state"),
+        allowRemoteClone: true,
+        cloneImpl: async () => {
+          throw new Error("clone denied");
+        },
+      });
+      const job = failing.start({ repoInput: "https://github.com/unjs/defu", maxMutants: 5 });
+      await new Promise((r) => setTimeout(r, 40));
+      expect(failing.get(job.id)?.status).toBe("failed");
+      expect(failing.get(job.id)?.error).toContain("clone denied");
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
 });

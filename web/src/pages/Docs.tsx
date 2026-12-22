@@ -35,15 +35,17 @@ function CodePanel({ title, lang, code }: { title: string; lang: string; code: s
   }, []);
 
   const handleCopy = () => {
-    const p = navigator.clipboard?.writeText(code);
-    if (!p) return;
-    p.then(() => {
-      setCopied(true);
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-      timerRef.current = window.setTimeout(() => setCopied(false), 1600);
-    }).catch(() => {
-      setCopied(false);
-    });
+    if (typeof navigator === "undefined" || typeof navigator.clipboard?.writeText !== "function") return;
+    navigator.clipboard
+      .writeText(code)
+      .then(() => {
+        setCopied(true);
+        if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+        timerRef.current = window.setTimeout(() => setCopied(false), 1600);
+      })
+      .catch(() => {
+        setCopied(false);
+      });
   };
 
   return (
