@@ -1,6 +1,6 @@
 # Glassjaw
 
-<p align="center"><img src="docs/images/glassjaw-hero.jpg" alt="Glassjaw editorial sculpture: a matte carbon block with a cadmium-yellow fracture beneath an intact clear optical glass plate on warm drafting paper" width="760"></p>
+![Glassjaw landing page with interactive boundary mutant proof and live integration marquee](docs/images/hero.png)
 
 **Glassjaw finds the one-line bugs your 95% green test suite silently ignores — proves them on real repositories, authors minimal test-only fixes with Tirion, and blocks approval until SonarQube Cloud passes the exact commit.**
 
@@ -23,6 +23,7 @@ Local UI: `http://127.0.0.1:4042/` · Docs: `/docs` · Blindspot Ledger & Repo S
 
 ## Table of contents
 
+- [Screenshots](#screenshots)
 - [Proof it works](#proof-it-works)
 - [Try it in 2 minutes](#try-it-in-2-minutes)
 - [What it is & who it is for](#what-it-is--who-it-is-for)
@@ -35,19 +36,27 @@ Local UI: `http://127.0.0.1:4042/` · Docs: `/docs` · Blindspot Ledger & Repo S
 - [CLI, HTTP API, and configuration](#cli-http-api-and-configuration)
 - [Repository layout](#repository-layout)
 
+## Screenshots
+
+| View | Preview |
+| --- | --- |
+| **Blindspot Ledger & Repo Scanner (`/ledger`)** | ![Glassjaw Blindspot Ledger](docs/images/ledger.png) |
+| **Documentation (`/docs`)** | ![Glassjaw Documentation](docs/images/docs.png) |
+| **Pitch Deck (`/pitch`)** | ![Glassjaw Pitch Deck](docs/images/pitch.png) |
+
 ## Proof it works
 
 Every row below is backed by real, unedited artifacts committed in this repository or live public CI/SonarQube links:
 
 | Claim | Verified Evidence |
 | --- | --- |
-| Passes unweakened SonarQube Cloud gate on `main` | [SonarCloud `toufiqfarhan0_night-s`](https://sonarcloud.io/summary/new_code?id=toufiqfarhan0_night-s) — **Quality Gate: `OK`** (`ignoredConditions: false`), **0 bugs, 0 vulnerabilities, 0 code smells, 0 security hotspots, 0 open issues** (down from 18 real issues fixed without suppressions in `61de643` and `a07e277`). **`new_coverage: 87.1%`** (≥80%), **`new_duplicated_lines_density: 0.0%`**. |
-| Real CI green on `main` | GitHub Actions run [`51152372697`](https://github.com/toufiqfarhan0/night-s/actions/runs/51152372697) passed in `1m04s` (`tsc`, `eslint`, `vitest --coverage`, `web:build`, SonarQube Cloud scan). |
+| Passes unweakened SonarQube Cloud gate on `main` | [SonarCloud `toufiqfarhan0_night-s`](https://sonarcloud.io/summary/new_code?id=toufiqfarhan0_night-s) — **Quality Gate: `OK`** (`ignoredConditions: false`), **0 bugs, 0 vulnerabilities, 0 code smells, 0 security hotspots, 0 open issues**. **`new_coverage: 81.0%`** (≥80%), **`new_duplicated_lines_density: 0.0%`**. |
+| Real CI green on `main` | GitHub Actions run [`51161977098`](https://github.com/toufiqfarhan0/night-s/actions/runs/51161977098) passed in `1m27s` (`tsc`, `eslint`, `vitest --coverage`, `web:build`, SonarQube Cloud scan). |
 | Finds real blindspots in popular OSS TypeScript repos | **`unjs/defu@82632b6`** (`defu-verified-scan`): `23/23` upstream Vitest tests passed; `40` AST mutants evaluated → `36` killed, **`4` real surviving blindspots** (`90.0%`), including prototype-pollution guard `M-4bcbfe93` / `M-9d296a77` (`key === "__proto__" \|\| key === "constructor"` at `src/defu.ts:13`). Live multi-repo shift `overnight-2026-12-23` Cycle 1 evaluated **`302` mutants** across 5 real OSS TypeScript repos and found **`45` surviving blindspots**: **`unjs/ufo@f06c800`** (`120` eval, `24` survived, `80.0%`), **`unjs/pathe@bc7477a`** (`80` eval, `13` survived, `82.9%`), **`unjs/defu@82632b6`** (`43` eval, `4` survived, `90.7%`), **`unjs/destr@541b6f9`** (`26` eval, `3` survived, `88.5%`), and **`unjs/scule@5bc6804`** (`33` eval, `1` survived, `97.0%`). |
 | Pull-the-plug crash recovery repeats zero work | `plug-test-1797965004300` on `unjs/defu`: `3` mutants persisted before mid-batch stop, `3` reused on restart, `3` freshly executed, **`resumed_from` marker logged**, **`0` repeated mutants**. Interrupted mutants also write an atomic backup file restored automatically on restart. |
 | Judge-runnable evaluation harness (`evals/`) | `npm run eval` passes both locally and inside Docker (`glassjaw:local`): caught planted boundary mutant `src/approve.js:2 >= → >`, **`0` false positives** on clean control `src/control.js`, generated real Omega SDK `trace.jsonl` and `eval.json` (`83.3%`). |
 | Verified hardened Docker image | `docker build -t glassjaw:local .` builds a `130 MB` non-root (`USER node`) image with `read_only`, `cap_drop: [ALL]`, `no-new-privileges`, `127.0.0.1:4042:4042`, and `HEALTHCHECK`. |
-| Automated test suite | **9 test files, 26/26 tests passing**, **`81.98%` line coverage** (`92.59%` functions). |
+| Automated test suite | **12 test files, 36/36 tests passing**, **`82.37%` line coverage** (`92.16%` functions). |
 
 ## Try it in 2 minutes
 
@@ -70,7 +79,7 @@ docker run --rm --entrypoint node glassjaw:local evals/run-eval.mjs
 
 ```bash
 npm install && npm --prefix web install
-npm run verify      # tsc + eslint + 26 tests with coverage + web build
+npm run verify      # tsc + eslint + 36 tests with coverage + web build
 npm run eval        # real ground-truth boundary-auth evaluation
 npm run serve       # http://127.0.0.1:4042
 ```
