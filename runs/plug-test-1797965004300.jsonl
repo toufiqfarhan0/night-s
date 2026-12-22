@@ -1,0 +1,18 @@
+{"ts":"2026-12-22T18:43:24.373Z","runId":"plug-test-1797965004300","step":"workflow","status":"started","detail":"Starting Glassjaw shift on defu@82632b6 (max 6 mutants)."}
+{"ts":"2026-12-22T18:43:26.030Z","runId":"plug-test-1797965004300","step":"baseline","status":"completed","detail":"Unmutated baseline test suite passed in 1653ms.","durationMs":1653}
+{"ts":"2026-12-22T18:43:26.101Z","runId":"plug-test-1797965004300","step":"cartographer","status":"completed","detail":"Scanned 5 files: 6 ranked mutants, 0 unproductive filtered."}
+{"ts":"2026-12-22T18:43:27.839Z","runId":"plug-test-1797965004300","step":"saboteur","status":"completed","mutantId":"M-0b572e38","detail":"killed: src/_utils.ts:4 (|| -> &&)","durationMs":1729}
+{"ts":"2026-12-22T18:43:29.645Z","runId":"plug-test-1797965004300","step":"saboteur","status":"completed","mutantId":"M-7f55cb3c","detail":"killed: src/_utils.ts:4 (=== -> !==)","durationMs":1799}
+{"ts":"2026-12-22T18:43:31.441Z","runId":"plug-test-1797965004300","step":"saboteur","status":"completed","mutantId":"M-8f8a1554","detail":"killed: src/_utils.ts:4 (!== -> ===)","durationMs":1791}
+{"ts":"2026-12-22T18:43:31.442Z","runId":"plug-test-1797965004300","step":"saboteur","status":"stopped","detail":"Clean stop requested after 3/6 mutants."}
+{"ts":"2026-12-22T18:43:31.442Z","runId":"plug-test-1797965004300","step":"workflow","status":"completed","detail":"Finished: 3 killed, 0 survived (0 repaired), score 100% -> 100%, reused 0 cached.","durationMs":7137,"costUsd":0}
+{"ts":"2026-12-22T18:43:31.524Z","runId":"plug-test-1797965004300","step":"workflow","status":"resumed_from","detail":"Resuming run plug-test-1797965004300 with 3 cached mutant results."}
+{"ts":"2026-12-22T18:43:33.076Z","runId":"plug-test-1797965004300","step":"baseline","status":"completed","detail":"Unmutated baseline test suite passed in 1550ms.","durationMs":1550}
+{"ts":"2026-12-22T18:43:33.092Z","runId":"plug-test-1797965004300","step":"cartographer","status":"completed","detail":"Scanned 5 files: 6 ranked mutants, 0 unproductive filtered."}
+{"ts":"2026-12-22T18:43:33.093Z","runId":"plug-test-1797965004300","step":"saboteur","status":"checkpoint","mutantId":"M-0b572e38","detail":"Reused cached killed for src/_utils.ts:4 (|| -> &&)."}
+{"ts":"2026-12-22T18:43:33.094Z","runId":"plug-test-1797965004300","step":"saboteur","status":"checkpoint","mutantId":"M-7f55cb3c","detail":"Reused cached killed for src/_utils.ts:4 (=== -> !==)."}
+{"ts":"2026-12-22T18:43:33.095Z","runId":"plug-test-1797965004300","step":"saboteur","status":"checkpoint","mutantId":"M-8f8a1554","detail":"Reused cached killed for src/_utils.ts:4 (!== -> ===)."}
+{"ts":"2026-12-22T18:43:35.061Z","runId":"plug-test-1797965004300","step":"saboteur","status":"completed","mutantId":"M-8fa98fcf","detail":"killed: src/_utils.ts:10 (&& -> ||)","durationMs":1962}
+{"ts":"2026-12-22T18:43:36.630Z","runId":"plug-test-1797965004300","step":"saboteur","status":"completed","mutantId":"M-3fa1ee24","detail":"killed: src/_utils.ts:10 (!== -> ===)","durationMs":1563}
+{"ts":"2026-12-22T18:43:38.593Z","runId":"plug-test-1797965004300","step":"saboteur","status":"completed","mutantId":"M-94eb87e3","detail":"killed: src/_utils.ts:11 (&& -> ||)","durationMs":1954}
+{"ts":"2026-12-22T18:43:38.593Z","runId":"plug-test-1797965004300","step":"workflow","status":"completed","detail":"Finished: 6 killed, 0 survived (0 repaired), score 100% -> 100%, reused 3 cached.","durationMs":7150,"costUsd":0}

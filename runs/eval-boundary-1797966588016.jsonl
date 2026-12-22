@@ -1,0 +1,10 @@
+{"ts":"2026-12-22T19:10:00.816Z","runId":"eval-boundary-1797966588016","step":"workflow","status":"started","detail":"Starting Glassjaw Omega workflow on boundary-auth@uncommi (max 20 mutants)."}
+{"ts":"2026-12-22T19:10:04.334Z","runId":"eval-boundary-1797966588016","step":"baseline","status":"completed","detail":"Unmutated baseline test suite passed in 3233ms.","durationMs":3233}
+{"ts":"2026-12-22T19:10:04.947Z","runId":"eval-boundary-1797966588016","step":"cartographer","status":"completed","detail":"Scanned 2 files: 6 ranked mutants, 0 unproductive filtered."}
+{"ts":"2026-12-22T19:10:07.306Z","runId":"eval-boundary-1797966588016","step":"saboteur","status":"completed","mutantId":"M-c2b12a60","detail":"survived: src/approve.js:2 (>= -> >)","durationMs":2294}
+{"ts":"2026-12-22T19:10:09.869Z","runId":"eval-boundary-1797966588016","step":"saboteur","status":"completed","mutantId":"M-a69f9bd8","detail":"killed: src/control.js:2 (>= -> >)","durationMs":2542}
+{"ts":"2026-12-22T19:10:12.774Z","runId":"eval-boundary-1797966588016","step":"saboteur","status":"completed","mutantId":"M-80e7d0c5","detail":"killed: src/approve.js:2 (total >= limit -> false)","durationMs":2884}
+{"ts":"2026-12-22T19:10:16.152Z","runId":"eval-boundary-1797966588016","step":"saboteur","status":"completed","mutantId":"M-0ab42ab3","detail":"killed: src/control.js:2 (value >= 0 -> false)","durationMs":3362}
+{"ts":"2026-12-22T19:10:18.908Z","runId":"eval-boundary-1797966588016","step":"saboteur","status":"completed","mutantId":"M-2d0a5a40","detail":"killed: src/control.js:2 (true -> false)","durationMs":2739}
+{"ts":"2026-12-22T19:10:21.421Z","runId":"eval-boundary-1797966588016","step":"saboteur","status":"completed","mutantId":"M-0b594e61","detail":"killed: src/control.js:3 (false -> true)","durationMs":2494}
+{"ts":"2026-12-22T19:10:21.734Z","runId":"eval-boundary-1797966588016","step":"workflow","status":"completed","detail":"Finished Omega run workflow_run_87e8e79b-6e0e-4e37-b6ee-a4d188245ac4: 5 killed, 1 survived (0 repaired), score 83.3% -> 83.3%, reused 0 cached.","durationMs":21295,"costUsd":0}

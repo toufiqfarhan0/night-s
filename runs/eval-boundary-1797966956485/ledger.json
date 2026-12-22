@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "runId": "eval-boundary-1797966956485",
+  "generatedAt": "2026-12-22T19:16:10.586Z",
+  "repoName": "boundary-auth",
+  "repoPath": "C:/Users/toufi/Desktop/night-s/evals/fixtures/boundary-auth",
+  "commitSha": "uncommitted",
+  "startedAt": "2026-12-22T19:16:02.558Z",
+  "endedAt": "2026-12-22T19:16:10.586Z",
+  "durationSeconds": 8.03,
+  "resumedCount": 0,
+  "repeatedMutants": 0,
+  "filesScanned": 2,
+  "mutantsGenerated": 6,
+  "mutantsFiltered": 0,
+  "filteredByReason": {},
+  "mutantsEvaluated": 6,
+  "killedCount": 5,
+  "survivedCount": 1,
+  "timeoutCount": 0,
+  "compileErrorCount": 0,
+  "repairedCount": 0,
+  "refusedCount": 0,
+  "equivalentCount": 0,
+  "mutationScoreBefore": 83.3,
+  "mutationScoreAfter": 83.3,
+  "totalCostUsd": 0,
+  "survivors": [
+    {
+      "mutant": {
+        "id": "M-c2b12a60",
+        "key": "c2b12a6081f46ef485ef92b7",
+        "repoPath": "C:/Users/toufi/Desktop/night-s/evals/fixtures/boundary-auth",
+        "commitSha": "uncommitted",
+        "filePath": "src/approve.js",
+        "line": 2,
+        "column": 13,
+        "start": 55,
+        "end": 57,
+        "operator": "EqualityOperator",
+        "original": ">=",
+        "replacement": ">",
+        "contextSnippet": "1: export function canApprove(total, limit) {\n2:   if (total >= limit) return \"REVIEW\";\n3:   return \"ALLOW\";",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "c2b12a6081f46ef485ef92b7",
+        "status": "survived",
+        "durationMs": 1084,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T19:16:05.461Z",
+        "reused": false
+      },
+      "impactSummary": "Boundary flip >= to > in src/approve.js:2 slipped past every test."
+    }
+  ],
+  "whatWentWrong": [],
+  "sonarProjectKey": "toufiqfarhan0_night-s"
+}
