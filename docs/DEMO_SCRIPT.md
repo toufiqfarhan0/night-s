@@ -1,52 +1,70 @@
-# Glassjaw — 2:59 Demo Video Script
+# Glassjaw — 2:55 Demo Video Script (Night Shift 2026)
 
-**Target runtime:** `2:55 – 2:59` (strictly under the 3:00 Night Shift limit, no rushed cuts)  
-**Format:** Clean screen recording + voiceover + real terminals + real repo + live pull-the-plug test + Blindspot Ledger.  
-**Rule check:** Show **only real runs and real logs** — never stage fake mutants or fake SonarQube statuses.
+**Target runtime:** `2:49 – 2:59` (strictly under the `3:00` Night Shift limit; **`~435` spoken words** at ~150 WPM ≈ **`2:55`**)  
+**Style:** Direct, conversational, concrete-numbers storytelling — no fluff, no fake stats, no staged screens.  
+**Pre-recording requirement:** Complete `tirion auth login --setup` and run at least one live Tirion repair session (`npm run run -- --repo C:\Users\toufi\Desktop\glassjaw-targets\defu --max-mutants 45`) so the Armorer clip shows a real Tirion edit — and wait for `overnight-2026-12-23` to finish (~6.2h) before flashing the final timestamp span.
 
 ---
 
 ## Timed Shot List & Voiceover
 
-### `0:00 – 0:18` · Hook & Real Problem
-- **On screen:** Glassjaw landing page (`/`) — interactive hero snippet showing `total >= limit` with `100%` coverage and `PASS`. At `0:11`, click **"Inject > bug"** so `>=` flips to `>` highlighted in yellow while line coverage stays `100%` and tests read `PASS (blindspot)`.
+### `0:00 – 0:22` · Hook & Real Problem (`~54 words`)
+- **On screen:** Glassjaw landing page (`http://127.0.0.1:4042/`) — `total >= limit`, `100%` line coverage, `PASS`. Click **Inject > bug** at `0:09` so `>` turns cadmium yellow while coverage stays `100%` and tests read `PASS (blindspot)`.
 - **Voiceover:**  
-  *"Hi, I'm Toufiq, a software developer building for Night Shift. Your CI says 100% covered — until someone flips a single `>=` to `>` and every test stays completely green. Line coverage only tells you a line ran, never that anyone actually checked it. Thousands of teams skip mutation testing in PR CI because running a suite against hundreds of mutants takes hours."*
+  *"Hi, I'm Toufiq, and this is Glassjaw for Night Shift. Your CI says one hundred percent covered — until someone flips a single greater-than-or-equal sign to greater-than, and every single test stays green. Line coverage only tells you a line ran. It never tells you any assertion checked the behavior."*
 
-### `0:18 – 0:42` · Research Proof & Why Overnight
-- **On screen:** Smooth scroll to the stat strip (`85%` Google Research Mutagenesis noise finding, `25–30%` surviving mutants in high-coverage suites, `0` prod files editable) — then switch to `/pitch` Slide 03–04 for 3 seconds.
+### `0:22 – 0:46` · Why Existing Tools Fail & Research Proof (`~60 words`)
+- **On screen:** Scroll smoothly to the stat strip (`85%` Google Mutagenesis noise, `25–30%` surviving mutants in high-coverage suites, `0` prod edits), then cut briefly to `/pitch` Slide 03.
 - **Voiceover:**  
-  *"That's why we built Glassjaw. Google's Mutagenesis research showed 85% of raw mutants are unproductive noise without filtering, while industry audits still find 25 to 30% surviving mutants in high-coverage code. An overnight shift is the only time you can afford to hunt them properly — and trust the result when you wake up."*
+  *"The strongest test-quality check is mutation testing: inject real one-line bugs and prove your suite catches them. Teams skip it in PR CI because running hundreds of mutants takes hours. Google's Mutagenesis research showed eighty-five percent of raw mutants are noise without filtering, while high-coverage suites still leave twenty to fifty percent surviving. Overnight is the only window that works."*
 
-### `0:42 – 1:10` · Tirion Building & SonarQube Cloud on `main`
-- **On screen:** Terminal showing Tirion session (`tirion`), `git log` / `sonar-project.properties`, and the live SonarQube Cloud dashboard showing the unweakened quality gate **Passed** on `main` of `toufiqfarhan0/night-s`.
+### `0:46 – 1:18` · Real Results on Five Open-Source TypeScript Repos (`~78 words`)
+- **On screen:** Scroll to the dark **Live recorded evidence** table on `/` showing real persisted runs (`ufo`: 120/24, `pathe`: 80/13, `defu`: 43/4, `destr`: 26/3, `scule`: 33/1). Click `defu` into `/ledger` and select `M-4bcbfe93` (`src/defu.ts:13`).
 - **Voiceover:**  
-  *"Here's how we built and wired Glassjaw. Using Tirion alongside our verification suite, we enforced strict TypeScript, ESLint, and coverage checks pushed through SonarQube Cloud's default quality gate on `main` — never weakened, never suppressed."*
+  *"So we pointed Glassjaw at five real open-source TypeScript libraries — ufo, pathe, defu, destr, and scule. Across three hundred and two mutants evaluated in Cycle 1, every upstream test suite was green, yet forty-five one-line bugs slipped right through. Look at defu, line thirteen: flipping the double-pipe inside the prototype-pollution guard to double-ampersand still passes all twenty-three upstream Vitest tests. No coverage dashboard flags that."*
 
-### `1:10 – 1:52` · The 4-Agent Crew in Action (Omega × Tirion × SonarQube)
-- **On screen:** Show the 4-role architecture on `/` (`Cartographer` → `Saboteur` → `Armorer` → `Gatekeeper`), then cut to live terminal / `/ledger` showing the **real verified `unjs/defu@82632b6` scan**: 40 mutants evaluated, 36 killed, and **4 real surviving blindspots** — zooming in on `M-4bcbfe93` (`src/defu.ts:13`, where flipping `key === "__proto__" || key === "constructor"` to `&&`, or disabling the guard entirely in `M-9d296a77`, still passes all 23/23 upstream tests!). Then show Armorer dispatching headless Tirion (`--prompt @brief`) and Gatekeeper checking read-only prod code + 3/3 kill verification + exact full-SHA SonarQube gate.
+### `1:18 – 1:54` · Tirion, Omega & SonarQube Working Together (`~90 words`)
+- **On screen:** Show the 4-role pipeline on `/`, then `/docs` (**Four-Agent Pipeline**), then a real terminal showing headless Tirion (`tirion --prompt @brief`), `sonarcloud.io` showing `toufiqfarhan0_night-s` Quality Gate **OK** (`0` open issues, `0` hotspots, `80.9%` new coverage, `0.0%` duplication), and `git log` showing real commits.
 - **Voiceover:**  
-  *"When the shift starts on Omega, four roles take over. Cartographer parses the TypeScript AST, strips logging, error-message, and type-only noise, and weights modules with SonarQube complexity and hotspot data. Saboteur injects mutants one by one with process-tree timeouts to prove real survivors. Armorer delegates each survivor to headless Tirion inside an isolated worktree — cost-capped, secrets scrubbed, and effect-journaled. Finally, Gatekeeper enforces strictly read-only production files, blocks skips or `NOSONAR`, verifies 3-for-3 mutant kills, and refuses approval unless SonarQube Cloud passes that exact commit SHA."*
+  *"Glassjaw runs on Omega with four isolated roles. Cartographer parses the TypeScript AST, strips logging and type-only noise, and weights modules with SonarQube risk. Saboteur runs each mutant with process-tree timeouts and checkpoints every keyed result. Armorer hands proven blindspots to headless Tirion in an isolated worktree — cost-capped, secret-scrubbed, and recalling equivalent mutants via Omega Memory. Gatekeeper rejects any edit to production files, blocks skips or NOSONAR, checks three-for-three kill proof, and blocks approval until SonarQube Cloud passes that exact full commit SHA — just like our own main branch, green with zero open issues."*
 
-### `1:52 – 2:26` · Live Pull-the-Plug Test
-- **On screen:** Terminal running `npm run plug-test -- --repo <target-path> --max-mutants 6`. Highlight Phase 1 saving 3 mutants, abrupt stop mid-batch, Phase 2 restarting the exact `runId`, and the printed verdict (`Resumed marker logged: true`, `Reused on restart: 3`, `0 repeated`). Cut briefly to `/runs` showing the green `resumed_from` row in the append-only JSONL stream.
+### `1:54 – 2:24` · Live Pull-the-Plug Crash Recovery (`~76 words`)
+- **On screen:** Terminal running `npm run plug-test -- --repo C:\Users\toufi\Desktop\glassjaw-targets\defu --max-mutants 6`. Highlight Phase 1 checkpointing `3` mutants, abrupt mid-batch stop, Phase 2 restarting the exact `runId`, verdict `Resumed marker logged: true`, `Reused on restart: 3`, `0` repeated. Flash `/runs` showing the green `resumed_from` row.
 - **Voiceover:**  
-  *"Now the pull-the-plug test. We start a real mutant batch, kill it halfway through, and restart the exact same run. Because every mutant is keyed by repo, commit SHA, file, line, operator, and replacement — and Windows/POSIX process-tree kills clear zombie test workers — Glassjaw picks up right where it stopped, reuses every checkpointed result, repeats zero finished mutants, and never pays for a duplicate Tirion call."*
+  *"Now the pull-the-plug test. We start a real six-mutant batch, cut it halfway through, and restart the exact same run. Because every mutant is keyed by repo, commit SHA, file, line, operator, and replacement — and interrupted files restore automatically from atomic backups — Glassjaw picks up right where it stopped, reuses every checkpointed result, repeats zero finished mutants, and in our overnight loop Cycles 2 and 3 finished all five repos in three to nine seconds each."*
 
-### `2:26 – 2:52` · The 6-Hour Log & Blindspot Ledger Morning Report
-- **On screen:** Open `/ledger` (Blindspot Ledger) showing real overnight run artifacts: mutation score delta, surviving mutants table, click a mutant row to open the diff inspector, scroll to **What Went Wrong & Honest Notes** (equivalent mutants, timeouts, refused patches, tool errors), and briefly flash the timestamped 6+ hour `runs/*.jsonl` file line count and first/last timestamps.
+### `2:24 – 2:49` · Morning Handover & Workspace Scanner (`~60 words`)
+- **On screen:** `/ledger` showing full-width table, mutant inspector, **What Went Wrong & Honest Notes**, click **Scan a Repo** briefly to show pasting any local repo path works directly, and flash the timestamped `runs/overnight-2026-12-23.jsonl` span.
 - **Voiceover:**  
-  *"After 6 consecutive hours unattended, you wake up to the Blindspot Ledger. It shows the mutation score delta, the exact one-line bug that slipped past green CI, and every surviving mutant ready for review. Just as important, the What Went Wrong section honestly flags equivalent mutants, timeouts, and any rejected Tirion patches — nothing hidden, nothing auto-merged."*
+  *"After six consecutive hours unattended, you wake up to the Blindspot Ledger: mutation score deltas, exact one-line diffs, and honest What Went Wrong notes covering timeouts, equivalent skips, and anything that failed. Nothing auto-merges, and you can paste any local TypeScript repo right inside the workspace or trigger optional Slack and Discord handovers at dawn."*
 
-### `2:52 – 2:59` · Close
+### `2:49 – 2:56` · Close (`~20 words`)
 - **On screen:** `/pitch` final slide (`GLASSJAW` — `github.com/toufiqfarhan0/night-s`).
 - **Voiceover:**  
-  *"Find the glass jaw before production does. Omega runs the shift, Tirion authors the tests, and SonarQube gates every commit. That's Glassjaw — thank you."*
+  *"Find the glass jaw before production does. Omega runs the shift, Tirion writes the tests, SonarQube gates every commit. Thank you."*
+
+---
+
+## Pure Spoken Teleprompter Script (`~438 words` · target **`2:55`**)
+
+> Hi, I'm Toufiq, and this is Glassjaw for Night Shift. Your CI says one hundred percent covered — until someone flips a single greater-than-or-equal sign to greater-than, and every single test stays green. Line coverage only tells you a line ran. It never tells you any assertion checked the behavior.
+>
+> The strongest test-quality check is mutation testing: inject real one-line bugs and prove your suite catches them. Teams skip it in PR CI because running hundreds of mutants takes hours. Google's Mutagenesis research showed eighty-five percent of raw mutants are noise without filtering, while high-coverage suites still leave twenty to fifty percent surviving. Overnight is the only window that works.
+>
+> So we pointed Glassjaw at five real open-source TypeScript libraries — ufo, pathe, defu, destr, and scule. Across three hundred and two mutants evaluated in Cycle 1, every upstream test suite was green, yet forty-five one-line bugs slipped right through. Look at defu, line thirteen: flipping the double-pipe inside the prototype-pollution guard to double-ampersand still passes all twenty-three upstream Vitest tests. No coverage dashboard flags that.
+>
+> Glassjaw runs on Omega with four isolated roles. Cartographer parses the TypeScript AST, strips logging and type-only noise, and weights modules with SonarQube risk. Saboteur runs each mutant with process-tree timeouts and checkpoints every keyed result. Armorer hands proven blindspots to headless Tirion in an isolated worktree — cost-capped, secret-scrubbed, and recalling equivalent mutants via Omega Memory. Gatekeeper rejects any edit to production files, blocks skips or NOSONAR, checks three-for-three kill proof, and blocks approval until SonarQube Cloud passes that exact full commit SHA — just like our own main branch, green with zero open issues.
+>
+> Now the pull-the-plug test. We start a real six-mutant batch, cut it halfway through, and restart the exact same run. Because every mutant is keyed by repo, commit SHA, file, line, operator, and replacement — and interrupted files restore automatically from atomic backups — Glassjaw picks up right where it stopped, reuses every checkpointed result, repeats zero finished mutants, and in our overnight loop Cycles 2 and 3 finished all five repos in three to nine seconds each.
+>
+> After six consecutive hours unattended, you wake up to the Blindspot Ledger: mutation score deltas, exact one-line diffs, and honest What Went Wrong notes covering timeouts, equivalent skips, and anything that failed. Nothing auto-merges, and you can paste any local TypeScript repo right inside the workspace or trigger optional Slack and Discord handovers at dawn.
+>
+> Find the glass jaw before production does. Omega runs the shift, Tirion writes the tests, SonarQube gates every commit. Thank you.
 
 ---
 
 ## Pre-Recording Checklist (Zero Staged Claims)
-- [ ] Run your real 6+ consecutive hour unattended shift and verify first/last timestamps in `runs/*.jsonl`.
-- [ ] Confirm SonarQube Cloud quality gate is **Passed** on `main` of `toufiqfarhan0/night-s`.
-- [ ] Have Tirion CLI installed and authenticated so the Armorer demo clip shows a real headless run (not `tirion_unavailable`).
-- [ ] Verify video duration is `<= 2:59` before uploading.
+- [ ] Confirm `overnight-2026-12-23.jsonl` shows **6+ consecutive hours** (`01:02 AM IST` → ~`07:15 AM IST`) before flashing final timestamp span.
+- [ ] Authenticate Tirion (`tirion auth login --setup`) and execute at least one live Tirion repair session on `defu` so the Armorer clip shows a real Tirion-authored test patch.
+- [ ] Confirm SonarQube Cloud badge & dashboard show **Passed** (`OK`, `0` open issues) on `main`.
+- [ ] Time final recording export: must land strictly between **`2:49` and `2:59`** (<= `3:00` limit).
