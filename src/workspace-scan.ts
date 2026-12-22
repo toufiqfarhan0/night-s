@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, isAbsolute, join, resolve } from "node:path";
 import { resolveBin } from "./core/bin.js";
 import { assertValidRunId, minimalSafeEnv, redactSecrets, SAFE_GIT_FLAGS } from "./core/safety.js";
@@ -289,7 +290,8 @@ export class WorkspaceScanManager {
     try {
       let repoPath = target.target;
       if (target.kind === "github") {
-        const cloneRoot = join(this.stateDir, "workspace-clones");
+        // Clone into OS tmpdir so parent Glassjaw vitest.config.ts / package.json never leak into target runs.
+        const cloneRoot = join(tmpdir(), "glassjaw-clones");
         mkdirSync(cloneRoot, { recursive: true });
         clonedDir = join(cloneRoot, id);
         repoPath = clonedDir;

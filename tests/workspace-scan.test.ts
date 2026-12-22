@@ -139,7 +139,8 @@ describe("workspace scan manager", () => {
       expect(mgr.get(job.id)?.status).toBe("completed");
       expect(mgr.get(job.id)?.repoName).toBe("defu");
       const { existsSync } = await import("node:fs");
-      expect(existsSync(join(tmp, "state", "workspace-clones", job.id))).toBe(false);
+      const { tmpdir: osTmp } = await import("node:os");
+      expect(existsSync(join(osTmp(), "glassjaw-clones", job.id))).toBe(false);
     } finally {
       rmSync(tmp, { recursive: true, force: true });
     }
