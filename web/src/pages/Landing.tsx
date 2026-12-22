@@ -187,13 +187,21 @@ export default function Landing({ onNavigate }: LandingProps) {
           <div className="stat-strip">
             <div className="stat-item">
               <strong>85%</strong>
-              <p>Of raw reported mutants were unproductive noise before automated filtering at Google.</p>
-              <small>Google Research &middot; Mutagenesis (2B LOC)</small>
+              <p>Of raw reported mutants were unproductive noise (&ldquo;arid nodes&rdquo;) before automated AST filtering at Google.</p>
+              <small>
+                <a href="https://arxiv.org/abs/2102.11378" target="_blank" rel="noreferrer" className="inline-link">
+                  Petrović et al., IEEE TSE 2021 (arXiv:2102.11378) ↗
+                </a>
+              </small>
             </div>
             <div className="stat-item">
-              <strong>25–30%</strong>
-              <p>Of mutants typically survive in high-coverage production suites before targeted hardening.</p>
-              <small>Published mutation-testing audits</small>
+              <strong>20–50%</strong>
+              <p>Of mutants frequently survive in 90–100% line-covered suites due to weak assertions and boundary gaps.</p>
+              <small>
+                <a href="https://doi.org/10.1145/2635868.2635929" target="_blank" rel="noreferrer" className="inline-link">
+                  Just et al., ACM FSE 2014 (357 real faults) ↗
+                </a>
+              </small>
             </div>
             <div className="stat-item">
               <strong>0</strong>
@@ -325,7 +333,7 @@ export default function Landing({ onNavigate }: LandingProps) {
           <div className="split-grid">
             <div>
               <p className="section-sub" style={{ marginBottom: 24 }}>
-                Every entry below is loaded from persisted <code>ledger.json</code> artifacts on disk — and can be delivered to Slack or Discord via <code>MORNING_WEBHOOK_URL</code>.
+                Every entry below is loaded from persisted <code>ledger.json</code> artifacts on disk and rendered inside the Blindspot Ledger and standalone <code>index.html</code> report.
               </p>
               {topSurvivors.length === 0 ? (
                 <p style={{ color: "var(--ink-2)" }}>
@@ -409,7 +417,7 @@ export default function Landing({ onNavigate }: LandingProps) {
                 for an immediate audit, or schedule unattended multi-repo shifts with <code>npm run shift</code>.
               </p>
               <p className="built-prose">
-                Every completed mutant is checkpointed to disk, interrupted files restore automatically from atomic backups, and optional Slack or Discord handovers report both proven blindspots and honest runtime failures before you start the day.
+                Every completed mutant is checkpointed to disk, interrupted files restore automatically from atomic backups, and the morning Blindspot Ledger reports both proven blindspots and honest runtime failures before you start the day.
               </p>
               <a
                 href="/docs"

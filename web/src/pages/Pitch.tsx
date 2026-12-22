@@ -134,18 +134,45 @@ export default function Pitch({ onNavigate }: PitchProps) {
             <div className="pitch-stats">
               <div className="pitch-stat" data-anim>
                 <strong>85%</strong>
-                <p>Of raw mutants were unproductive noise before heuristic filtering.</p>
-                <small>Google Research &middot; Mutagenesis</small>
+                <p>Of raw mutants were unproductive noise (&ldquo;arid nodes&rdquo; like logs and boilerplate) before AST filtering.</p>
+                <small>
+                  <a
+                    href="https://arxiv.org/abs/2102.11378"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}
+                  >
+                    Google Research &middot; Petrović et al., IEEE TSE (arXiv:2102.11378) ↗
+                  </a>
+                </small>
               </div>
               <div className="pitch-stat" data-anim>
-                <strong>25–30%</strong>
-                <p>Mutants still survive in high-coverage production test suites.</p>
-                <small>Published mutation audits</small>
+                <strong>20–50%</strong>
+                <p>Mutants still survive in high-coverage suites (90–100% lines) due to weak assertions and boundary gaps.</p>
+                <small>
+                  <a
+                    href="https://doi.org/10.1145/2635868.2635929"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}
+                  >
+                    Just et al., ACM FSE 2014 (357 real faults) ↗
+                  </a>
+                </small>
               </div>
               <div className="pitch-stat" data-anim>
                 <strong>Hours</strong>
-                <p>Too slow for PR CI — making an overnight shift the only place it belongs.</p>
-                <small>Compute reality</small>
+                <p>Too slow for PR CI — making an unattended overnight shift the only realistic window.</p>
+                <small>
+                  <a
+                    href="https://doi.org/10.1109/TSE.2021.3107634"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 3 }}
+                  >
+                    Google scale: 2B LOC / 150M+ daily tests ↗
+                  </a>
+                </small>
               </div>
             </div>
           </div>

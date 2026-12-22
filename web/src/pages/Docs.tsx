@@ -210,6 +210,16 @@ export default function Docs({ onNavigate }: DocsProps) {
                 <p>Executes ranked AST mutations overnight on Omega, remembers equivalent cases in Omega Memory, writes test-only diffs with Tirion, and gates approval on SonarQube Cloud.</p>
               </div>
             </div>
+            <p className="doc-prose" style={{ fontSize: 13 }}>
+              Primary research grounding:{" "}
+              <a href="https://arxiv.org/abs/2102.11378" target="_blank" rel="noreferrer" className="inline-link">
+                Google Research &mdash; Practical Mutation Testing at Scale (Petrović et al., IEEE TSE 2021) ↗
+              </a>
+              {" · "}
+              <a href="https://doi.org/10.1145/2635868.2635929" target="_blank" rel="noreferrer" className="inline-link">
+                Are Mutants a Valid Substitute for Real Faults? (Just et al., ACM FSE 2014) ↗
+              </a>
+            </p>
           </section>
 
           <hr className="doc-divider" />
