@@ -203,10 +203,42 @@ describe("real Omega 1.9.0 workflow, memory, tracing, and PR loop", () => {
     expect(report.totalCostUsd).toBeGreaterThan(0);
     expect(report.repairedCount).toBe(1);
     expect(report.sonarGateStatus).toBe("passed");
+    expect(execFileSync("git", ["status", "--porcelain"], { cwd: repo, encoding: "utf8" }).trim()).toBe("");
 
     // Explicitly verify standalone evaluateShiftReport helper
     const reEval = await evaluateShiftReport(runsDir, report);
     expect(reEval.results).toHaveLength(1);
+  });
+
+  it("does not poison omega-memory when Tirion fails with a provider error", async () => {
+    const repo = initGitFixtureRepo();
+    const stateDir = makeTemp("gj-memfail-state-");
+    const runsDir = makeTemp("gj-memfail-runs-");
+
+    const report = await runGlassjawShift({
+      repoPath: repo,
+      repoName: "memfail-fixture",
+      stateDir,
+      runsDir,
+      runId: "omega-memfail-test",
+      maxMutants: 2,
+      verifyReplicates: 1,
+      repairEnabled: true,
+      maxAttempts: 1,
+      tirionExecutor: async (_task, _briefFile, resultFile, sessionId) => {
+        writeFileSync(
+          resultFile,
+          JSON.stringify({ session_id: sessionId, exit_classification: "failure", usage: { session: { estimated_usd_micros: 800 } } }),
+          "utf8",
+        );
+        return { exitCode: 1 };
+      },
+    });
+
+    expect(report.equivalentCount).toBe(0);
+    expect(report.survivors.some((s) => s.repair?.status === "error")).toBe(true);
+    const mem = new MutantMemory(join(stateDir, "memory.json"), "memfail-fixture");
+    expect(await mem.listOmegaRecords()).toHaveLength(0);
   });
 
   it("handles SonarQube failures, fetchPrIssues, PR create/reuse, and Tirion retryable/reconcile paths", async () => {

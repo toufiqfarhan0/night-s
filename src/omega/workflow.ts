@@ -311,7 +311,24 @@ async function repairSingleSurvivor(input: {
 
     if (tirionRes.outcome !== "succeeded" || !tirionRes.patchPath) {
       lastFailure = redactSecrets(tirionRes.note ?? "Tirion produced no valid test patch.");
+      const noteLower = lastFailure.toLowerCase();
+      const isNoEditEquivalent = noteLower.includes("no file edits") || noteLower.includes("equivalent");
       if (attempt === maxAttempts) {
+        if (!isNoEditEquivalent) {
+          return {
+            costUsd,
+            countAs: "none",
+            outcome: {
+              mutantId: survivor.mutant.id,
+              mutantKey: survivor.mutant.key,
+              attempts: attempt,
+              status: "error",
+              testFiles: [],
+              costUsd,
+              reason: lastFailure,
+            },
+          };
+        }
         const stored = await memory.rememberEquivalentDurable({
           mutantKey: survivor.mutant.key,
           filePath: survivor.mutant.filePath,
@@ -455,6 +472,10 @@ async function repairSingleSurvivor(input: {
         continue;
       }
     }
+
+    // Always restore clean worktree after recording the verified patch so subsequent
+    // survivors never capture an earlier survivor's accepted diff in capturePatch().
+    revertPatchFromRepo(options.repoPath, tirionRes.patchPath);
 
     return {
       costUsd,
