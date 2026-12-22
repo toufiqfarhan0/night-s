@@ -1,0 +1,43 @@
+# Glassjaw — End-to-End Verification Audit (Night Shift 2026)
+
+Honest, evidence-backed audit against every Night Shift hackathon rule, judging criterion, security check, and code review finding — **zero assumptions and zero faked claims**.
+
+## 1. Hackathon Rules Compliance
+
+| # | Rule | Status | Evidence / Remaining Action |
+| --- | --- | --- | --- |
+| 1 | Solo / max 4 team, one team per person | PASS | Team Dot (Toufiq Farhan, solo) |
+| 2 | Built during Dec 17–23, 2026 window | PASS | Workspace started Dec 22, 2026 |
+| 3 | Built with **Tirion** & agents run on **Omega** | INSTALLED & WIRED (Auth Pending) | **Tirion CLI `0.6.0.998`** installed at `%LOCALAPPDATA%\Programs\tirion\tirion.exe` and wired with `--session-id --resume-existing --prompt-permission-mode fail-on-ask`. **Omega CLI `1.9.0`** installed globally; `@future-agi/omega-core`, `omega-sdk`, and `omega-memory` (`1.9.0`) genuinely used via `AgentWorkflowRunner`, `FileWorkflowRunStore`, `FileMemoryStore` + `scanSecretsAndPii`/`redactFindings`, `withTraceSink`, `traced()`, and `evaluate()`. **Remaining:** Sign in to a model provider in Tirion (`tirion auth login --setup`). |
+| 4 | Public repo, OSS license, README, no secrets | PASS (local) | MIT `LICENSE`, `demo.studio`-style `README.md`, `.env.example`, hardened `.gitignore` (`.env`, `.env.*`, `!.env.example`). Zero commits/pushes made automatically. |
+| 5 | `main` passes unweakened SonarQube Cloud gate | CONNECTED (First Push Pending) | Project `toufiqfarhan0_night-s` verified live via SonarCloud API (`auth valid: True`). `.github/workflows/ci.yml` fixed to check `HAS_SONAR` at job level with `permissions: { contents: read }`. **Remaining:** Push `main` to GitHub to run the first SonarQube Cloud scan. |
+| 6 | Unattended **6+ consecutive hours** run log | ACTION REQUIRED | Real crash-safe `run` CLI, append-only `runs/<id>.jsonl`, and real `plug-test` verified. **Remaining:** Execute the real 6+ consecutive hour unattended run before `Wed, Dec 23, 11:59 PM IST`. |
+| 7 | Demo video `<= 3:00` + feedback form | ACTION REQUIRED | Timed `2:59` script in [`docs/DEMO_SCRIPT.md`](DEMO_SCRIPT.md) and 10-slide `/pitch` deck ready. **Remaining:** Record <=3:00 video and submit Tirion/Omega feedback form (include the real Vortex finding below!). |
+| 8 | No employer code/data/secrets | PASS | Uses only newly authored code, `evals/fixtures/boundary-auth`, and public OSS target `unjs/defu`. |
+| 9 | Zero faked logs / staged demos | PASS | Zero synthetic results or hardcoded scores. `repeatedMutants` is computed directly from `runs/<runId>.jsonl`. |
+
+## 2. Verified Real Tool & Test Evidence
+
+| Check | Result |
+| --- | --- |
+| `npm run verify` | **PASS** — `tsc` clean, `eslint` clean, **24/24 tests passing**, **`80.76%` line coverage** (`92.18%` functions), `web:build` in `1.32s`. |
+| `npm run eval` (`evals/run-eval.mjs`) | **PASS** — Caught real blindspot `M-c2b12a60` (`src/approve.js:2 >= -> >`), `0` false positives on clean control `src/control.js`, generated real Omega SDK `trace.jsonl` and `eval.json` (`83.3%` score). |
+| Real OSS baseline (`unjs/defu@82632b6`) | **PASS** — `23/23` upstream Vitest tests passed in `666ms`. |
+| Real OSS mutation scan (`defu-verified-scan`) | **PASS** — `40` AST mutants evaluated in `71.97s`: `36` killed, **`4` real surviving blindspots** (`90%` score), including prototype-pollution guard `M-4bcbfe93` / `M-9d296a77` (`src/defu.ts:13`). |
+| Real `plug-test` (`plug-test-1797965004300`) | **PASS** — `3` saved before crash, `3` reused on restart, `3` freshly executed, `resumed_from` marker logged. |
+| Tirion `0.6.0.998` Vortex check | **HONEST FINDING** — `tirion vortex setup --cloud eu --organization toufiqfarhan0 --project toufiqfarhan0_night-s` returned: *"Vortex is not enabled for the organization `toufiqfarhan0`, nothing was saved."* Document this honestly in the Night Shift feedback form and enable if available. |
+| ECC `code-reviewer` + `security-reviewer` | **FIXED** — Patched `capturePatch` dirty-worktree reset, `core.autocrlf=false` offset shift, pipe draining deadlock, `retryable` exit-75 non-poisoning, `try/finally` rollback, allowlisted env scrubbing, `omega-memory` native `redactFindings`, diff traversal/quoting hardening, `assertValidRunId`, `https://` + timeout + `redirect: "error"` on SonarCloud, non-root `Dockerfile` + `127.0.0.1` binding in `compose.yaml`, `ci.yml` `HAS_SONAR` fix, removed unused vulnerable `zod`, and fixed `S2583`/`S3358`/`S4624`/`S5852`. |
+
+## 3. Judge-Runnable Assets
+
+- **`evals/`** — Standalone reproducible ground-truth evaluation harness (`npm run eval`).
+- **`Dockerfile` & `compose.yaml`** — Hardened non-root container (`USER node`, `read_only`, `cap_drop: [ALL]`, `no-new-privileges`, `127.0.0.1:4042:4042`, `HEALTHCHECK`).
+- **`npm run plug-test -- --repo <path>`** — Reproducible crash/restart recovery check with zero repeated mutants.
+
+## 4. Exact Remaining Manual Steps Before Submission
+
+1. **Rotate pasted tokens after hackathon** (`SONAR_TOKEN` and `GITHUB_TOKEN` were pasted in chat — rotate both in SonarCloud and GitHub once done).
+2. **Sign in to a model provider in Tirion:** run `tirion auth login --setup` in a new terminal.
+3. **Commit & push to GitHub** when ready (none performed automatically), then verify the first SonarQube Cloud scan passes on `main`.
+4. **Run the 6+ consecutive hour unattended shift** (`npm run run -- --repo C:\Users\toufi\Desktop\glassjaw-targets\defu --max-mutants 120` or across multiple real TS repos).
+5. **Record the `<= 2:59` demo video** ([`docs/DEMO_SCRIPT.md`](DEMO_SCRIPT.md)), star `github.com/future-agi/omega` (optional draw), and submit the form.
