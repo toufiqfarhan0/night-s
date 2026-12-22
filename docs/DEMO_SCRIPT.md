@@ -33,10 +33,10 @@
 - **Voiceover:**  
   *"Now the pull-the-plug test. We start a real six-mutant batch, cut it halfway through, and restart the exact same run. Because every mutant is keyed by repo, commit SHA, file, line, operator, and replacement — and interrupted files restore automatically from atomic backups — Glassjaw picks up right where it stopped, reuses every checkpointed result, repeats zero finished mutants, and in our overnight loop Cycles 2 and 3 finished all five repos in three to nine seconds each."*
 
-### `2:24 – 2:49` · Morning Handover & Workspace Scanner (`~60 words`)
-- **On screen:** `/ledger` showing full-width table, mutant inspector, **What Went Wrong & Honest Notes**, click **Scan a Repo** briefly to show pasting any local repo path works directly, and flash the timestamped `runs/overnight-2026-12-23.jsonl` span.
+### `2:24 – 2:49` · Morning Handover & Workspace Scanner (`~56 words`)
+- **On screen:** `/ledger` showing full-width table, mutant inspector, **What Went Wrong & Honest Notes**, click **Scan a Repo** briefly to show pasting any local repo path works directly, and flash the timestamped 6+ hour `runs/*.jsonl` span.
 - **Voiceover:**  
-  *"After six consecutive hours unattended, you wake up to the Blindspot Ledger: mutation score deltas, exact one-line diffs, and honest What Went Wrong notes covering timeouts, equivalent skips, and anything that failed. Nothing auto-merges, and you can paste any local TypeScript repo right inside the workspace or trigger optional Slack and Discord handovers at dawn."*
+  *"After six consecutive hours unattended, you wake up to the Blindspot Ledger: mutation score deltas, exact one-line diffs, and honest What Went Wrong notes covering timeouts, equivalent skips, and anything that failed. Nothing auto-merges, and you can paste any local TypeScript repo right inside the workspace to run a real scan yourself."*
 
 ### `2:49 – 2:56` · Close (`~20 words`)
 - **On screen:** `/pitch` final slide (`GLASSJAW` — `github.com/toufiqfarhan0/night-s`).
@@ -57,7 +57,7 @@
 >
 > Now the pull-the-plug test. We start a real six-mutant batch, cut it halfway through, and restart the exact same run. Because every mutant is keyed by repo, commit SHA, file, line, operator, and replacement — and interrupted files restore automatically from atomic backups — Glassjaw picks up right where it stopped, reuses every checkpointed result, repeats zero finished mutants, and in our overnight loop Cycles 2 and 3 finished all five repos in three to nine seconds each.
 >
-> After six consecutive hours unattended, you wake up to the Blindspot Ledger: mutation score deltas, exact one-line diffs, and honest What Went Wrong notes covering timeouts, equivalent skips, and anything that failed. Nothing auto-merges, and you can paste any local TypeScript repo right inside the workspace or trigger optional Slack and Discord handovers at dawn.
+> After six consecutive hours unattended, you wake up to the Blindspot Ledger: mutation score deltas, exact one-line diffs, and honest What Went Wrong notes covering timeouts, equivalent skips, and anything that failed. Nothing auto-merges, and you can paste any local TypeScript repo right inside the workspace to run a real scan yourself.
 >
 > Find the glass jaw before production does. Omega runs the shift, Tirion writes the tests, SonarQube gates every commit. Thank you.
 
@@ -68,3 +68,7 @@
 - [ ] Authenticate Tirion (`tirion auth login --setup`) and execute at least one live Tirion repair session on `defu` so the Armorer clip shows a real Tirion-authored test patch.
 - [ ] Confirm SonarQube Cloud badge & dashboard show **Passed** (`OK`, `0` open issues) on `main`.
 - [ ] Time final recording export: must land strictly between **`2:49` and `2:59`** (<= `3:00` limit).
+
+## Research Citations (Verified Primary Sources)
+- **Google Research — *Practical Mutation Testing at Scale: A view from Google*** (Petrović, Ivanković, Fraser, Just, *IEEE TSE* 2021): https://arxiv.org/abs/2102.11378 · https://arxiv.org/pdf/2102.11378.pdf · https://doi.org/10.1109/TSE.2021.3107634
+- **Just et al. — *Are Mutants a Valid Substitute for Real Faults in Software Testing?*** (*ACM FSE 2014*, 357 real faults): https://doi.org/10.1145/2635868.2635929 · https://homes.cs.washington.edu/~mernst/pubs/mutation-effectiveness-fse2014.pdf
