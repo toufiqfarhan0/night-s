@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "fixture": "evals/fixtures/boundary-auth",
+  "expectedSurvivors": [
+    {
+      "filePath": "src/approve.js",
+      "line": 2,
+      "operator": "EqualityOperator",
+      "original": ">=",
+      "replacement": ">"
+    }
+  ],
+  "cleanControlFiles": [
+    "src/control.js"
+  ]
+}

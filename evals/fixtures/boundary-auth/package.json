@@ -1,0 +1,8 @@
+{
+  "name": "glassjaw-eval-boundary-auth",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

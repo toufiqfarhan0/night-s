@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "targets": [
+    {
+      "name": "defu",
+      "path": "C:/Users/toufi/Desktop/glassjaw-targets/defu",
+      "maxMutants": 80
+    },
+    {
+      "name": "destr",
+      "path": "C:/Users/toufi/Desktop/glassjaw-targets/destr",
+      "maxMutants": 80
+    },
+    {
+      "name": "scule",
+      "path": "C:/Users/toufi/Desktop/glassjaw-targets/scule",
+      "maxMutants": 80
+    },
+    {
+      "name": "pathe",
+      "path": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+      "maxMutants": 80
+    },
+    {
+      "name": "ufo",
+      "path": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+      "maxMutants": 120
+    }
+  ]
+}
