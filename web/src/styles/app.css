@@ -355,7 +355,7 @@
 
 /* Workspace shell with clean hairline sidebar */
 .workspace-shell {
-  min-height: 100vh;
+  min-height: calc(100vh - 68px);
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
 }
@@ -368,8 +368,8 @@
   justify-content: space-between;
   gap: 24px;
   position: sticky;
-  top: 0;
-  height: 100vh;
+  top: 68px;
+  height: calc(100vh - 68px);
   background: var(--paper-sunk);
 }
 

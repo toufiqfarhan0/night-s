@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import TopNav from "../components/TopNav";
 import type { HealthInfo, LedgerReport, RunEvent, RunSummary } from "../types";
 
 interface WorkspaceProps {
@@ -65,65 +66,48 @@ export default function LedgerWorkspace({ activeRoute, onNavigate }: WorkspacePr
   };
 
   return (
-    <div className="workspace-shell">
-      <aside className="workspace-sidebar">
-        <div>
-          <a
-            href="/"
-            className="sidebar-brand"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("/");
-            }}
-          >
-            Glassjaw
-          </a>
-          <p className="sidebar-meta">Mutation-Testing Engine</p>
+    <div>
+      <TopNav onNavigate={onNavigate} />
+      <div className="workspace-shell">
+        <aside className="workspace-sidebar">
+          <div>
+            <p className="sidebar-meta">Mutation-Testing Engine</p>
 
-          <nav className="sidebar-nav" aria-label="Workspace">
-            <a
-              href="/ledger"
-              className={activeRoute === "/ledger" ? "active" : ""}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("/ledger");
-              }}
-            >
-              Blindspot Ledger
-              <span className="mono">{ledgers.length}</span>
-            </a>
-            <a
-              href="/runs"
-              className={activeRoute === "/runs" ? "active" : ""}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("/runs");
-              }}
-            >
-              Run History
-              <span className="mono">{runs.length}</span>
-            </a>
-            <a
-              href="/methodology"
-              className={activeRoute === "/methodology" ? "active" : ""}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("/methodology");
-              }}
-            >
-              Integrity Spec
-            </a>
-            <a
-              href="/pitch"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("/pitch");
-              }}
-            >
-              Pitch Deck
-            </a>
-          </nav>
-        </div>
+            <nav className="sidebar-nav" aria-label="Workspace">
+              <a
+                href="/ledger"
+                className={activeRoute === "/ledger" ? "active" : ""}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/ledger");
+                }}
+              >
+                Blindspot Ledger
+                <span className="mono">{ledgers.length}</span>
+              </a>
+              <a
+                href="/runs"
+                className={activeRoute === "/runs" ? "active" : ""}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/runs");
+                }}
+              >
+                Run History
+                <span className="mono">{runs.length}</span>
+              </a>
+              <a
+                href="/methodology"
+                className={activeRoute === "/methodology" ? "active" : ""}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("/methodology");
+                }}
+              >
+                Integrity Spec
+              </a>
+            </nav>
+          </div>
 
         <div className="sidebar-health">
           <span>Tirion CLI: {health ? (health.tirionInstalled ? "ready" : "not installed") : "offline"}</span>
@@ -161,9 +145,6 @@ export default function LedgerWorkspace({ activeRoute, onNavigate }: WorkspacePr
                     ))}
                   </select>
                 )}
-                <button type="button" className="btn btn-ghost" onClick={() => onNavigate("/")}>
-                  Overview
-                </button>
               </div>
             </header>
 
@@ -396,6 +377,7 @@ export default function LedgerWorkspace({ activeRoute, onNavigate }: WorkspacePr
           </>
         )}
       </main>
+      </div>
     </div>
   );
 }

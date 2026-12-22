@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import TopNav from "../components/TopNav";
 import type { LedgerReport } from "../types";
 
 interface LandingProps {
@@ -42,57 +43,7 @@ export default function Landing({ onNavigate }: LandingProps) {
 
   return (
     <div ref={rootRef}>
-      <header className="site-header">
-        <div className="site-header-inner">
-          <a
-            href="/"
-            className="wordmark"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("/");
-            }}
-          >
-            Glassjaw
-          </a>
-          <nav className="site-nav" aria-label="Primary">
-            <a
-              href="/ledger"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("/ledger");
-              }}
-            >
-              Blindspot Ledger
-            </a>
-            <a
-              href="/runs"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("/runs");
-              }}
-            >
-              Run History
-            </a>
-            <a
-              href="/methodology"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate("/methodology");
-              }}
-            >
-              Integrity Spec
-            </a>
-          </nav>
-          <div className="header-actions">
-            <button type="button" className="btn btn-ghost btn-sm" onClick={() => onNavigate("/pitch")}>
-              Pitch Deck
-            </button>
-            <button type="button" className="btn btn-primary btn-sm" onClick={() => onNavigate("/ledger")}>
-              View Ledger
-            </button>
-          </div>
-        </div>
-      </header>
+      <TopNav onNavigate={onNavigate} />
 
       <main>
         <section className="landing-section landing-hero">
