@@ -1,0 +1,29 @@
+services:
+  glassjaw:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:4042:4042"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 1g
+    environment:
+      OMEGA_TELEMETRY: "0"
+      GLASSJAW_HOST: "0.0.0.0"
+      GLASSJAW_PORT: "4042"
+      SONAR_HOST_URL: "${SONAR_HOST_URL:-https://sonarcloud.io}"
+      SONAR_ORGANIZATION: "${SONAR_ORGANIZATION:-toufiqfarhan0}"
+      SONAR_PROJECT_KEY: "${SONAR_PROJECT_KEY:-toufiqfarhan0_night-s}"
+      SONAR_TOKEN: "${SONAR_TOKEN:-}"
+      OMEGA_STORE_KEY: "${OMEGA_STORE_KEY:-}"
+    volumes:
+      - ./runs:/app/runs
+      - ./state:/app/state
+    restart: unless-stopped
