@@ -15,6 +15,17 @@ Your test suite reports **95–100% line coverage** — then someone flips a sin
 
 Local UI: `http://127.0.0.1:4042/` · Blindspot Ledger: `/ledger` · Run History: `/runs` · Integrity Spec: `/methodology` · Pitch Deck: `/pitch`
 
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="web/public/logos/omega.svg"><img src="web/public/logos/omega-ink.svg" alt="Omega (Future AGI)" width="18" height="18" /></picture> <strong>Omega</strong> &nbsp;&middot;&nbsp;
+  <img src="web/public/logos/tirion.svg" alt="Tirion" width="18" height="18" /> <strong>Tirion</strong> &nbsp;&middot;&nbsp;
+  <img src="web/public/logos/sonarcloud.svg" alt="SonarQube Cloud" width="18" height="18" /> <strong>SonarQube Cloud</strong> &nbsp;&middot;&nbsp;
+  <img src="web/public/logos/github.svg" alt="GitHub" width="18" height="18" /> <strong>GitHub</strong> &nbsp;&middot;&nbsp;
+  <img src="web/public/logos/typescript.svg" alt="TypeScript" width="18" height="18" /> <strong>TypeScript</strong> &nbsp;&middot;&nbsp;
+  <img src="web/public/logos/vitest.svg" alt="Vitest" width="18" height="18" /> <strong>Vitest</strong> &nbsp;&middot;&nbsp;
+  <img src="web/public/logos/docker.svg" alt="Docker" width="18" height="18" /> <strong>Docker</strong> &nbsp;&middot;&nbsp;
+  <img src="web/public/logos/nodejs.svg" alt="Node.js" width="18" height="18" /> <strong>Node.js</strong>
+</p>
+
 ## Table of contents
 
 - [Proof it works](#proof-it-works)
@@ -35,13 +46,13 @@ Every row below is backed by real, unedited artifacts committed in this reposito
 
 | Claim | Verified Evidence |
 | --- | --- |
-| Passes unweakened SonarQube Cloud gate on `main` | [SonarCloud `toufiqfarhan0_night-s`](https://sonarcloud.io/summary/new_code?id=toufiqfarhan0_night-s) — **Quality Gate: `OK`** (`ignoredConditions: false`), **0 bugs, 0 vulnerabilities, 0 code smells, 0 security hotspots, 0 open issues** (down from 18 real issues fixed without suppressions in `61de643` and `a07e277`). **`new_coverage: 81.4%`** (≥80%), **`new_duplicated_lines_density: 0.0%`**. |
-| Real CI green on `main` | GitHub Actions run [`51149573185`](https://github.com/toufiqfarhan0/night-s/actions/runs/51149573185) passed in `2m17s` (`tsc`, `eslint`, `vitest --coverage`, `web:build`, SonarQube Cloud scan). |
-| Finds real blindspots in popular OSS TypeScript repos | **`unjs/defu@82632b6`** (`defu-verified-scan`): `23/23` upstream Vitest tests passed; `40` AST mutants evaluated → `36` killed, **`4` real surviving blindspots** (`90.0%`), including prototype-pollution guard `M-4bcbfe93` / `M-9d296a77` (`key === "__proto__" \|\| key === "constructor"` at `src/defu.ts:13`). Live multi-repo shift `overnight-2026-12-23` additionally found **`3` survivors in `unjs/destr`** (`26` evaluated, `88.5%`) and **`1` survivor in `unjs/scule`** (`33` evaluated, `97.0%`) in Cycle 1. |
+| Passes unweakened SonarQube Cloud gate on `main` | [SonarCloud `toufiqfarhan0_night-s`](https://sonarcloud.io/summary/new_code?id=toufiqfarhan0_night-s) — **Quality Gate: `OK`** (`ignoredConditions: false`), **0 bugs, 0 vulnerabilities, 0 code smells, 0 security hotspots, 0 open issues** (down from 18 real issues fixed without suppressions in `61de643` and `a07e277`). **`new_coverage: 87.1%`** (≥80%), **`new_duplicated_lines_density: 0.0%`**. |
+| Real CI green on `main` | GitHub Actions run [`51152372697`](https://github.com/toufiqfarhan0/night-s/actions/runs/51152372697) passed in `1m04s` (`tsc`, `eslint`, `vitest --coverage`, `web:build`, SonarQube Cloud scan). |
+| Finds real blindspots in popular OSS TypeScript repos | **`unjs/defu@82632b6`** (`defu-verified-scan`): `23/23` upstream Vitest tests passed; `40` AST mutants evaluated → `36` killed, **`4` real surviving blindspots** (`90.0%`), including prototype-pollution guard `M-4bcbfe93` / `M-9d296a77` (`key === "__proto__" \|\| key === "constructor"` at `src/defu.ts:13`). Live multi-repo shift `overnight-2026-12-23` Cycle 1 evaluated **`302` mutants** across 5 real OSS TypeScript repos and found **`45` surviving blindspots**: **`unjs/ufo@f06c800`** (`120` eval, `24` survived, `80.0%`), **`unjs/pathe@bc7477a`** (`80` eval, `13` survived, `82.9%`), **`unjs/defu@82632b6`** (`43` eval, `4` survived, `90.7%`), **`unjs/destr@541b6f9`** (`26` eval, `3` survived, `88.5%`), and **`unjs/scule@5bc6804`** (`33` eval, `1` survived, `97.0%`). |
 | Pull-the-plug crash recovery repeats zero work | `plug-test-1797965004300` on `unjs/defu`: `3` mutants persisted before mid-batch stop, `3` reused on restart, `3` freshly executed, **`resumed_from` marker logged**, **`0` repeated mutants**. Interrupted mutants also write an atomic backup file restored automatically on restart. |
 | Judge-runnable evaluation harness (`evals/`) | `npm run eval` passes both locally and inside Docker (`glassjaw:local`): caught planted boundary mutant `src/approve.js:2 >= → >`, **`0` false positives** on clean control `src/control.js`, generated real Omega SDK `trace.jsonl` and `eval.json` (`83.3%`). |
 | Verified hardened Docker image | `docker build -t glassjaw:local .` builds a `130 MB` non-root (`USER node`) image with `read_only`, `cap_drop: [ALL]`, `no-new-privileges`, `127.0.0.1:4042:4042`, and `HEALTHCHECK`. |
-| Automated test suite | **9 test files, 25/25 tests passing**, **`81.79%` line coverage** (`92.53%` functions). |
+| Automated test suite | **9 test files, 26/26 tests passing**, **`81.98%` line coverage** (`92.59%` functions). |
 
 ## Try it in 2 minutes
 
@@ -64,7 +75,7 @@ docker run --rm --entrypoint node glassjaw:local evals/run-eval.mjs
 
 ```bash
 npm install && npm --prefix web install
-npm run verify      # tsc + eslint + 25 tests with coverage + web build
+npm run verify      # tsc + eslint + 26 tests with coverage + web build
 npm run eval        # real ground-truth boundary-auth evaluation
 npm run serve       # http://127.0.0.1:4042
 ```

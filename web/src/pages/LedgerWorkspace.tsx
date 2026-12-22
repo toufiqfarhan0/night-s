@@ -71,9 +71,8 @@ export default function LedgerWorkspace({ activeRoute, onNavigate }: WorkspacePr
       <div className="workspace-shell">
         <aside className="workspace-sidebar">
           <div>
-            <p className="sidebar-meta">Mutation-Testing Engine</p>
-
             <nav className="sidebar-nav" aria-label="Workspace">
+              <div className="sidebar-group-label">Workspace</div>
               <a
                 href="/ledger"
                 className={activeRoute === "/ledger" ? "active" : ""}
@@ -96,6 +95,9 @@ export default function LedgerWorkspace({ activeRoute, onNavigate }: WorkspacePr
                 Run History
                 <span className="mono">{runs.length}</span>
               </a>
+              <div className="sidebar-group-label" style={{ marginTop: 22 }}>
+                Verification
+              </div>
               <a
                 href="/methodology"
                 className={activeRoute === "/methodology" ? "active" : ""}
