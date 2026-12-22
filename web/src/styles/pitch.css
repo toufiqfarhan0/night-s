@@ -291,6 +291,7 @@
   border: none;
   padding: 0;
   cursor: pointer;
+  color: inherit;
   background: currentColor;
   opacity: 0.36;
   transition: opacity 200ms ease, transform 200ms ease;

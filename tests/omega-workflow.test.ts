@@ -64,6 +64,22 @@ describe("real Omega 1.9.0 workflow, memory, tracing, and PR loop", () => {
     expect(loaded.workflowId).toBe(GLASSJAW_WORKFLOW_ID);
   });
 
+  it("restores backup file when executeMutantInPlace finishes normally", async () => {
+    const repo = initGitFixtureRepo();
+    const { executeMutantInPlace } = await import("../src/core/runner.js");
+    const { generateMutants } = await import("../src/core/mutators.js");
+    const gen = generateMutants({ repoPath: repo, commitSha: "abc", maxMutants: 1 });
+    const backupFile = join(makeTemp("gj-bak-"), "active-mutant-backup.json");
+    const res = await executeMutantInPlace({
+      repoPath: repo,
+      mutant: gen.mutants[0]!,
+      timeoutMs: 10_000,
+      backupFile,
+    });
+    expect(res.mutantKey).toBe(gen.mutants[0]!.key);
+    expect(existsSync(backupFile)).toBe(false);
+  });
+
   it("persists equivalent mutants in @future-agi/omega-memory FileMemoryStore and blocks secrets", async () => {
     const dir = makeTemp("gj-mem-");
     const mem = new MutantMemory(join(dir, "memory.json"), "sample-repo");

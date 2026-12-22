@@ -109,6 +109,34 @@ describe("runner and workflow integration", () => {
     expect(report2.resumedCount).toBe(1);
     expect(report2.mutantsEvaluated).toBe(3);
 
+    // Hard-kill crash recovery: active-mutant-backup.json restores corrupted target file verbatim.
+    const crashRepo = makeTemp("gj-crash-");
+    const crashState = makeTemp("gj-cstate-");
+    const crashRuns = makeTemp("gj-cruns-");
+    mkdirSync(join(crashRepo, "src"), { recursive: true });
+    mkdirSync(join(crashRepo, "tests"), { recursive: true });
+    const targetSrc = join(crashRepo, "src", "calc.js");
+    const cleanContent = "export function ok(n) { return n >= 1; }\n";
+    writeFileSync(targetSrc, "export function ok(n) { return n > 1; }\n", "utf8"); // corrupted mid-kill!
+    writeFileSync(
+      join(crashRepo, "tests", "calc.test.js"),
+      `import test from "node:test";\nimport assert from "node:assert/strict";\nimport { ok } from "../src/calc.js";\ntest("ok", () => { assert.equal(ok(1), true); assert.equal(ok(0), false); });\n`,
+      "utf8",
+    );
+    writeFileSync(join(crashRepo, "package.json"), JSON.stringify({ type: "module", scripts: { test: "node --test" } }), "utf8");
+    writeFileSync(join(crashState, "active-mutant-backup.json"), JSON.stringify({ targetPath: targetSrc, originalText: cleanContent }), "utf8");
+
+    const recovered = await runGlassjawShift({
+      repoPath: crashRepo,
+      stateDir: crashState,
+      runsDir: crashRuns,
+      runId: "crash-recover-test",
+      maxMutants: 2,
+      repairEnabled: false,
+    });
+    expect(readFileSync(targetSrc, "utf8")).toBe(cleanContent);
+    expect(recovered.mutantsEvaluated).toBeGreaterThan(0);
+
     // Baseline guard must fail loudly when target repo tests are broken.
     const brokenRepo = makeTemp("gj-broken-");
     mkdirSync(join(brokenRepo, "src"), { recursive: true });

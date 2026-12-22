@@ -223,7 +223,7 @@ export default function Landing({ onNavigate }: LandingProps) {
             </h2>
             <p className="section-sub">
               {latest
-                ? `Latest persisted shift evaluated ${latest.mutantsEvaluated} mutants, filtered ${latest.mutantsFiltered} unproductive noise sites, proved ${latest.survivedCount} surviving blindspots, and repeated ${latest.repeatedMutants} mutants across recovery.`
+                ? `Latest persisted shift evaluated ${latest.mutantsEvaluated} mutants, filtered ${latest.mutantsFiltered} unproductive noise sites, proved ${latest.survivedCount} surviving ${latest.survivedCount === 1 ? "blindspot" : "blindspots"}, and repeated ${latest.repeatedMutants} ${latest.repeatedMutants === 1 ? "mutant" : "mutants"} across recovery.`
                 : "No synthetic numbers live on this page. Run npm run scan against any TypeScript repo and real findings appear here immediately."}
             </p>
             <div className="hero-ctas">
