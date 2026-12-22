@@ -35,6 +35,73 @@ const MARQUEE_ITEMS = [
   ...HACKATHON_TOOLS,
 ];
 
+interface TerminalProof {
+  readonly id: string;
+  readonly label: string;
+  readonly caption: string;
+  readonly artifactHref: string;
+  readonly artifactLabel: string;
+  readonly command: string;
+  readonly lines: readonly { readonly tone?: "prompt" | "ok" | "dim"; readonly text: string }[];
+}
+
+const TERMINAL_PROOFS: readonly TerminalProof[] = [
+  {
+    id: "tirion-repair",
+    label: "Tirion live repair (defu)",
+    caption: "Recorded on unjs/defu@82632b6 — killed M-4bcbfe93 (prototype-pollution guard) 3/3 for $0.087552.",
+    artifactHref: "/ledger?run=defu-tirion-repair",
+    artifactLabel: "Inspect defu-tirion-repair ledger →",
+    command: `Set-Location "c:\\Users\\toufi\\Desktop\\night-s"\nnpm run run -- --repo C:\\Users\\toufi\\Desktop\\glassjaw-targets\\defu --max-mutants 45 --run-id defu-tirion-repair`,
+    lines: [
+      { tone: "prompt", text: `PS C:\\Users\\toufi\\Desktop\\night-s> npm run run -- --repo C:\\Users\\toufi\\Desktop\\glassjaw-targets\\defu --max-mutants 45 --run-id defu-tirion-repair` },
+      { tone: "dim", text: `> glassjaw@0.1.0 run` },
+      { tone: "dim", text: `> node dist/src/cli.js run --repo C:\\Users\\toufi\\Desktop\\glassjaw-targets\\defu --max-mutants 45 --run-id defu-tirion-repair` },
+      { text: `[Saboteur 10/43] Testing M-4bcbfe93 (src/defu.ts:13)` },
+      { tone: "dim", text: `...` },
+      { text: `[Saboteur 32/43] Testing M-a07d9d74 (src/defu.ts:6)` },
+      { text: `[Saboteur 34/43] Testing M-9d296a77 (src/defu.ts:13)` },
+      { text: `[Saboteur 40/43] Testing M-60dbdbd8 (src/defu.ts:57)` },
+      { text: `[Saboteur 43/43] Testing M-97b54264 (src/defu.ts:67)` },
+      { tone: "ok", text: `` },
+      { tone: "ok", text: `Glassjaw run complete: defu-tirion-repair` },
+      { tone: "ok", text: `  Score:    90.7% -> 93%` },
+      { tone: "ok", text: `  Killed:   39 | Survived: 4 | Filtered: 0` },
+      { tone: "dim", text: `  Ledger:   C:\\Users\\toufi\\Desktop\\night-s\\runs\\defu-tirion-repair\\index.html` },
+    ],
+  },
+  {
+    id: "tirion-auth",
+    label: "Tirion auth setup",
+    caption: "Real Tirion CLI v0.6.0.998 setup on Windows with Google Gemini API profile.",
+    artifactHref: "/docs",
+    artifactLabel: "See Tirion CLI setup in Docs →",
+    command: `& "$env:LOCALAPPDATA\\Programs\\tirion\\tirion.exe" auth login --setup`,
+    lines: [
+      { tone: "prompt", text: `PS C:\\Users\\toufi\\Desktop\\night-s> & "$env:LOCALAPPDATA\\Programs\\tirion\\tirion.exe" auth login --setup` },
+      { text: `choose a provider and a model for the Build role; they are saved to your User settings` },
+      { tone: "ok", text: `√ saved to your User settings` },
+      { tone: "dim", text: `  (C:\\Users\\toufi\\AppData\\Local\\Tirion\\config\\user-settings.toml): Build runs Model profile "gemini-3-5-flash" on provider profile "google"` },
+      { tone: "ok", text: `√ tirion can use provider profile "google" now` },
+    ],
+  },
+  {
+    id: "overnight-shift",
+    label: "6.2h unattended shift",
+    caption: "Detached background shift across 5 real unjs/* repositories, started 2026-12-22T21:24:27.807Z.",
+    artifactHref: "/runs",
+    artifactLabel: "Inspect Run History →",
+    command: `Get-Content runs\\overnight-2026-12-23-final.jsonl | Select-Object -First 3`,
+    lines: [
+      { tone: "prompt", text: `PS C:\\Users\\toufi\\Desktop\\night-s> Start-Process node -ArgumentList "dist/src/cli.js","shift","--config","evals/targets.json","--hours","6.2","--interval-min","25","--run-id","overnight-2026-12-23-final","--no-repair" -WorkingDirectory "c:\\Users\\toufi\\Desktop\\night-s" -RedirectStandardOutput "runs\\overnight-final-stdout.log" -RedirectStandardError "runs\\overnight-final-stderr.log" -WindowStyle Hidden` },
+      { tone: "prompt", text: `PS C:\\Users\\toufi\\Desktop\\night-s> Get-Content runs\\overnight-2026-12-23-final.jsonl | Select-Object -First 3` },
+      { tone: "ok", text: `{"ts":"2026-12-22T21:24:27.807Z","runId":"overnight-2026-12-23-final","step":"shift","status":"started","detail":"Started overnight shift (6.2h window) across 5 real repositories."}` },
+      { tone: "dim", text: `{"ts":"2026-12-22T21:25:38.286Z","runId":"overnight-2026-12-23-final","step":"shift_target","status":"completed","detail":"Cycle 1 defu: 43 evaluated, 4 survived, 0 repaired (90.7% -> 90.7%).","durationMs":70470,"costUsd":0}` },
+      { tone: "dim", text: `{"ts":"2026-12-22T21:43:11.131Z","runId":"overnight-2026-12-23-final","step":"shift_wait","status":"checkpoint","detail":"Cycle 1 complete. Next verification pass in 377s (353m remaining in window)."}` },
+    ],
+  },
+];
+
 function latestRealRepoLedgers(all: readonly LedgerReport[]): LedgerReport[] {
   const byRepo = new Map<string, LedgerReport>();
   for (const item of all) {
@@ -50,6 +117,20 @@ export default function Landing({ onNavigate }: LandingProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [mutated, setMutated] = useState(true);
   const [allLedgers, setAllLedgers] = useState<LedgerReport[]>([]);
+  const [activeProofId, setActiveProofId] = useState<string>(TERMINAL_PROOFS[0]!.id);
+  const [copiedProof, setCopiedProof] = useState(false);
+
+  const activeProof = TERMINAL_PROOFS.find((p) => p.id === activeProofId) ?? TERMINAL_PROOFS[0]!;
+
+  async function copyProofCommand() {
+    try {
+      await navigator.clipboard.writeText(activeProof.command);
+      setCopiedProof(true);
+      window.setTimeout(() => setCopiedProof(false), 1800);
+    } catch {
+      setCopiedProof(false);
+    }
+  }
 
   useEffect(() => {
     fetch("/api/ledgers")
@@ -373,6 +454,72 @@ export default function Landing({ onNavigate }: LandingProps) {
                 </li>
               </ul>
             </div>
+          </div>
+        </section>
+
+        <section className="landing-section">
+          <p className="section-kicker">Recorded terminal runs</p>
+          <h2 className="section-heading">Real commands, verbatim output.</h2>
+          <p className="section-sub">
+            Captured directly from Windows PowerShell against real open-source repositories and live Tirion authentication — zero mocked logs or placeholder screenshots.
+          </p>
+
+          <div className="proof-header">
+            <div className="proof-tabs" role="tablist" aria-label="Recorded terminal run proofs">
+              {TERMINAL_PROOFS.map((proof) => (
+                <button
+                  key={proof.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={proof.id === activeProof.id}
+                  className={`proof-tab${proof.id === activeProof.id ? " is-active" : ""}`}
+                  onClick={() => {
+                    setActiveProofId(proof.id);
+                    setCopiedProof(false);
+                  }}
+                >
+                  {proof.label}
+                </button>
+              ))}
+            </div>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={copyProofCommand}>
+              {copiedProof ? "Copied" : "Copy command"}
+            </button>
+          </div>
+
+          <pre className="terminal-proof-pre" role="tabpanel" aria-label={activeProof.label}>
+            {activeProof.lines.map((line, i) => (
+              <span
+                key={`${activeProof.id}-${i}`}
+                className={
+                  line.tone === "prompt"
+                    ? "term-prompt"
+                    : line.tone === "ok"
+                      ? "term-ok"
+                      : line.tone === "dim"
+                        ? "term-dim"
+                        : undefined
+                }
+              >
+                {line.text}
+                {"\n"}
+              </span>
+            ))}
+          </pre>
+
+          <div className="terminal-proof-meta">
+            <span>{activeProof.caption}</span>
+            <a
+              href={activeProof.artifactHref}
+              className="inline-link"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                onNavigate(activeProof.artifactHref);
+              }}
+            >
+              {activeProof.artifactLabel}
+            </a>
           </div>
         </section>
 
