@@ -1,0 +1,45 @@
+{
+  "name": "glassjaw",
+  "version": "0.1.0",
+  "description": "Autonomous mutation-testing blindspot hunter. Omega orchestrates, Tirion authors minimal tests, SonarQube gates every commit.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "glassjaw": "./dist/src/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src tests",
+    "scan": "node dist/src/cli.js scan",
+    "run": "node dist/src/cli.js run",
+    "shift": "node dist/src/cli.js shift",
+    "resume": "node dist/src/cli.js resume",
+    "plug-test": "node dist/src/cli.js plug-test",
+    "eval": "node evals/run-eval.mjs",
+    "report": "node dist/src/cli.js report",
+    "serve": "node dist/src/cli.js serve",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "verify": "npm run build && npm run lint && npm run test:coverage && npm run web:build"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.9.0",
+    "@future-agi/omega-memory": "1.9.0",
+    "@future-agi/omega-sdk": "1.9.0",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.35.0",
+    "@types/node": "^22.18.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "eslint": "^9.35.0",
+    "globals": "^16.3.0",
+    "typescript-eslint": "^8.42.0",
+    "vitest": "^3.2.4"
+  }
+}

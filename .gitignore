@@ -1,0 +1,25 @@
+# Dependencies & builds
+node_modules/
+dist/
+coverage/
+web/node_modules/
+web/dist/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Local ephemeral state & cloned targets
+state/
+.targets/
+patches/
+*.tmp
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

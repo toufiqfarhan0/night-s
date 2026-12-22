@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+web/node_modules
+web/dist
+.git
+.env
+.env.*
+state
+patches
+.targets
+*.log
