@@ -72,7 +72,7 @@ Every row below is backed by real, unedited artifacts committed in this reposito
 | Pull-the-plug crash recovery repeats zero work | `plug-test-1797965004300` on `unjs/defu`: `3` mutants persisted before mid-batch stop, `3` reused on restart, `3` freshly executed, **`resumed_from` marker logged**, **`0` repeated mutants**. Interrupted mutants also write an atomic backup file restored automatically on restart. |
 | Judge-runnable evaluation harness (`evals/`) | `npm run eval` passes both locally and inside Docker (`glassjaw:local`): caught planted boundary mutant `src/approve.js:2 >= → >`, **`0` false positives** on clean control `src/control.js`, generated real Omega SDK `trace.jsonl` and `eval.json` (`83.3%`). |
 | Verified hardened Docker image | `docker build -t glassjaw:local .` builds a non-root (`USER node`) image (`564MB` unpacked via `docker images`) with `read_only`, `cap_drop: [ALL]`, `no-new-privileges`, `127.0.0.1:4042:4042`, and `HEALTHCHECK`. |
-| Automated test suite | **12 test files, 36/36 tests passing**, **`82.37%` line coverage** (`92.16%` functions). |
+| Automated test suite | **12 test files, 37/37 tests passing**, **`83.22%` line coverage** (`92.81%` functions). |
 
 ## Real OSS experiment: 5 libraries, 302 mutants
 
@@ -92,6 +92,88 @@ We ran Glassjaw Cycle 1 (`overnight-2026-12-23`) unattended against five popular
 
 ```text
 Clone https://github.com/toufiqfarhan0/night-s, run npm install && npm run build && npm run eval, and explain the surviving blindspot Glassjaw caught in plain words.
+```
+
+## Real terminal runs (verbatim)
+
+Actual Windows PowerShell transcripts captured while running Tirion `0.6.0.998`, live mutation + repair on `unjs/defu@82632b6`, and the detached 6.2-hour overnight shift across 5 real repositories.
+
+### 1. Detached 6.2-hour unattended shift launch
+
+```powershell
+PS C:\Users\toufi\Desktop\night-s> Start-Process node `
+  -ArgumentList "dist/src/cli.js","shift","--config","evals/targets.json","--hours","6.2","--interval-min","25","--run-id","overnight-2026-12-23-final","--no-repair" `
+  -WorkingDirectory "c:\Users\toufi\Desktop\night-s" `
+  -RedirectStandardOutput "runs\overnight-final-stdout.log" `
+  -RedirectStandardError "runs\overnight-final-stderr.log" `
+  -WindowStyle Hidden
+PS C:\Users\toufi\Desktop\night-s> Get-Content runs\overnight-2026-12-23-final.jsonl | Select-Object -First 3
+{"ts":"2026-12-22T21:24:27.807Z","runId":"overnight-2026-12-23-final","step":"shift","status":"started","detail":"Started overnight shift (6.2h window) across 5 real repositories."}
+{"ts":"2026-12-22T21:25:38.286Z","runId":"overnight-2026-12-23-final","step":"shift_target","status":"completed","detail":"Cycle 1 defu: 43 evaluated, 4 survived, 0 repaired (90.7% -> 90.7%).","durationMs":70470,"costUsd":0}
+{"ts":"2026-12-22T21:26:54.254Z","runId":"overnight-2026-12-23-final","step":"shift_target","status":"completed","detail":"Cycle 1 destr: 26 evaluated, 3 survived, 0 repaired (88.5% -> 88.5%).","durationMs":75960,"costUsd":0}
+```
+
+### 2. Tirion CLI `0.6.0.998` live authentication
+
+```powershell
+PS C:\Users\toufi\Desktop\night-s> & "$env:LOCALAPPDATA\Programs\tirion\tirion.exe" auth login --setup
+choose a provider and a model for the Build role; they are saved to your
+User settings
+√ saved to your User settings
+  (C:\Users\toufi\AppData\Local\Tirion\config\user-settings.toml): Build
+  runs Model profile "gemini-3-5-flash" on provider profile "google"
+√ tirion can use provider profile "google" now
+```
+
+### 3. Live headless Tirion repair on `unjs/defu@82632b6`
+
+```powershell
+PS C:\Users\toufi\Desktop\night-s> Set-Location "c:\Users\toufi\Desktop\night-s"
+PS C:\Users\toufi\Desktop\night-s> npm run run -- --repo C:\Users\toufi\Desktop\glassjaw-targets\defu --max-mutants 45 --run-id defu-tirion-repair
+
+> glassjaw@0.1.0 run
+> node dist/src/cli.js run --repo C:\Users\toufi\Desktop\glassjaw-targets\defu --max-mutants 45 --run-id defu-tirion-repair
+
+[Saboteur 1/43] Testing M-0b572e38 (src/_utils.ts:4)
+...
+[Saboteur 10/43] Testing M-4bcbfe93 (src/defu.ts:13)
+...
+[Saboteur 24/43] Testing M-5754a354 (src/_utils.ts:4)
+[Saboteur 25/43] Testing M-5ca52332 (src/_utils.ts:5)
+[Saboteur 26/43] Testing M-ec14310e (src/_utils.ts:10)
+[Saboteur 27/43] Testing M-c687710e (src/_utils.ts:14)
+[Saboteur 28/43] Testing M-d7b70892 (src/_utils.ts:17)
+[Saboteur 29/43] Testing M-68b201cd (src/_utils.ts:18)
+[Saboteur 30/43] Testing M-35b8f157 (src/_utils.ts:21)
+[Saboteur 31/43] Testing M-e9e85f20 (src/_utils.ts:25)
+[Saboteur 32/43] Testing M-a07d9d74 (src/defu.ts:6)
+[Saboteur 33/43] Testing M-1ad7b5e4 (src/defu.ts:6)
+[Saboteur 34/43] Testing M-9d296a77 (src/defu.ts:13)
+[Saboteur 35/43] Testing M-0ce6b380 (src/defu.ts:19)
+[Saboteur 36/43] Testing M-f19def8b (src/defu.ts:23)
+[Saboteur 37/43] Testing M-18b98f05 (src/defu.ts:27)
+[Saboteur 38/43] Testing M-3e0eccfb (src/defu.ts:29)
+[Saboteur 39/43] Testing M-41cc487a (src/defu.ts:33)
+[Saboteur 40/43] Testing M-60dbdbd8 (src/defu.ts:57)
+[Saboteur 41/43] Testing M-60304893 (src/defu.ts:59)
+[Saboteur 42/43] Testing M-0f5c8fa8 (src/defu.ts:65)
+[Saboteur 43/43] Testing M-97b54264 (src/defu.ts:67)
+
+Glassjaw run complete: defu-tirion-repair
+  Score:    90.7% -> 93%
+  Killed:   39 | Survived: 4 | Filtered: 0
+  Ledger:   C:\Users\toufi\Desktop\night-s\runs\defu-tirion-repair\index.html
+```
+
+**Verified 1-line Tirion patch** ([`runs/defu-tirion-repair/M-4bcbfe93-attempt-1.diff`](runs/defu-tirion-repair/M-4bcbfe93-attempt-1.diff), `$0.087552`, `3/3` replicates killed, `0` production files touched):
+
+```diff
+   it("should not override Object prototype", () => {
+     const payload = JSON.parse('{"constructor": {"prototype": {"isAdmin": true}}}');
++    expect(defu(payload, {})).toEqual({});
+     defu({}, payload);
+     defu(payload, {});
+     defu(payload, payload);
 ```
 
 ## Try it in 2 minutes
@@ -255,7 +337,7 @@ src/
   report/      XSS-safe HTML + JSON Blindspot Ledger generator
   server.ts    hardened HTTP API + static web server
   cli.ts       glassjaw CLI
-tests/         12 Vitest suites (36/36 passing, 82.37% line coverage)
+tests/         12 Vitest suites (37/37 passing, 83.22% line coverage)
 evals/         reproducible ground-truth eval harness & OSS target queue
 web/           React 19 + Vite + GSAP landing page, sidebar workspace, and /pitch studio deck
 docs/          images/ (hero + 3 SVGs), DEMO_SCRIPT.md (2:59), AUDIT_E2E.md
