@@ -23,3 +23,7 @@ patches/
 Thumbs.db
 .vscode/
 .idea/
+.vercel
+
+.vercel
+.env*

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm --prefix web install",
+  "buildCommand": "npm run web:build && node scripts/export-vercel-data.mjs",
+  "outputDirectory": "web/dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/api/health", "destination": "/api/health.json" },
+    { "source": "/api/ledgers", "destination": "/api/ledgers.json" },
+    { "source": "/api/ledgers/:runId", "destination": "/api/ledgers/:runId.json" },
+    { "source": "/api/runs", "destination": "/api/runs.json" },
+    { "source": "/api/runs/:runId/events", "destination": "/api/runs/:runId/events.json" },
+    { "source": "/api/scans", "destination": "/api/scans.json" },
+    { "source": "/((?!api/|assets/|logos/).*)", "destination": "/index.html" }
+  ]
+}
