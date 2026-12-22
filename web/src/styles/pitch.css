@@ -1,0 +1,344 @@
+/* /pitch — Binary dark (#1C1C1C) & cadmium yellow (#F5D200) deck
+ * Adapted from zarazhangrui/beautiful-html-templates/templates/studio
+ * Strict flat rectangles (border-radius: 0), zero shadows, Barlow 900 + IBM Plex Mono.
+ */
+.pitch-viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #1c1c1c;
+  color: #f5d200;
+  font-family: var(--font-display);
+}
+
+.pitch-deck {
+  display: flex;
+  height: 100vh;
+  transition: transform 0.72s var(--ease-slide);
+  will-change: transform;
+}
+
+.pitch-slide {
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100vh;
+  padding: 5vh 5vw 10vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.pitch-slide.is-dark {
+  background: #1c1c1c;
+  color: #f5d200;
+}
+
+.pitch-slide.is-light {
+  background: #f5d200;
+  color: #1c1c1c;
+}
+
+.pitch-chrome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid currentColor;
+  opacity: 0.52;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pitch-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  padding: 2vh 0;
+}
+
+.pitch-body.align-end {
+  justify-content: flex-end;
+  padding-bottom: 4vh;
+}
+
+.pitch-display {
+  font-family: var(--font-display);
+  font-size: clamp(54px, 10.5vw, 152px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.pitch-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 6.8vw, 104px);
+  font-weight: 900;
+  line-height: 0.93;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.pitch-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.4vw, 66px);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+
+.pitch-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.68;
+  margin: 0 0 18px;
+}
+
+.pitch-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(17px, 1.6vw, 24px);
+  font-weight: 500;
+  line-height: 1.45;
+  max-width: 56ch;
+  margin: 20px 0 0;
+  opacity: 0.85;
+}
+
+.pitch-cover-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(245, 210, 0, 0.3);
+  padding-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.pitch-cover-meta span:nth-child(2) {
+  text-align: center;
+}
+
+.pitch-cover-meta span:nth-child(3) {
+  text-align: right;
+}
+
+.pitch-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4vw;
+  margin-top: 3vh;
+}
+
+.pitch-stat {
+  border-top: 2px solid currentColor;
+  padding-top: 16px;
+}
+
+.pitch-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.5vw, 84px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pitch-stat p {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 0 0 8px;
+}
+
+.pitch-stat small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+.pitch-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+  align-items: start;
+}
+
+.pitch-compare-left {
+  border-right: 2px solid currentColor;
+  padding-right: 4vw;
+}
+
+.pitch-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pitch-bullets li {
+  font-family: var(--font-sans);
+  font-size: clamp(16px, 1.45vw, 22px);
+  line-height: 1.45;
+  padding: 12px 0 12px 1.2em;
+  text-indent: -1.2em;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.pitch-bullets li::before {
+  content: "\2014";
+  margin-right: 0.55em;
+  font-weight: 700;
+}
+
+.pitch-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5vw;
+  margin-top: 2vh;
+}
+
+.pitch-flow-step {
+  border-top: 2px solid currentColor;
+  padding-top: 14px;
+}
+
+.pitch-flow-step .step-n {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.6;
+  margin-bottom: 10px;
+}
+
+.pitch-flow-step strong {
+  display: block;
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.pitch-flow-step p {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.85;
+}
+
+.pitch-code {
+  background: #141413;
+  color: #f5f2eb;
+  border-top: 2px solid #f5d200;
+  padding: 20px 24px;
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 1.1vw, 15px);
+  line-height: 1.65;
+  margin: 0;
+  overflow-x: auto;
+}
+
+.pitch-code-mark {
+  background: #f5d200;
+  color: #1c1c1c;
+  padding: 0 5px;
+  font-weight: 600;
+}
+
+/* Fixed navigation controls with consistent button size */
+.pitch-nav-bar {
+  position: fixed;
+  left: 5vw;
+  right: 5vw;
+  bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.pitch-nav-bar > * {
+  pointer-events: auto;
+}
+
+.pitch-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pitch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: currentColor;
+  opacity: 0.36;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.pitch-dot.active {
+  opacity: 1;
+  transform: scale(1.45);
+}
+
+.pitch-nav-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pitch-nav-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pitch-nav-btn:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+@media (max-width: 860px) {
+  .pitch-stats,
+  .pitch-split,
+  .pitch-flow {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .pitch-compare-left {
+    border-right: none;
+    border-bottom: 2px solid currentColor;
+    padding-right: 0;
+    padding-bottom: 16px;
+  }
+}
