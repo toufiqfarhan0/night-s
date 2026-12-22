@@ -13,6 +13,7 @@ import {
   type JsonObject,
 } from "@future-agi/omega-core";
 import { withTraceSink } from "@future-agi/omega-sdk";
+import { resolveBin } from "../core/bin.js";
 import { checkPatchIntegrity } from "../core/integrity.js";
 import { describeMutantImpact, generateMutants } from "../core/mutators.js";
 import { detectTestCommand, executeMutantInPlace, runCommandWithTreeKill } from "../core/runner.js";
@@ -156,7 +157,7 @@ async function verifyReplicates(input: {
 }
 
 function applyPatchToRepo(repoPath: string, patchPath: string): void {
-  execFileSync("git", [...SAFE_GIT_FLAGS, "apply", "--whitespace=nowarn", patchPath], {
+  execFileSync(resolveBin("git"), [...SAFE_GIT_FLAGS, "apply", "--whitespace=nowarn", patchPath], {
     cwd: repoPath,
     windowsHide: true,
   });
@@ -164,7 +165,7 @@ function applyPatchToRepo(repoPath: string, patchPath: string): void {
 
 function revertPatchFromRepo(repoPath: string, patchPath: string): void {
   try {
-    execFileSync("git", [...SAFE_GIT_FLAGS, "apply", "-R", "--whitespace=nowarn", patchPath], {
+    execFileSync(resolveBin("git"), [...SAFE_GIT_FLAGS, "apply", "-R", "--whitespace=nowarn", patchPath], {
       cwd: repoPath,
       windowsHide: true,
     });

@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { resolveBin } from "./bin.js";
 import { applyMutantToText } from "./mutators.js";
 import { minimalSafeEnv, redactSecrets, resolveInside } from "./safety.js";
 import type { Mutant, MutantExecution, TestExecResult } from "./types.js";
@@ -11,7 +12,7 @@ export function killProcessTree(pid: number): void {
   if (!Number.isInteger(pid) || pid <= 0) return;
   try {
     if (process.platform === "win32") {
-      const killer = spawn("taskkill", ["/F", "/T", "/PID", String(pid)], {
+      const killer = spawn(resolveBin("taskkill"), ["/F", "/T", "/PID", String(pid)], {
         stdio: "ignore",
         windowsHide: true,
       });

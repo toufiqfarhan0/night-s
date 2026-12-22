@@ -25,7 +25,7 @@ const IGNORED_DIRS = new Set([
   "patches",
 ]);
 const LOG_OBJECTS = new Set(["console", "logger", "log", "pino", "winston"]);
-const TEST_FILE_PATTERN = /(?:^|[/\\])(?:tests?|__tests__|spec|e2e)(?:[/\\])|\.(?:test|spec)\.[cm]?[jt]sx?$/i;
+const TEST_FILE_PATTERN = /(?:(?:^|[/\\])(?:tests?|__tests__|spec|e2e)(?:[/\\]))|(?:\.(?:test|spec)\.[cm]?[jt]sx?$)/i;
 
 const EQUALITY_SWAPS = new Map<ts.SyntaxKind, string>([
   [ts.SyntaxKind.GreaterThanEqualsToken, ">"],

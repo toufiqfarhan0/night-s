@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { resolveBin } from "../core/bin.js";
 import type { Mutant, SonarGateVerdict, VerificationResult } from "../core/types.js";
 
 export interface PullRequestBodyInput {
@@ -19,7 +20,7 @@ export interface PullRequestResult {
 export type GhExecutor = (args: string[], cwd: string) => string;
 
 function defaultGhExec(args: string[], cwd: string): string {
-  return execFileSync("gh", args, {
+  return execFileSync(resolveBin("gh"), args, {
     cwd,
     encoding: "utf8",
     windowsHide: true,
@@ -53,7 +54,7 @@ export function buildPullRequestBody(input: PullRequestBodyInput): string {
 
 export function currentGitSha(repoPath: string): string {
   try {
-    return execFileSync("git", ["rev-parse", "HEAD"], {
+    return execFileSync(resolveBin("git"), ["rev-parse", "HEAD"], {
       cwd: repoPath,
       encoding: "utf8",
       windowsHide: true,

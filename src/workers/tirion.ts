@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { resolveBin } from "../core/bin.js";
 import { killProcessTree } from "../core/runner.js";
 import { minimalSafeEnv, redactSecrets, SAFE_GIT_FLAGS } from "../core/safety.js";
 import type { Mutant, SonarIssueSummary } from "../core/types.js";
@@ -96,7 +97,7 @@ export function scrubEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEn
 
 export function isTirionInstalled(tirionBin = "tirion"): boolean {
   try {
-    execFileSync(tirionBin, ["--version"], { stdio: "ignore", windowsHide: true });
+    execFileSync(resolveBin(tirionBin), ["--version"], { stdio: "ignore", windowsHide: true });
     return true;
   } catch {
     return false;
@@ -109,7 +110,7 @@ export function defaultTirionExecutor(
   resultFile: string,
   sessionId: string,
 ): Promise<{ exitCode: number; unavailable?: boolean }> {
-  const bin = task.tirionBin ?? process.env.TIRION_BIN ?? "tirion";
+  const bin = resolveBin(task.tirionBin ?? process.env.TIRION_BIN ?? "tirion");
   if (!isTirionInstalled(bin)) {
     return Promise.resolve({ exitCode: 127, unavailable: true });
   }
@@ -211,10 +212,11 @@ function writeCostCap(worktree: string, usd: number): boolean {
 }
 
 function resetWorktreeChanges(worktree: string): void {
+  const gitBin = resolveBin("git");
   try {
-    execFileSync("git", [...SAFE_GIT_FLAGS, "checkout", "--", "."], { cwd: worktree, stdio: "ignore", windowsHide: true });
+    execFileSync(gitBin, [...SAFE_GIT_FLAGS, "checkout", "--", "."], { cwd: worktree, stdio: "ignore", windowsHide: true });
     execFileSync(
-      "git",
+      gitBin,
       [...SAFE_GIT_FLAGS, "clean", "-fd", "--exclude=" + SETTINGS_FILE],
       { cwd: worktree, stdio: "ignore", windowsHide: true },
     );
@@ -224,9 +226,10 @@ function resetWorktreeChanges(worktree: string): void {
 }
 
 function capturePatch(worktree: string, patchPath: string): { patchPath: string; patchHash: string } | undefined {
+  const gitBin = resolveBin("git");
   const excludeSpec = [":(exclude)" + SETTINGS_FILE];
   const untracked = execFileSync(
-    "git",
+    gitBin,
     [...SAFE_GIT_FLAGS, "ls-files", "-z", "--others", "--exclude-standard", "--", ".", ...excludeSpec],
     {
       cwd: worktree,
@@ -235,7 +238,7 @@ function capturePatch(worktree: string, patchPath: string): { patchPath: string;
   );
   if (untracked.length > 0) {
     execFileSync(
-      "git",
+      gitBin,
       [...SAFE_GIT_FLAGS, "--literal-pathspecs", "add", "--intent-to-add", "--pathspec-from-file=-", "--pathspec-file-nul"],
       {
         cwd: worktree,
@@ -244,7 +247,7 @@ function capturePatch(worktree: string, patchPath: string): { patchPath: string;
     );
   }
   const diff = execFileSync(
-    "git",
+    gitBin,
     [...SAFE_GIT_FLAGS, "diff", "--no-ext-diff", "--no-textconv", "--binary", "--", ".", ...excludeSpec],
     {
       cwd: worktree,
