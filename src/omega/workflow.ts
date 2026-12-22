@@ -99,6 +99,26 @@ function repoBaseName(repoPath: string): string {
   return parts[parts.length - 1] ?? "repo";
 }
 
+function restoreBackupIfInterrupted(stateDir: string, runId: string, logPath: string): void {
+  const backupFile = join(stateDir, "active-mutant-backup.json");
+  if (!existsSync(backupFile)) return;
+  try {
+    const saved = JSON.parse(readFileSync(backupFile, "utf8")) as { targetPath?: string; originalText?: string };
+    if (typeof saved.targetPath === "string" && typeof saved.originalText === "string") {
+      writeFileSync(saved.targetPath, saved.originalText, "utf8");
+      appendRunEvent(logPath, {
+        ts: new Date().toISOString(),
+        runId,
+        step: "baseline",
+        status: "resumed_from",
+        detail: `Restored interrupted mutant file ${saved.targetPath} after hard crash.`,
+      });
+    }
+  } finally {
+    rmSync(backupFile, { force: true });
+  }
+}
+
 function writeHeartbeat(stateDir: string, runId: string): void {
   mkdirSync(stateDir, { recursive: true });
   const file = join(stateDir, "heartbeat.json");
@@ -516,6 +536,7 @@ export async function runGlassjawShift(options: ShiftOptions): Promise<LedgerRep
           { runId: options.runId, repoName },
           async () => {
             writeHeartbeat(options.stateDir, options.runId);
+            restoreBackupIfInterrupted(options.stateDir, options.runId, logPath);
             const baselineCmd = detectTestCommand(options.repoPath);
             const baseline = await runCommandWithTreeKill({
               command: baselineCmd.command,
@@ -631,6 +652,7 @@ export async function runGlassjawShift(options: ShiftOptions): Promise<LedgerRep
                   repoPath: options.repoPath,
                   mutant,
                   timeoutMs,
+                  backupFile: join(options.stateDir, "active-mutant-backup.json"),
                 });
                 store.set(execResult);
                 appendRunEvent(logPath, {

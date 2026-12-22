@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { resolveBin } from "./bin.js";
 import { applyMutantToText } from "./mutators.js";
 import { minimalSafeEnv, redactSecrets, resolveInside } from "./safety.js";
@@ -148,11 +148,19 @@ export async function executeMutantInPlace(input: {
   timeoutMs: number;
   command?: string;
   args?: string[];
+  backupFile?: string;
 }): Promise<MutantExecution> {
   const absFile = resolveInside(input.repoPath, input.mutant.filePath);
   const originalText = readFileSync(absFile, "utf8");
   const mutatedText = applyMutantToText(originalText, input.mutant);
   const testCmd = input.command && input.args ? { command: input.command, args: input.args } : detectTestCommand(input.repoPath);
+
+  if (input.backupFile) {
+    mkdirSync(dirname(input.backupFile), { recursive: true });
+    const tmpBackup = `${input.backupFile}.tmp`;
+    writeFileSync(tmpBackup, JSON.stringify({ targetPath: absFile, originalText }), "utf8");
+    renameSync(tmpBackup, input.backupFile);
+  }
 
   let result: TestExecResult;
   try {
@@ -165,6 +173,9 @@ export async function executeMutantInPlace(input: {
     });
   } finally {
     writeFileSync(absFile, originalText, "utf8");
+    if (input.backupFile) {
+      rmSync(input.backupFile, { force: true });
+    }
   }
 
   let status: MutantExecution["status"];

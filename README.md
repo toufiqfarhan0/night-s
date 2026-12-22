@@ -1,5 +1,10 @@
 # Glassjaw
 
+[![CI](https://github.com/toufiqfarhan0/night-s/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/toufiqfarhan0/night-s/actions/workflows/ci.yml)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=toufiqfarhan0_night-s&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=toufiqfarhan0_night-s)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node 22](https://img.shields.io/badge/node-%E2%89%A522.18-339933?logo=nodedotjs&logoColor=white)](package.json)
+
 Your test suite says **95% covered** — then you flip a single `>=` to `>` and CI stays completely green. Thousands of engineering teams rely on line coverage as a safety net while unasserted boundary conditions, flipped boolean guards, and dropped negations slip straight into production. Running mutation testing in PR CI takes hours, so teams skip it completely.
 
 That's why we built **Glassjaw**: an autonomous **mutation-testing blindspot hunter** that runs while you sleep. **Omega** orchestrates a four-agent crew with crash-safe checkpointing, **Tirion** authors minimal test-only fixes in isolated worktrees, and **SonarQube Cloud** gates every commit on its exact full SHA before anything can be approved.
@@ -169,7 +174,7 @@ Industry evidence motivating this workflow:
 
 - **Real 6-hour run still pending:** No logs are faked or staged. Check [`docs/AUDIT_E2E.md`](docs/AUDIT_E2E.md) for the exact checklist of remaining account/submission tasks (installing Tirion CLI, connecting SonarQube Cloud, executing the 6 consecutive hour unattended run, recording the <=3:00 video).
 - **In-place mutation:** Current `Saboteur` restores source files in `finally` blocks on the target repo path; run against clean cloned worktrees/forks, never uncommitted local work.
-- **Tirion fallback:** When `tirion` is not on `PATH`, Glassjaw honestly records `tirion_unavailable` in the ledger and `What Went Wrong` rather than synthesizing fake patches.
+- **Tirion fallback:** In repair mode (`glassjaw run` / `glassjaw shift`), when `tirion` is not installed or signed in, Glassjaw honestly records `tirion_unavailable` in the ledger and `What Went Wrong` rather than synthesizing fake patches (scan-only mode `--no-repair` / `glassjaw scan` skips repair entirely).
 
 ## CLI and HTTP API
 
