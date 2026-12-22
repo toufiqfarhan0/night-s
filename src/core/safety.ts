@@ -9,6 +9,8 @@ const TOKEN_PATTERNS: readonly RegExp[] = [
   /sk-[A-Za-z0-9_-]{20,}/g,
   /sqp_[A-Za-z0-9]{20,}/g,
   /Bearer\s+[A-Za-z0-9._-]{20,}/gi,
+  /https:\/\/hooks\.slack\.com\/services\/[A-Za-z0-9/_-]+/gi,
+  /https:\/\/(?:discord|discordapp)\.com\/api\/webhooks\/\d+\/[A-Za-z0-9_-]+/gi,
 ];
 
 const SAFE_ENV_KEYS = [

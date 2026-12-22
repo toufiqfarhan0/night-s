@@ -5,6 +5,7 @@ import { assertValidRunId } from "./core/safety.js";
 import { loadShiftTargets, runOvernightShift } from "./omega/shift.js";
 import { runGlassjawShift } from "./omega/workflow.js";
 import { writeLedgerArtifacts } from "./report/ledger.js";
+import { parseMorningWebhook, sendMorningWebhook } from "./report/notify.js";
 import { startServer } from "./server.js";
 import { MutantStore } from "./store/mutant-store.js";
 import { readRunEvents } from "./store/run-log.js";
@@ -27,6 +28,8 @@ const ALLOWED_ENV_KEYS = new Set([
   "GLASSJAW_MAX_ATTEMPTS",
   "GLASSJAW_PORT",
   "GLASSJAW_HOST",
+  "MORNING_WEBHOOK_URL",
+  "GLASSJAW_ALLOW_REMOTE_CLONE",
 ]);
 
 function loadDotEnv(filePath: string): void {
@@ -303,6 +306,13 @@ async function main(): Promise<void> {
     console.log("\nSIGTERM received — finishing current mutant cleanly and checkpointing...");
   });
 
+  const webhookUrl = process.env.MORNING_WEBHOOK_URL;
+  if (webhookUrl && !parseMorningWebhook(webhookUrl)) {
+    console.error("Error: MORNING_WEBHOOK_URL must be a valid HTTPS Slack or Discord incoming webhook.");
+    process.exitCode = 1;
+    return;
+  }
+
   const report = await runGlassjawShift({
     repoPath,
     stateDir: join(stateDir, runId),
@@ -320,6 +330,14 @@ async function main(): Promise<void> {
   console.log(`  Score:    ${report.mutationScoreBefore}% -> ${report.mutationScoreAfter}%`);
   console.log(`  Killed:   ${report.killedCount} | Survived: ${report.survivedCount} | Filtered: ${report.mutantsFiltered}`);
   console.log(`  Ledger:   ${out.htmlPath}`);
+
+  if (webhookUrl) {
+    const wh = await sendMorningWebhook(webhookUrl, report);
+    console.log(`  Webhook:  ${wh.note}`);
+    if (!wh.ok) {
+      process.exitCode = 1;
+    }
+  }
 }
 
 main().catch((err) => {
