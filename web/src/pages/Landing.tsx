@@ -93,7 +93,11 @@ const TERMINAL_PROOFS: readonly TerminalProof[] = [
     artifactLabel: "Inspect Run History →",
     command: `Get-Content runs\\overnight-2026-12-23-final.jsonl | Select-Object -First 3`,
     lines: [
-      { tone: "prompt", text: `PS C:\\Users\\toufi\\Desktop\\night-s> Start-Process node -ArgumentList "dist/src/cli.js","shift","--config","evals/targets.json","--hours","6.2","--interval-min","25","--run-id","overnight-2026-12-23-final","--no-repair" -WorkingDirectory "c:\\Users\\toufi\\Desktop\\night-s" -RedirectStandardOutput "runs\\overnight-final-stdout.log" -RedirectStandardError "runs\\overnight-final-stderr.log" -WindowStyle Hidden` },
+      { tone: "prompt", text: `PS C:\\Users\\toufi\\Desktop\\night-s> Start-Process node \`` },
+      { tone: "prompt", text: `  -ArgumentList "dist/src/cli.js","shift","--config","evals/targets.json","--hours","6.2","--interval-min","25","--run-id","overnight-2026-12-23-final","--no-repair" \`` },
+      { tone: "prompt", text: `  -WorkingDirectory "c:\\Users\\toufi\\Desktop\\night-s" \`` },
+      { tone: "prompt", text: `  -RedirectStandardOutput "runs\\overnight-final-stdout.log" \`` },
+      { tone: "prompt", text: `  -RedirectStandardError "runs\\overnight-final-stderr.log" -WindowStyle Hidden` },
       { tone: "prompt", text: `PS C:\\Users\\toufi\\Desktop\\night-s> Get-Content runs\\overnight-2026-12-23-final.jsonl | Select-Object -First 3` },
       { tone: "ok", text: `{"ts":"2026-12-22T21:24:27.807Z","runId":"overnight-2026-12-23-final","step":"shift","status":"started","detail":"Started overnight shift (6.2h window) across 5 real repositories."}` },
       { tone: "dim", text: `{"ts":"2026-12-22T21:25:38.286Z","runId":"overnight-2026-12-23-final","step":"shift_target","status":"completed","detail":"Cycle 1 defu: 43 evaluated, 4 survived, 0 repaired (90.7% -> 90.7%).","durationMs":70470,"costUsd":0}` },

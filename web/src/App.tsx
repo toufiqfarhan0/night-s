@@ -7,11 +7,12 @@ import Pitch from "./pages/Pitch";
 type RoutePath = "/" | "/docs" | "/ledger" | "/runs" | "/methodology" | "/pitch";
 
 function parseRoute(pathname: string): RoutePath {
-  if (pathname === "/docs") return "/docs";
-  if (pathname === "/ledger") return "/ledger";
-  if (pathname === "/runs") return "/runs";
-  if (pathname === "/methodology") return "/methodology";
-  if (pathname === "/pitch") return "/pitch";
+  const clean = pathname.split("?")[0]?.split("#")[0] ?? "/";
+  if (clean === "/docs") return "/docs";
+  if (clean === "/ledger") return "/ledger";
+  if (clean === "/runs") return "/runs";
+  if (clean === "/methodology") return "/methodology";
+  if (clean === "/pitch") return "/pitch";
   return "/";
 }
 
@@ -25,7 +26,8 @@ export default function App() {
   }, []);
 
   const navigate = (to: string) => {
-    if (to === window.location.pathname) return;
+    const current = window.location.pathname + window.location.search;
+    if (to === current) return;
     window.history.pushState({}, "", to);
     setRoute(parseRoute(to));
     window.scrollTo({ top: 0, behavior: "instant" });
