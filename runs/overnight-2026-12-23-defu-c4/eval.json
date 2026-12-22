@@ -1,0 +1,76 @@
+{
+  "name": "glassjaw-overnight-2026-12-23-defu-c4",
+  "startedAt": "2026-12-22T20:48:05.883Z",
+  "durationMs": 0.12310000043362379,
+  "aborted": false,
+  "results": [
+    {
+      "index": 0,
+      "example": {
+        "id": "overnight-2026-12-23-defu-c4",
+        "input": {
+          "repoName": "defu",
+          "commitSha": "82632b66f5914e9946edce300e10633a3d5c0cb7",
+          "mutantsEvaluated": 43,
+          "mutantsFiltered": 0
+        },
+        "reference": {
+          "zeroRepeatedMutants": true,
+          "readOnlyProduction": true
+        }
+      },
+      "output": {
+        "mutationScoreBefore": 90.7,
+        "mutationScoreAfter": 90.7,
+        "survivedCount": 4,
+        "repairedCount": 0,
+        "refusedCount": 0,
+        "repeatedMutants": 0,
+        "filteredNoiseRatio": 0
+      },
+      "scores": [
+        {
+          "key": "crash_safety_zero_repeats",
+          "score": 1
+        },
+        {
+          "key": "mutation_score_after",
+          "score": 0.907
+        },
+        {
+          "key": "survivor_triage_rate",
+          "score": 0
+        }
+      ],
+      "evaluatorErrors": [],
+      "durationMs": 0.06159999966621399
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "notRun": 0,
+    "evaluatorErrors": {},
+    "scores": {
+      "crash_safety_zero_repeats": {
+        "count": 1,
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "mutation_score_after": {
+        "count": 1,
+        "mean": 0.907,
+        "min": 0.907,
+        "max": 0.907
+      },
+      "survivor_triage_rate": {
+        "count": 1,
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      }
+    }
+  }
+}

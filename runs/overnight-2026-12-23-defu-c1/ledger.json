@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "runId": "overnight-2026-12-23-defu-c1",
+  "generatedAt": "2026-12-22T19:34:27.032Z",
+  "repoName": "defu",
+  "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/defu",
+  "commitSha": "82632b66f5914e9946edce300e10633a3d5c0cb7",
+  "startedAt": "2026-12-22T19:32:56.332Z",
+  "endedAt": "2026-12-22T19:34:27.032Z",
+  "durationSeconds": 90.7,
+  "resumedCount": 0,
+  "repeatedMutants": 0,
+  "filesScanned": 5,
+  "mutantsGenerated": 43,
+  "mutantsFiltered": 0,
+  "filteredByReason": {},
+  "mutantsEvaluated": 43,
+  "killedCount": 39,
+  "survivedCount": 4,
+  "timeoutCount": 0,
+  "compileErrorCount": 0,
+  "repairedCount": 0,
+  "refusedCount": 0,
+  "equivalentCount": 0,
+  "mutationScoreBefore": 90.7,
+  "mutationScoreAfter": 90.7,
+  "totalCostUsd": 0,
+  "survivors": [
+    {
+      "mutant": {
+        "id": "M-4bcbfe93",
+        "key": "4bcbfe933ebc5bb7fc922f6e",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/defu",
+        "commitSha": "82632b66f5914e9946edce300e10633a3d5c0cb7",
+        "filePath": "src/defu.ts",
+        "line": 13,
+        "column": 29,
+        "start": 479,
+        "end": 481,
+        "operator": "LogicalOperator",
+        "original": "||",
+        "replacement": "&&",
+        "contextSnippet": "12:   for (const key of Object.keys(baseObject as Record<string, any>)) {\n13:     if (key === \"__proto__\" || key === \"constructor\") {\n14:       continue;",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "4bcbfe933ebc5bb7fc922f6e",
+        "status": "survived",
+        "durationMs": 1786,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T19:33:25.288Z",
+        "reused": false
+      },
+      "impactSummary": "Condition guard || flipped to && in src/defu.ts:13 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-c8d64c17",
+        "key": "c8d64c17997e5990058ea0ec",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/defu",
+        "commitSha": "82632b66f5914e9946edce300e10633a3d5c0cb7",
+        "filePath": "src/defu.ts",
+        "line": 29,
+        "column": 37,
+        "start": 907,
+        "end": 909,
+        "operator": "LogicalOperator",
+        "original": "&&",
+        "replacement": "||",
+        "contextSnippet": "28:       object[key] = [...value, ...object[key]];\n29:     } else if (isPlainObject(value) && isPlainObject(object[key])) {\n30:       object[key] = _defu(",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "c8d64c17997e5990058ea0ec",
+        "status": "survived",
+        "durationMs": 1883,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T19:33:41.193Z",
+        "reused": false
+      },
+      "impactSummary": "Condition guard && flipped to || in src/defu.ts:29 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-a07d9d74",
+        "key": "a07d9d7447d068e1eb8d3042",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/defu",
+        "commitSha": "82632b66f5914e9946edce300e10633a3d5c0cb7",
+        "filePath": "src/defu.ts",
+        "line": 6,
+        "column": 7,
+        "start": 253,
+        "end": 277,
+        "operator": "ConditionalExpression",
+        "original": "!isPlainObject(defaults)",
+        "replacement": "false",
+        "contextSnippet": "5: function _defu<T>(baseObject: T, defaults: any, namespace = \".\", merger?: Merger): T {\n6:   if (!isPlainObject(defaults)) {\n7:     return _defu(baseObject, {}, namespace, merger);",
+        "riskScore": 20,
+        "riskReasons": []
+      },
+      "execution": {
+        "mutantKey": "a07d9d7447d068e1eb8d3042",
+        "status": "survived",
+        "durationMs": 1772,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T19:34:06.007Z",
+        "reused": false
+      },
+      "impactSummary": "Branch at src/defu.ts:6 forced to false passed the full test suite."
+    },
+    {
+      "mutant": {
+        "id": "M-9d296a77",
+        "key": "9d296a77b5d037c14542f9d1",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/defu",
+        "commitSha": "82632b66f5914e9946edce300e10633a3d5c0cb7",
+        "filePath": "src/defu.ts",
+        "line": 13,
+        "column": 9,
+        "start": 459,
+        "end": 503,
+        "operator": "ConditionalExpression",
+        "original": "key === \"__proto__\" || key === \"constructor\"",
+        "replacement": "false",
+        "contextSnippet": "12:   for (const key of Object.keys(baseObject as Record<string, any>)) {\n13:     if (key === \"__proto__\" || key === \"constructor\") {\n14:       continue;",
+        "riskScore": 20,
+        "riskReasons": []
+      },
+      "execution": {
+        "mutantKey": "9d296a77b5d037c14542f9d1",
+        "status": "survived",
+        "durationMs": 2311,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T19:34:10.718Z",
+        "reused": false
+      },
+      "impactSummary": "Branch at src/defu.ts:13 forced to false passed the full test suite."
+    }
+  ],
+  "whatWentWrong": [],
+  "sonarProjectKey": "toufiqfarhan0_night-s"
+}

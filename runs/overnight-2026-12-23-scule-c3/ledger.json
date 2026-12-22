@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "runId": "overnight-2026-12-23-scule-c3",
+  "generatedAt": "2026-12-22T20:23:12.071Z",
+  "repoName": "scule",
+  "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/scule",
+  "commitSha": "5bc68048caad7c0e7de35842c83a510e8e1a7c4f",
+  "startedAt": "2026-12-22T20:23:05.246Z",
+  "endedAt": "2026-12-22T20:23:12.071Z",
+  "durationSeconds": 6.83,
+  "resumedCount": 0,
+  "repeatedMutants": 0,
+  "filesScanned": 2,
+  "mutantsGenerated": 33,
+  "mutantsFiltered": 0,
+  "filteredByReason": {},
+  "mutantsEvaluated": 33,
+  "killedCount": 32,
+  "survivedCount": 1,
+  "timeoutCount": 0,
+  "compileErrorCount": 0,
+  "repairedCount": 0,
+  "refusedCount": 0,
+  "equivalentCount": 0,
+  "mutationScoreBefore": 97,
+  "mutationScoreAfter": 97,
+  "totalCostUsd": 0,
+  "survivors": [
+    {
+      "mutant": {
+        "id": "M-2b8e665e",
+        "key": "2b8e665eb9514cd3763a06c6",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/scule",
+        "commitSha": "5bc68048caad7c0e7de35842c83a510e8e1a7c4f",
+        "filePath": "src/index.ts",
+        "line": 16,
+        "column": 7,
+        "start": 307,
+        "end": 332,
+        "operator": "ConditionalExpression",
+        "original": "NUMBER_CHAR_RE.test(char)",
+        "replacement": "false",
+        "contextSnippet": "15: export function isUppercase(char = \"\"): boolean | undefined {\n16:   if (NUMBER_CHAR_RE.test(char)) {\n17:     return undefined;",
+        "riskScore": 20,
+        "riskReasons": []
+      },
+      "execution": {
+        "mutantKey": "2b8e665eb9514cd3763a06c6",
+        "status": "survived",
+        "durationMs": 4790,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T19:36:30.316Z",
+        "reused": true
+      },
+      "impactSummary": "Branch at src/index.ts:16 forced to false passed the full test suite."
+    }
+  ],
+  "whatWentWrong": [],
+  "sonarProjectKey": "toufiqfarhan0_night-s"
+}

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+  <title>Glassjaw Blindspot Ledger — ufo</title>
+  <style>
+    body { margin: 0; font-family: "IBM Plex Sans", system-ui, sans-serif; background: #f5f2eb; color: #141413; line-height: 1.5; }
+    main { max-width: 1100px; margin: 0 auto; padding: 48px 24px 80px; }
+    header { border-bottom: 2px solid #141413; padding-bottom: 24px; margin-bottom: 32px; }
+    h1 { font-size: 40px; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .meta { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: rgba(20,20,19,.65); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; margin: 32px 0; }
+    .stat { border-top: 2px solid #141413; padding-top: 12px; }
+    .stat strong { display: block; font-size: 36px; font-variant-numeric: tabular-nums; }
+    table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid rgba(20,20,19,.15); vertical-align: top; }
+    th { font-family: "IBM Plex Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .mono { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+    code { background: #ece7dc; padding: 2px 6px; }
+    .wrong { margin-top: 40px; border-top: 2px solid #b91c1c; padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Glassjaw Blindspot Ledger</h1>
+      <div class="meta">ufo &middot; commit f06c800 &middot; run overnight-2026-12-23-ufo-c4 &middot; 9.57s</div>
+    </header>
+    <section class="stats">
+      <div class="stat"><span>Mutation Score</span><strong>80% &rarr; 80%</strong></div>
+      <div class="stat"><span>Mutants Evaluated</span><strong>120</strong></div>
+      <div class="stat"><span>Surviving Blindspots</span><strong>24</strong></div>
+      <div class="stat"><span>Noise Filtered</span><strong>0</strong></div>
+      <div class="stat"><span>Repeated on Resume</span><strong>0</strong></div>
+    </section>
+    <section>
+      <h2>Proven Survivors</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Location</th><th>Mutation</th><th>Operator</th><th>Status</th><th>Impact</th></tr>
+        </thead>
+        <tbody>
+          
+      <tr>
+        <td class="mono">M-dc7ae568</td>
+        <td class="mono">src/parse.ts:69</td>
+        <td><code>+</code> &rarr; <code>-</code></td>
+        <td>ArithmeticOperator</td>
+        <td>proven_survivor</td>
+        <td>Arithmetic flip + to - in src/parse.ts:69 went undetected.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-ff01cbb6</td>
+        <td class="mono">src/parse.ts:93</td>
+        <td><code>!protocol</code> &rarr; <code>protocol</code></td>
+        <td>UnaryOperator</td>
+        <td>proven_survivor</td>
+        <td>Negation dropped (!protocol -&gt; protocol) in src/parse.ts:93 without triggering a failure.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-761f4c51</td>
+        <td class="mono">src/punycode.ts:21</td>
+        <td><code>&gt;</code> &rarr; <code>&gt;=</code></td>
+        <td>EqualityOperator</td>
+        <td>proven_survivor</td>
+        <td>Boundary flip &gt; to &gt;= in src/punycode.ts:21 slipped past every test.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-364cb2bb</td>
+        <td class="mono">src/punycode.ts:51</td>
+        <td><code>&amp;&amp;</code> &rarr; <code>||</code></td>
+        <td>LogicalOperator</td>
+        <td>proven_survivor</td>
+        <td>Condition guard &amp;&amp; flipped to || in src/punycode.ts:51 without failing tests.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-529b05af</td>
+        <td class="mono">src/punycode.ts:51</td>
+        <td><code>&amp;&amp;</code> &rarr; <code>||</code></td>
+        <td>LogicalOperator</td>
+        <td>proven_survivor</td>
+        <td>Condition guard &amp;&amp; flipped to || in src/punycode.ts:51 without failing tests.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-f35af556</td>
+        <td class="mono">src/punycode.ts:51</td>
+        <td><code>&gt;=</code> &rarr; <code>&gt;</code></td>
+        <td>EqualityOperator</td>
+        <td>proven_survivor</td>
+        <td>Boundary flip &gt;= to &gt; in src/punycode.ts:51 slipped past every test.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-269e1122</td>
+        <td class="mono">src/punycode.ts:51</td>
+        <td><code>&lt;=</code> &rarr; <code>&lt;</code></td>
+        <td>EqualityOperator</td>
+        <td>proven_survivor</td>
+        <td>Boundary flip &lt;= to &lt; in src/punycode.ts:51 slipped past every test.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-c49f55af</td>
+        <td class="mono">src/punycode.ts:51</td>
+        <td><code>&lt;</code> &rarr; <code>&lt;=</code></td>
+        <td>EqualityOperator</td>
+        <td>proven_survivor</td>
+        <td>Boundary flip &lt; to &lt;= in src/punycode.ts:51 slipped past every test.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-b0e35940</td>
+        <td class="mono">src/punycode.ts:53</td>
+        <td><code>==</code> &rarr; <code>!=</code></td>
+        <td>EqualityOperator</td>
+        <td>proven_survivor</td>
+        <td>Boundary flip == to != in src/punycode.ts:53 slipped past every test.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-2961b075</td>
+        <td class="mono">src/punycode.ts:66</td>
+        <td><code>&lt;</code> &rarr; <code>&lt;=</code></td>
+        <td>EqualityOperator</td>
+        <td>proven_survivor</td>
+        <td>Boundary flip &lt; to &lt;= in src/punycode.ts:66 slipped past every test.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-c5630d03</td>
+        <td class="mono">src/punycode.ts:73</td>
+        <td><code>&lt;</code> &rarr; <code>&lt;=</code></td>
+        <td>EqualityOperator</td>
+        <td>proven_survivor</td>
+        <td>Boundary flip &lt; to &lt;= in src/punycode.ts:73 slipped past every test.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-bc0e769e</td>
+        <td class="mono">src/punycode.ts:76</td>
+        <td><code>&gt;</code> &rarr; <code>&gt;=</code></td>
+        <td>EqualityOperator</td>
+        <td>proven_survivor</td>
+        <td>Boundary flip &gt; to &gt;= in src/punycode.ts:76 slipped past every test.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-dcacdb88</td>
+        <td class="mono">src/punycode.ts:80</td>
+        <td><code>&gt;</code> &rarr; <code>&gt;=</code></td>
+        <td>EqualityOperator</td>
+        <td>proven_survivor</td>
+        <td>Boundary flip &gt; to &gt;= in src/punycode.ts:80 slipped past every test.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-d49eebb5</td>
+        <td class="mono">src/punycode.ts:83</td>
+        <td><code>&gt;=</code> &rarr; <code>&gt;</code></td>
+        <td>EqualityOperator</td>
+        <td>proven_survivor</td>
+        <td>Boundary flip &gt;= to &gt; in src/punycode.ts:83 slipped past every test.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-38651330</td>
+        <td class="mono">src/query.ts:58</td>
+        <td><code>&lt;</code> &rarr; <code>&lt;=</code></td>
+        <td>EqualityOperator</td>
+        <td>proven_survivor</td>
+        <td>Boundary flip &lt; to &lt;= in src/query.ts:58 slipped past every test.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-86450f2e</td>
+        <td class="mono">src/query.ts:62</td>
+        <td><code>||</code> &rarr; <code>&amp;&amp;</code></td>
+        <td>LogicalOperator</td>
+        <td>proven_survivor</td>
+        <td>Condition guard || flipped to &amp;&amp; in src/query.ts:62 without failing tests.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-7d34c725</td>
+        <td class="mono">src/url.ts:61</td>
+        <td><code>===</code> &rarr; <code>!==</code></td>
+        <td>EqualityOperator</td>
+        <td>proven_survivor</td>
+        <td>Boundary flip === to !== in src/url.ts:61 slipped past every test.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-507da214</td>
+        <td class="mono">src/url.ts:66</td>
+        <td><code>&gt;</code> &rarr; <code>&gt;=</code></td>
+        <td>EqualityOperator</td>
+        <td>proven_survivor</td>
+        <td>Boundary flip &gt; to &gt;= in src/url.ts:66 slipped past every test.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-536fb1d0</td>
+        <td class="mono">src/url.ts:112</td>
+        <td><code>&amp;&amp;</code> &rarr; <code>||</code></td>
+        <td>LogicalOperator</td>
+        <td>proven_survivor</td>
+        <td>Condition guard &amp;&amp; flipped to || in src/url.ts:112 without failing tests.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-0adac61d</td>
+        <td class="mono">src/utils.ts:107</td>
+        <td><code>&amp;&amp;</code> &rarr; <code>||</code></td>
+        <td>LogicalOperator</td>
+        <td>proven_survivor</td>
+        <td>Condition guard &amp;&amp; flipped to || in src/utils.ts:107 without failing tests.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-6abe9f80</td>
+        <td class="mono">src/utils.ts:406</td>
+        <td><code>||</code> &rarr; <code>&amp;&amp;</code></td>
+        <td>LogicalOperator</td>
+        <td>proven_survivor</td>
+        <td>Condition guard || flipped to &amp;&amp; in src/utils.ts:406 without failing tests.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-1a90f8b5</td>
+        <td class="mono">src/utils.ts:467</td>
+        <td><code>||</code> &rarr; <code>&amp;&amp;</code></td>
+        <td>LogicalOperator</td>
+        <td>proven_survivor</td>
+        <td>Condition guard || flipped to &amp;&amp; in src/utils.ts:467 without failing tests.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-ac0b84c8</td>
+        <td class="mono">src/utils.ts:644</td>
+        <td><code>!==</code> &rarr; <code>===</code></td>
+        <td>EqualityOperator</td>
+        <td>proven_survivor</td>
+        <td>Boundary flip !== to === in src/utils.ts:644 slipped past every test.</td>
+      </tr>
+
+      <tr>
+        <td class="mono">M-abf2f7ac</td>
+        <td class="mono">src/utils.ts:649</td>
+        <td><code>&amp;&amp;</code> &rarr; <code>||</code></td>
+        <td>LogicalOperator</td>
+        <td>proven_survivor</td>
+        <td>Condition guard &amp;&amp; flipped to || in src/utils.ts:649 without failing tests.</td>
+      </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="wrong">
+      <h2>What Went Wrong &amp; Honest Notes</h2>
+      <ul><li>No errors or refusals recorded in this run.</li></ul>
+    </section>
+  </main>
+</body>
+</html>
