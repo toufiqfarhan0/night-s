@@ -234,13 +234,22 @@ describe("runner and workflow integration", () => {
           body = chunk ? chunk.toString() : "";
         },
       } as unknown as ServerResponse;
-      handleRequest({ url } as IncomingMessage, res, {
-        port: 4042,
-        host: "127.0.0.1",
-        runsDir,
-        stateDir,
-        webDistDir: webDist,
-      });
+      handleRequest(
+        {
+          url,
+          method: "GET",
+          headers: { host: "127.0.0.1:4042" },
+          socket: { remoteAddress: "127.0.0.1" },
+        } as unknown as IncomingMessage,
+        res,
+        {
+          port: 4042,
+          host: "127.0.0.1",
+          runsDir,
+          stateDir,
+          webDistDir: webDist,
+        },
+      );
       return { status, body };
     };
 
