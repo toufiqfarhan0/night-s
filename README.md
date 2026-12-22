@@ -212,6 +212,8 @@ evals/
 
 - **[Practical Mutation Testing at Scale: A view from Google](https://arxiv.org/abs/2102.11378)** — Petrović, Ivanković, Fraser, Just (*IEEE TSE*, 2021) · [PDF](https://arxiv.org/pdf/2102.11378.pdf) · [DOI](https://doi.org/10.1109/TSE.2021.3107634)
 - **[Are Mutants a Valid Substitute for Real Faults in Software Testing?](https://doi.org/10.1145/2635868.2635929)** — Just et al. (*ACM FSE*, 2014) · [UW PDF](https://homes.cs.washington.edu/~mernst/pubs/mutation-effectiveness-fse2014.pdf)
+- **[Judge & Operator Runbook (`RUN.md`)](RUN.md)** — Fresh-clone, Docker, plug-test, detached 6.2-hour shift, and Tirion repair commands
+- **[Real Experiment Log (`EXPERIMENTS.md`)](EXPERIMENTS.md)** — Unedited Cycle 1–4 OSS metrics (`302` mutants, `45` survivors), Docker/clone evals, and plug-test verdicts
 - **[End-to-End Verification Audit](docs/AUDIT_E2E.md)** — Live rule-by-rule Night Shift compliance and honest gaps
 - **[2:55 Demo Video Script](docs/DEMO_SCRIPT.md)** — Timed shot list and spoken teleprompter script
 
