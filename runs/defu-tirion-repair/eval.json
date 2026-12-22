@@ -1,0 +1,76 @@
+{
+  "name": "glassjaw-defu-tirion-repair",
+  "startedAt": "2026-12-22T21:37:19.745Z",
+  "durationMs": 0.7920000000158325,
+  "aborted": false,
+  "results": [
+    {
+      "index": 0,
+      "example": {
+        "id": "defu-tirion-repair",
+        "input": {
+          "repoName": "defu",
+          "commitSha": "82632b66f5914e9946edce300e10633a3d5c0cb7",
+          "mutantsEvaluated": 43,
+          "mutantsFiltered": 0
+        },
+        "reference": {
+          "zeroRepeatedMutants": true,
+          "readOnlyProduction": true
+        }
+      },
+      "output": {
+        "mutationScoreBefore": 90.7,
+        "mutationScoreAfter": 93,
+        "survivedCount": 4,
+        "repairedCount": 1,
+        "refusedCount": 0,
+        "repeatedMutants": 0,
+        "filteredNoiseRatio": 0
+      },
+      "scores": [
+        {
+          "key": "crash_safety_zero_repeats",
+          "score": 1
+        },
+        {
+          "key": "mutation_score_after",
+          "score": 0.93
+        },
+        {
+          "key": "survivor_triage_rate",
+          "score": 0.25
+        }
+      ],
+      "evaluatorErrors": [],
+      "durationMs": 0.3752000000094995
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "notRun": 0,
+    "evaluatorErrors": {},
+    "scores": {
+      "crash_safety_zero_repeats": {
+        "count": 1,
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "mutation_score_after": {
+        "count": 1,
+        "mean": 0.93,
+        "min": 0.93,
+        "max": 0.93
+      },
+      "survivor_triage_rate": {
+        "count": 1,
+        "mean": 0.25,
+        "min": 0.25,
+        "max": 0.25
+      }
+    }
+  }
+}

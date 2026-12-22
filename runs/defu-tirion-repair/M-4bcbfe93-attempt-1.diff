@@ -1,0 +1,12 @@
+diff --git a/test/defu.test.ts b/test/defu.test.ts
+index 9e24791..4924f1e 100644
+--- a/test/defu.test.ts
++++ b/test/defu.test.ts
+@@ -103,6 +103,7 @@ describe("defu", () => {
+ 
+   it("should not override Object prototype", () => {
+     const payload = JSON.parse('{"constructor": {"prototype": {"isAdmin": true}}}');
++    expect(defu(payload, {})).toEqual({});
+     defu({}, payload);
+     defu(payload, {});
+     defu(payload, payload);

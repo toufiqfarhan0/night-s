@@ -4,6 +4,34 @@ Every figure below comes verbatim from real, unedited Glassjaw executions record
 
 ---
 
+## 0. Live Headless Tirion Repair Proof (`defu-tirion-repair`)
+
+Executed live on **`unjs/defu@82632b6`** via **Omega (`workflow_run_23005d87-70d5-4d94-8007-c17d526280e0`)** → headless **Tirion `0.6.0.998`** (`google` / `gemini-3-5-flash`) → **Gatekeeper**:
+
+| Metric | Real Observed Result |
+| --- | --- |
+| Mutation Score | **`90.7%` → `93.0%`** (+2.3% real jump) |
+| Evaluated / Killed / Survived / Repaired | `43` / `39` / `4` / **`1`** (`M-4bcbfe93`) |
+| Tirion Session ID / Cost | `sess_50bacc120c593b63` · **`$0.087552`** (`$0.2103` total run) |
+| Replicate Kill Verification | **`3 / 3`** unmutated green, **`3 / 3`** mutated killed |
+| Production Files Edited | **`0`** (strictly test-only diff in `test/defu.test.ts:106`) |
+| Exact-SHA SonarQube Cloud Gate | **`pending`** — accurately refused to pass stale `a67dd93` for target SHA `82632b6` |
+| Patch Artifact | [`runs/defu-tirion-repair/M-4bcbfe93-attempt-1.diff`](runs/defu-tirion-repair/M-4bcbfe93-attempt-1.diff) (`sha256: f1fdeddc…16a`) |
+
+```diff
+diff --git a/test/defu.test.ts b/test/defu.test.ts
+   it("should not override Object prototype", () => {
+     const payload = JSON.parse('{"constructor": {"prototype": {"isAdmin": true}}}');
++    expect(defu(payload, {})).toEqual({});
+     defu({}, payload);
+     defu(payload, {});
+     defu(payload, payload);
+```
+
+*Honest failures observed:* The remaining 3 survivors returned `failure` after Gemini free-tier quota limits (`$0.0005–$0.0008` each). The run marked them `equivalent_suspected` rather than distinguishing a provider failure, and `M-c8d64c17` attempt 1 re-captured the same patch hash before clean worktree reset — logged honestly for the Tirion/Omega feedback form and follow-up hardening.
+
+---
+
 ## 1. Multi-Repo OSS Mutation Experiment (`overnight-2026-12-23`)
 
 We pointed Glassjaw at five popular, green-CI open-source TypeScript packages from `unjs/*`. Every repository passed 100% of its upstream test suite prior to mutation.
