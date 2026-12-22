@@ -21,7 +21,6 @@ const DOC_NAV_ITEMS: readonly DocNavItem[] = [
   { id: "doc-commands", label: "CLI Command Matrix", group: "CLI & Workspace", keywords: "cli scan run shift resume plug-test eval serve command" },
   { id: "doc-webhooks", label: "Slack & Discord Handover", group: "CLI & Workspace", keywords: "slack discord webhook handover alert notification morning_webhook_url" },
   { id: "doc-configuration", label: "Environment & Security", group: "Configuration & Security", keywords: "env secret token sonar_token github_token security csrf dns rebinding" },
-  { id: "doc-troubleshooting", label: "Limitations & Troubleshooting", group: "Troubleshooting", keywords: "tirion auth vortex vitest error limit" },
 ];
 
 function CodePanel({ title, lang, code }: { title: string; lang: string; code: string }) {
@@ -432,27 +431,6 @@ TIRION_COST_CAP_USD=1.50
 OMEGA_TELEMETRY=0
 MORNING_WEBHOOK_URL=`}
             />
-          </section>
-
-          <hr className="doc-divider" />
-
-          <section id="doc-troubleshooting" className="doc-section">
-            <p className="doc-eyebrow">Troubleshooting</p>
-            <h2 className="doc-h2">Limitations &amp; Troubleshooting</h2>
-            <div className="doc-steps-stack">
-              <div className="doc-card">
-                <h4>Tirion reports unavailable / auth missing</h4>
-                <p>Run <code>tirion auth login --setup</code> in your terminal to sign into a model provider. Until authenticated, Armorer honestly records <code>tirion_unavailable</code> rather than fabricating patches.</p>
-              </div>
-              <div className="doc-card">
-                <h4>Tirion Vortex setup message</h4>
-                <p>On organizations where Vortex is not enabled, <code>tirion vortex setup</code> exits without saving. Glassjaw still verifies commits directly via the SonarQube Cloud API and GitHub Actions CI.</p>
-              </div>
-              <div className="doc-card">
-                <h4>Slow or non-Vitest target repos</h4>
-                <p>Workspace scanning supports local repos with <code>package.json</code> and public <code>https://github.com/owner/repo</code> URLs. Start with <code>maxMutants=20–40</code> for fast feedback; repositories must have a passing unmutated test baseline before mutation begins.</p>
-              </div>
-            </div>
           </section>
 
           <footer className="docs-footer">
