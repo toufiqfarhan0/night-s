@@ -81,5 +81,21 @@ export interface HealthInfo {
   ok: boolean;
   tirionInstalled: boolean;
   sonarConfigured: boolean;
+  webhookConfigured?: boolean;
+  allowRemoteClone?: boolean;
   omegaTelemetry: boolean;
+}
+
+export interface WorkspaceScanJob {
+  id: string;
+  repoName: string;
+  sourceKind: "github" | "local";
+  maxMutants: number;
+  status: "cloning" | "installing" | "running" | "completed" | "failed";
+  startedAt: string;
+  finishedAt?: string;
+  progress: string[];
+  error?: string;
+  ledgerRunId?: string;
+  webhookNote?: string;
 }

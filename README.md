@@ -13,17 +13,12 @@ Your test suite reports **95–100% line coverage** — then someone flips a sin
 
 **Glassjaw** puts mutation testing on the overnight shift. **Omega** (`@future-agi/omega-core`, `omega-memory`, `omega-sdk` `1.9.0`) coordinates a four-role crash-safe crew, **Tirion** (`0.6.0.998`) authors minimal test-only fixes in isolated worktrees, and **SonarQube Cloud** gates both Glassjaw's own `main` branch and every generated PR on its exact full commit SHA.
 
-Local UI: `http://127.0.0.1:4042/` · Blindspot Ledger: `/ledger` · Run History: `/runs` · Integrity Spec: `/methodology` · Pitch Deck: `/pitch`
+Local UI: `http://127.0.0.1:4042/` · Docs: `/docs` · Blindspot Ledger & Repo Scanner: `/ledger` · Run History: `/runs` · Integrity Spec: `/methodology` · Pitch: `/pitch`
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="web/public/logos/omega.svg"><img src="web/public/logos/omega-ink.svg" alt="Omega (Future AGI)" width="18" height="18" /></picture> <strong>Omega</strong> &nbsp;&middot;&nbsp;
   <img src="web/public/logos/tirion.svg" alt="Tirion" width="18" height="18" /> <strong>Tirion</strong> &nbsp;&middot;&nbsp;
-  <img src="web/public/logos/sonarcloud.svg" alt="SonarQube Cloud" width="18" height="18" /> <strong>SonarQube Cloud</strong> &nbsp;&middot;&nbsp;
-  <img src="web/public/logos/github.svg" alt="GitHub" width="18" height="18" /> <strong>GitHub</strong> &nbsp;&middot;&nbsp;
-  <img src="web/public/logos/typescript.svg" alt="TypeScript" width="18" height="18" /> <strong>TypeScript</strong> &nbsp;&middot;&nbsp;
-  <img src="web/public/logos/vitest.svg" alt="Vitest" width="18" height="18" /> <strong>Vitest</strong> &nbsp;&middot;&nbsp;
-  <img src="web/public/logos/docker.svg" alt="Docker" width="18" height="18" /> <strong>Docker</strong> &nbsp;&middot;&nbsp;
-  <img src="web/public/logos/nodejs.svg" alt="Node.js" width="18" height="18" /> <strong>Node.js</strong>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="web/public/logos/omega.svg"><img src="web/public/logos/omega-ink.svg" alt="Omega (Future AGI)" width="18" height="18" /></picture> <strong>Omega</strong> &nbsp;&middot;&nbsp;
+  <img src="web/public/logos/sonarcloud.svg" alt="SonarQube Cloud" width="18" height="18" /> <strong>SonarQube Cloud</strong>
 </p>
 
 ## Table of contents

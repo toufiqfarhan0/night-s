@@ -7,6 +7,34 @@ interface LandingProps {
   onNavigate: (to: string) => void;
 }
 
+const HACKATHON_TOOLS = [
+  {
+    name: "Tirion",
+    role: "Writes minimal test-only repairs in an isolated worktree. Free coding agent by Sonar.",
+    logo: "/logos/tirion.svg",
+    href: "https://www.tirioncode.com/docs/",
+  },
+  {
+    name: "Omega",
+    role: "Checkpoints every mutant across crashes and recalls equivalent cases. Open source by Future AGI.",
+    logo: "/logos/omega-ink.svg",
+    href: "https://github.com/future-agi/omega",
+  },
+  {
+    name: "SonarQube Cloud",
+    role: "Checks Glassjaw's own main branch and each repair PR on its exact full commit SHA.",
+    logo: "/logos/sonarcloud.svg",
+    href: "https://sonarcloud.io/summary/new_code?id=toufiqfarhan0_night-s",
+  },
+] as const;
+
+const MARQUEE_ITEMS = [
+  ...HACKATHON_TOOLS,
+  ...HACKATHON_TOOLS,
+  ...HACKATHON_TOOLS,
+  ...HACKATHON_TOOLS,
+];
+
 function latestRealRepoLedgers(all: readonly LedgerReport[]): LedgerReport[] {
   const byRepo = new Map<string, LedgerReport>();
   for (const item of all) {
@@ -17,17 +45,6 @@ function latestRealRepoLedgers(all: readonly LedgerReport[]): LedgerReport[] {
   }
   return [...byRepo.values()].sort((a, b) => b.survivedCount - a.survivedCount);
 }
-
-const INTEGRATIONS = [
-  { name: "Omega", role: "Future AGI", logo: "/logos/omega-ink.svg", href: "https://github.com/future-agi/omega" },
-  { name: "Tirion", role: "Sonar agent", logo: "/logos/tirion.svg", href: "https://www.tirioncode.com/docs/" },
-  { name: "SonarQube Cloud", role: "Quality gate", logo: "/logos/sonarcloud.svg", href: "https://sonarcloud.io/summary/new_code?id=toufiqfarhan0_night-s" },
-  { name: "GitHub", role: "PRs & CI", logo: "/logos/github.svg", href: "https://github.com/toufiqfarhan0/night-s" },
-  { name: "TypeScript", role: "AST parsing", logo: "/logos/typescript.svg", href: "https://www.typescriptlang.org/" },
-  { name: "Vitest", role: "Test runner", logo: "/logos/vitest.svg", href: "https://vitest.dev/" },
-  { name: "Docker", role: "Runtime", logo: "/logos/docker.svg", href: "https://www.docker.com/" },
-  { name: "Node.js", role: "≥22.18", logo: "/logos/nodejs.svg", href: "https://nodejs.org/" },
-] as const;
 
 export default function Landing({ onNavigate }: LandingProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -72,7 +89,7 @@ export default function Landing({ onNavigate }: LandingProps) {
 
   return (
     <div ref={rootRef}>
-      <TopNav onNavigate={onNavigate} />
+      <TopNav activePath="/" onNavigate={onNavigate} />
 
       <main>
         <section className="landing-section landing-hero">
@@ -88,10 +105,10 @@ export default function Landing({ onNavigate }: LandingProps) {
             </p>
             <div className="hero-ctas" data-hero-enter>
               <button type="button" className="btn btn-primary" onClick={() => onNavigate("/ledger")}>
-                Inspect Blindspot Ledger
+                Scan a Repo
               </button>
-              <button type="button" className="btn btn-ghost" onClick={() => onNavigate("/pitch")}>
-                Read Pitch Deck
+              <button type="button" className="btn btn-ghost" onClick={() => onNavigate("/docs")}>
+                Read Docs
               </button>
             </div>
           </div>
@@ -139,20 +156,22 @@ export default function Landing({ onNavigate }: LandingProps) {
           </div>
         </section>
 
-        <section className="integrations-band" aria-label="Integrations">
-          <div className="integrations-inner">
-            <span className="integrations-kicker">Integrations</span>
-            <div className="integrations-list">
-              {INTEGRATIONS.map((item) => (
+        <section className="integrations-band" aria-label="Built with marquee">
+          <div className="marquee-viewport">
+            <div className="marquee-track">
+              {MARQUEE_ITEMS.map((item, idx) => (
                 <a
-                  key={item.name}
-                  className="integration-item"
+                  key={`${item.name}-${idx}`}
+                  className="marquee-item"
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
+                  aria-hidden={idx >= HACKATHON_TOOLS.length ? true : undefined}
+                  tabIndex={idx >= HACKATHON_TOOLS.length ? -1 : undefined}
                 >
                   <img src={item.logo} alt="" width={18} height={18} className="integration-logo" />
-                  <span className="integration-name">{item.name}</span>
+                  <span className="marquee-name">{item.name}</span>
+                  <span className="marquee-sep" aria-hidden="true">·</span>
                 </a>
               ))}
             </div>
@@ -242,7 +261,7 @@ export default function Landing({ onNavigate }: LandingProps) {
             <p className="section-sub">
               {repoLedgers.length > 0
                 ? `Loaded live from persisted run artifacts: ${totalEvaluated} mutants evaluated, ${totalFiltered} noise sites filtered, ${totalRepeated} repeated on crash recovery.`
-                : "No synthetic numbers live on this page. Run npm run scan against any TypeScript repo and real findings appear here immediately."}
+                : "No synthetic numbers live on this page. Paste any local repo path or public GitHub URL inside Blindspot Ledger to run a real scan."}
             </p>
 
             {repoLedgers.length > 0 && (
@@ -259,7 +278,17 @@ export default function Landing({ onNavigate }: LandingProps) {
                   </thead>
                   <tbody>
                     {repoLedgers.map((repo) => (
-                      <tr key={repo.runId} onClick={() => onNavigate("/ledger")}>
+                      <tr
+                        key={repo.runId}
+                        tabIndex={0}
+                        onClick={() => onNavigate(`/ledger?run=${encodeURIComponent(repo.runId)}`)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            onNavigate(`/ledger?run=${encodeURIComponent(repo.runId)}`);
+                          }
+                        }}
+                      >
                         <td className="oss-name">{repo.repoName}</td>
                         <td className="mono">{repo.commitSha.slice(0, 7)}</td>
                         <td className="mono">{repo.mutantsEvaluated}</td>
@@ -281,7 +310,7 @@ export default function Landing({ onNavigate }: LandingProps) {
 
             <div className="hero-ctas" style={{ marginTop: 32 }}>
               <button type="button" className="btn btn-accent" onClick={() => onNavigate("/ledger")}>
-                Open Blindspot Ledger
+                Open Workspace &amp; Scan
               </button>
               <button type="button" className="btn btn-ghost" style={{ color: "#f5d200", borderColor: "rgba(245,210,0,.4)" }} onClick={() => onNavigate("/runs")}>
                 Inspect Run Logs
@@ -296,11 +325,11 @@ export default function Landing({ onNavigate }: LandingProps) {
           <div className="split-grid">
             <div>
               <p className="section-sub" style={{ marginBottom: 24 }}>
-                Every entry below is streamed live from persisted <code>ledger.json</code> artifacts on disk.
+                Every entry below is loaded from persisted <code>ledger.json</code> artifacts on disk — and can be delivered to Slack or Discord via <code>MORNING_WEBHOOK_URL</code>.
               </p>
               {topSurvivors.length === 0 ? (
                 <p style={{ color: "var(--ink-2)" }}>
-                  No surviving mutants loaded yet — start the local server after running <code>npm run scan</code>.
+                  No surviving mutants loaded yet — paste a repo inside <code>/ledger</code> or run <code>npm run scan</code>.
                 </p>
               ) : (
                 <ul className="clean-list">
@@ -340,23 +369,59 @@ export default function Landing({ onNavigate }: LandingProps) {
         </section>
 
         <section className="landing-section">
-          <p className="section-kicker">Reproduce locally</p>
-          <h2 className="section-heading">Three commands. Every claim is judge-runnable.</h2>
-          <div className="cmd-strip">
-            <div className="cmd-col">
-              <span className="section-kicker">01 / Eval harness</span>
-              <p>Runs real mutation scan on a 100%-covered boundary fixture and asserts zero false positives.</p>
-              <pre className="cmd-pre">npm run eval</pre>
+          <div className="built-grid">
+            <div className="built-col">
+              <h2 className="built-heading">Built with</h2>
+              <div className="built-list">
+                {HACKATHON_TOOLS.map((tool) => (
+                  <a
+                    key={tool.name}
+                    href={tool.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="built-item"
+                  >
+                    <div className="built-item-head">
+                      <img src={tool.logo} alt="" width={20} height={20} className="integration-logo" />
+                      <strong>{tool.name}</strong>
+                    </div>
+                    <p>{tool.role}</p>
+                  </a>
+                ))}
+              </div>
             </div>
-            <div className="cmd-col">
-              <span className="section-kicker">02 / Pull-the-plug test</span>
-              <p>Stops mid-batch, restarts the same runId, and verifies zero completed mutants repeat.</p>
-              <pre className="cmd-pre">npm run plug-test -- --repo &lt;path&gt;</pre>
-            </div>
-            <div className="cmd-col">
-              <span className="section-kicker">03 / Hardened Docker</span>
-              <p>Boots non-root container bound to 127.0.0.1:4042 with read-only root and healthcheck.</p>
-              <pre className="cmd-pre">docker compose up --build</pre>
+
+            <div className="built-col">
+              <h2 className="built-heading">How teams use it</h2>
+              <p className="built-prose">
+                Glassjaw runs the slow mutation-testing work engineers skip in PR CI. Paste any local TypeScript repository inside{" "}
+                <a
+                  href="/ledger"
+                  className="inline-link"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onNavigate("/ledger");
+                  }}
+                >
+                  Blindspot Ledger
+                </a>{" "}
+                for an immediate audit, or schedule unattended multi-repo shifts with <code>npm run shift</code>.
+              </p>
+              <p className="built-prose">
+                Every completed mutant is checkpointed to disk, interrupted files restore automatically from atomic backups, and optional Slack or Discord handovers report both proven blindspots and honest runtime failures before you start the day.
+              </p>
+              <a
+                href="/docs"
+                className="inline-link"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigate("/docs");
+                }}
+              >
+                Read the documentation ↗
+              </a>
             </div>
           </div>
         </section>

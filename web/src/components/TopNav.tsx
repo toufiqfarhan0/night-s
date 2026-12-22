@@ -1,29 +1,55 @@
 interface TopNavProps {
+  activePath?: string;
   onNavigate: (to: string) => void;
 }
 
-export default function TopNav({ onNavigate }: TopNavProps) {
+function handleClientNav(
+  e: React.MouseEvent<HTMLAnchorElement>,
+  to: string,
+  onNavigate: (to: string) => void,
+): void {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  e.preventDefault();
+  onNavigate(to);
+}
+
+export default function TopNav({ activePath = "/", onNavigate }: TopNavProps) {
   return (
     <header className="site-header">
       <div className="site-header-inner">
         <a
           href="/"
           className="wordmark"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate("/");
-          }}
+          onClick={(e) => handleClientNav(e, "/", onNavigate)}
         >
           Glassjaw
         </a>
-        <div className="header-actions">
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => onNavigate("/pitch")}>
-            Pitch Deck
-          </button>
-          <button type="button" className="btn btn-primary btn-sm" onClick={() => onNavigate("/ledger")}>
+        <nav className="header-actions" aria-label="Primary">
+          <a
+            href="/docs"
+            className={`nav-text-link${activePath === "/docs" ? " is-active" : ""}`}
+            aria-current={activePath === "/docs" ? "page" : undefined}
+            onClick={(e) => handleClientNav(e, "/docs", onNavigate)}
+          >
+            Docs
+          </a>
+          <a
+            href="/pitch"
+            className={`nav-text-link${activePath === "/pitch" ? " is-active" : ""}`}
+            aria-current={activePath === "/pitch" ? "page" : undefined}
+            onClick={(e) => handleClientNav(e, "/pitch", onNavigate)}
+          >
+            Pitch
+          </a>
+          <a
+            href="/ledger"
+            className="btn btn-primary btn-sm"
+            aria-current={activePath === "/ledger" ? "page" : undefined}
+            onClick={(e) => handleClientNav(e, "/ledger", onNavigate)}
+          >
             View Ledger
-          </button>
-        </div>
+          </a>
+        </nav>
       </div>
     </header>
   );

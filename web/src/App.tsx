@@ -1,35 +1,40 @@
 import { useEffect, useState } from "react";
+import Docs from "./pages/Docs";
 import Landing from "./pages/Landing";
 import LedgerWorkspace from "./pages/LedgerWorkspace";
 import Pitch from "./pages/Pitch";
 
-function currentPath(): string {
-  return window.location.pathname || "/";
+type RoutePath = "/" | "/docs" | "/ledger" | "/runs" | "/methodology" | "/pitch";
+
+function parseRoute(pathname: string): RoutePath {
+  if (pathname === "/docs") return "/docs";
+  if (pathname === "/ledger") return "/ledger";
+  if (pathname === "/runs") return "/runs";
+  if (pathname === "/methodology") return "/methodology";
+  if (pathname === "/pitch") return "/pitch";
+  return "/";
 }
 
 export default function App() {
-  const [path, setPath] = useState(currentPath);
+  const [route, setRoute] = useState<RoutePath>(() => parseRoute(window.location.pathname));
 
   useEffect(() => {
-    const onPop = () => setPath(currentPath());
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
+    const onPopState = () => setRoute(parseRoute(window.location.pathname));
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
   const navigate = (to: string) => {
-    if (to === path) return;
+    if (to === window.location.pathname) return;
     window.history.pushState({}, "", to);
-    setPath(to);
-    window.scrollTo({ top: 0 });
+    setRoute(parseRoute(to));
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
-  if (path === "/pitch") {
-    return <Pitch onNavigate={navigate} />;
+  if (route === "/pitch") return <Pitch onNavigate={navigate} />;
+  if (route === "/docs") return <Docs onNavigate={navigate} />;
+  if (route === "/ledger" || route === "/runs" || route === "/methodology") {
+    return <LedgerWorkspace activeRoute={route} onNavigate={navigate} />;
   }
-
-  if (path === "/ledger" || path === "/runs" || path === "/methodology") {
-    return <LedgerWorkspace activeRoute={path} onNavigate={navigate} />;
-  }
-
   return <Landing onNavigate={navigate} />;
 }

@@ -50,7 +50,22 @@
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 22px;
+}
+
+.nav-text-link {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  padding: 4px 0;
+  border-bottom: 1.5px solid transparent;
+  transition: color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+
+.nav-text-link:hover,
+.nav-text-link.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 
 .landing-section {
@@ -290,60 +305,209 @@
   max-width: 60ch;
 }
 
-/* Editorial integrations strip — hairline row, real local SVG marks */
+/* Infinite marquee — hackathon core tools only (Tirion, Omega, SonarQube Cloud) */
 .integrations-band {
-  border-bottom: 1px solid var(--rule);
-  background: var(--paper-sunk);
-}
-
-.integrations-inner {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 20px var(--gutter);
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 18px var(--gutter);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
+
+.marquee-track {
   display: flex;
   align-items: center;
-  gap: 28px;
+  width: max-content;
+  animation: glassjaw-marquee 26s linear infinite;
 }
 
-.integrations-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  white-space: nowrap;
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
 }
 
-.integrations-list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 26px;
+@keyframes glassjaw-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
-.integration-item {
+.marquee-item {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 500;
+  gap: 10px;
+  padding-right: 36px;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--ink-2);
+  white-space: nowrap;
   transition: color 140ms var(--ease-out);
 }
 
-.integration-item:hover {
+.marquee-item:hover {
   color: var(--ink);
+}
+
+.marquee-sep {
+  margin-left: 26px;
+  color: var(--ink-3);
 }
 
 .integration-logo {
   display: block;
   flex-shrink: 0;
-  opacity: 0.88;
+  opacity: 0.9;
   transition: opacity 140ms var(--ease-out);
 }
 
-.integration-item:hover .integration-logo {
-  opacity: 1;
+/* Built with / How teams use it editorial 2-column band */
+.built-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px;
+  align-items: start;
+}
+
+.built-heading {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0 0 24px;
+}
+
+.built-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.built-item {
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  transition: opacity 140ms var(--ease-out);
+}
+
+.built-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.built-item:hover {
+  opacity: 0.78;
+}
+
+.built-item-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.built-item p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.built-prose {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.inline-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+/* Workspace repository scanner panel inside /ledger */
+.scan-panel {
+  border-top: 2px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+  padding: 20px 0 24px;
+  margin-bottom: 36px;
+}
+
+.scan-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+}
+
+.scan-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scan-field-wide {
+  flex: 1 1 260px;
+}
+
+.scan-field-num {
+  width: 112px;
+}
+
+.scan-field label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+
+.scan-field input {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  background: #faf9f5;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.scan-error {
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--red);
+}
+
+.scan-status-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--paper-sunk);
+  border-left: 3px solid var(--ink);
+}
+
+.scan-status-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.scan-last-line {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-2);
 }
 
 .crew-tool {
@@ -418,47 +582,72 @@
   color: var(--ink-2);
 }
 
-/* Workspace shell with clean hairline sidebar */
+/* Workspace shell matching clean full-height sidebar layout */
 .workspace-shell {
-  min-height: calc(100vh - 68px);
+  min-height: 100vh;
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
 }
 
 .workspace-sidebar {
   border-right: 1px solid var(--rule);
-  padding: 28px 22px;
+  padding: 0 0 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
   position: sticky;
-  top: 68px;
-  height: calc(100vh - 68px);
+  top: 0;
+  height: 100vh;
   background: var(--paper-sunk);
 }
 
-.sidebar-brand {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-
-.sidebar-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-3);
-  margin: 0 0 28px;
+.sidebar-header {
+  height: 68px;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
 }
 
 .sidebar-nav {
+  padding: 0 14px;
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.sidebar-health {
+  margin: 0 22px;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.workspace-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.workspace-topbar {
+  height: 68px;
+  padding: 0 48px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(245, 242, 235, 0.94);
+  backdrop-filter: blur(8px);
 }
 
 .sidebar-nav a {
@@ -484,17 +673,6 @@
   font-weight: 600;
   border-left-color: var(--ink);
   background: rgba(20, 20, 19, 0.05);
-}
-
-.sidebar-health {
-  border-top: 1px solid var(--rule);
-  padding-top: 16px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-2);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 
 .workspace-main {
@@ -845,15 +1023,13 @@
     gap: 6px;
   }
 
-  .crew-tool {
-    justify-content: flex-start;
+  .built-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 
-  .integrations-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 18px 20px;
-    gap: 12px;
+  .crew-tool {
+    justify-content: flex-start;
   }
 
   .workspace-shell {
@@ -865,6 +1041,11 @@
     height: auto;
     border-right: none;
     border-bottom: 1px solid var(--rule);
+  }
+
+  .workspace-topbar {
+    padding: 0 20px;
+    height: 52px;
   }
 
   .workspace-main {
