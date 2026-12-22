@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" role="img" aria-label="Glassjaw four-agent mutation testing pipeline">
+  <rect width="960" height="270" fill="#1c1c1c"/>
+  <text x="40" y="42" fill="#f5d200" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2">GLASSJAW PIPELINE · OMEGA 1.9.0 + TIRION 0.6.0.998 + SONARQUBE CLOUD</text>
+  <line x1="40" y1="56" x2="920" y2="56" stroke="#3a3a36" stroke-width="1"/>
+
+  <!-- Step 01 -->
+  <rect x="40" y="82" width="196" height="128" fill="#252522" stroke="#f5d200" stroke-width="1.5"/>
+  <text x="56" y="106" fill="#f5d200" font-family="ui-monospace, monospace" font-size="11">01 / CARTOGRAPHER</text>
+  <text x="56" y="134" fill="#f5f2eb" font-family="system-ui, sans-serif" font-size="18" font-weight="800">Rank Risk</text>
+  <text x="56" y="158" fill="#c9c4b8" font-family="system-ui, sans-serif" font-size="12">Parses TS/JS AST, filters</text>
+  <text x="56" y="175" fill="#c9c4b8" font-family="system-ui, sans-serif" font-size="12">log &amp; type noise, weights</text>
+  <text x="56" y="192" fill="#c9c4b8" font-family="system-ui, sans-serif" font-size="12">with SonarQube hotspots.</text>
+
+  <!-- Arrow 1 -->
+  <line x1="236" y1="146" x2="262" y2="146" stroke="#f5d200" stroke-width="2"/>
+  <polygon points="262,141 272,146 262,151" fill="#f5d200"/>
+
+  <!-- Step 02 -->
+  <rect x="272" y="82" width="196" height="128" fill="#252522" stroke="#52524c" stroke-width="1"/>
+  <text x="288" y="106" fill="#f5d200" font-family="ui-monospace, monospace" font-size="11">02 / SABOTEUR</text>
+  <text x="288" y="134" fill="#f5f2eb" font-family="system-ui, sans-serif" font-size="18" font-weight="800">Prove Blindspots</text>
+  <text x="288" y="158" fill="#c9c4b8" font-family="system-ui, sans-serif" font-size="12">Injects 1-line faults with</text>
+  <text x="288" y="175" fill="#c9c4b8" font-family="system-ui, sans-serif" font-size="12">backup restore &amp; tree kill.</text>
+  <text x="288" y="192" fill="#c9c4b8" font-family="system-ui, sans-serif" font-size="12">Keyed JSON checkpoint.</text>
+
+  <!-- Arrow 2 -->
+  <line x1="468" y1="146" x2="494" y2="146" stroke="#f5d200" stroke-width="2"/>
+  <polygon points="494,141 504,146 494,151" fill="#f5d200"/>
+
+  <!-- Step 03 -->
+  <rect x="504" y="82" width="196" height="128" fill="#252522" stroke="#52524c" stroke-width="1"/>
+  <text x="520" y="106" fill="#f5d200" font-family="ui-monospace, monospace" font-size="11">03 / ARMORER</text>
+  <text x="520" y="134" fill="#f5f2eb" font-family="system-ui, sans-serif" font-size="18" font-weight="800">Tirion Worker</text>
+  <text x="520" y="158" fill="#c9c4b8" font-family="system-ui, sans-serif" font-size="12">Headless --prompt @brief,</text>
+  <text x="520" y="175" fill="#c9c4b8" font-family="system-ui, sans-serif" font-size="12">env allowlist, cost cap,</text>
+  <text x="520" y="192" fill="#c9c4b8" font-family="system-ui, sans-serif" font-size="12">reconciled effect journal.</text>
+
+  <!-- Arrow 3 -->
+  <line x1="700" y1="146" x2="726" y2="146" stroke="#f5d200" stroke-width="2"/>
+  <polygon points="726,141 736,146 726,151" fill="#f5d200"/>
+
+  <!-- Step 04 -->
+  <rect x="736" y="82" width="184" height="128" fill="#f5d200"/>
+  <text x="752" y="106" fill="#1c1c1c" font-family="ui-monospace, monospace" font-size="11" font-weight="700">04 / GATEKEEPER</text>
+  <text x="752" y="134" fill="#1c1c1c" font-family="system-ui, sans-serif" font-size="18" font-weight="900">Block Slop</text>
+  <text x="752" y="158" fill="#2e2e2a" font-family="system-ui, sans-serif" font-size="12">Test-only diff enforced,</text>
+  <text x="752" y="175" fill="#2e2e2a" font-family="system-ui, sans-serif" font-size="12">3/3 kill verification, exact</text>
+  <text x="752" y="192" fill="#2e2e2a" font-family="system-ui, sans-serif" font-size="12">full-SHA SonarQube gate.</text>
+
+  <!-- Footer durability rail -->
+  <line x1="40" y1="234" x2="920" y2="234" stroke="#f5d200" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="40" y="253" fill="#b8b4a8" font-family="ui-monospace, monospace" font-size="10.5">CHECKPOINTED BY @future-agi/omega-core · RECALLED BY omega-memory · TRACED &amp; SCORED BY omega-sdk · 0 REPEATED MUTANTS ON RESTART</text>
+</svg>

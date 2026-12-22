@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 210" role="img" aria-label="Three Omega packages powering Glassjaw">
+  <rect width="960" height="210" fill="#141413"/>
+  <text x="40" y="38" fill="#f5d200" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2">THREE @future-agi/omega-* PACKAGES (v1.9.0) · TELEMETRY OPT-IN ONLY</text>
+
+  <rect x="40" y="60" width="276" height="118" fill="#20201d" stroke="#3a3a35" stroke-width="1"/>
+  <text x="58" y="88" fill="#f5d200" font-family="ui-monospace, monospace" font-size="12" font-weight="700">@future-agi/omega-core</text>
+  <text x="58" y="114" fill="#f5f2eb" font-family="system-ui, sans-serif" font-size="13">defineWorkflow + AgentWorkflowRunner</text>
+  <text x="58" y="135" fill="#c2bdb2" font-family="system-ui, sans-serif" font-size="12">FileWorkflowRunStore checkpoints every</text>
+  <text x="58" y="152" fill="#c2bdb2" font-family="system-ui, sans-serif" font-size="12">step to state/omega-runs.json.</text>
+
+  <rect x="342" y="60" width="276" height="118" fill="#20201d" stroke="#3a3a35" stroke-width="1"/>
+  <text x="360" y="88" fill="#f5d200" font-family="ui-monospace, monospace" font-size="12" font-weight="700">@future-agi/omega-memory</text>
+  <text x="360" y="114" fill="#f5f2eb" font-family="system-ui, sans-serif" font-size="13">FileMemoryStore + guards</text>
+  <text x="360" y="135" fill="#c2bdb2" font-family="system-ui, sans-serif" font-size="12">Recalls equivalent mutants across runs;</text>
+  <text x="360" y="152" fill="#c2bdb2" font-family="system-ui, sans-serif" font-size="12">scanSecretsAndPii blocks leaks.</text>
+
+  <rect x="644" y="60" width="276" height="118" fill="#20201d" stroke="#3a3a35" stroke-width="1"/>
+  <text x="662" y="88" fill="#f5d200" font-family="ui-monospace, monospace" font-size="12" font-weight="700">@future-agi/omega-sdk</text>
+  <text x="662" y="114" fill="#f5f2eb" font-family="system-ui, sans-serif" font-size="13">withTraceSink + traced + evaluate()</text>
+  <text x="662" y="135" fill="#c2bdb2" font-family="system-ui, sans-serif" font-size="12">Writes runs/&lt;id&gt;/trace.jsonl spans and</text>
+  <text x="662" y="152" fill="#c2bdb2" font-family="system-ui, sans-serif" font-size="12">scored eval.json reports on completion.</text>
+</svg>

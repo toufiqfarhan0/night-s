@@ -1,140 +1,120 @@
 # Glassjaw
 
+<p align="center"><img src="docs/images/glassjaw-hero.jpg" alt="Glassjaw editorial sculpture: a matte carbon block with a cadmium-yellow fracture beneath an intact clear optical glass plate on warm drafting paper" width="760"></p>
+
+**Glassjaw finds the one-line bugs your 95% green test suite silently ignores — proves them on real repositories, authors minimal test-only fixes with Tirion, and blocks approval until SonarQube Cloud passes the exact commit.**
+
 [![CI](https://github.com/toufiqfarhan0/night-s/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/toufiqfarhan0/night-s/actions/workflows/ci.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=toufiqfarhan0_night-s&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=toufiqfarhan0_night-s)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node 22](https://img.shields.io/badge/node-%E2%89%A522.18-339933?logo=nodedotjs&logoColor=white)](package.json)
 
-Your test suite says **95% covered** — then you flip a single `>=` to `>` and CI stays completely green. Thousands of engineering teams rely on line coverage as a safety net while unasserted boundary conditions, flipped boolean guards, and dropped negations slip straight into production. Running mutation testing in PR CI takes hours, so teams skip it completely.
+Your test suite reports **95–100% line coverage** — then someone flips a single `>=` to `>` or `||` to `&&` and every single test stays green. Line coverage only proves a line ran; it never proves any assertion checked the behavior. Running mutation testing inside PR CI takes hours, so engineering teams skip it completely.
 
-That's why we built **Glassjaw**: an autonomous **mutation-testing blindspot hunter** that runs while you sleep. **Omega** orchestrates a four-agent crew with crash-safe checkpointing, **Tirion** authors minimal test-only fixes in isolated worktrees, and **SonarQube Cloud** gates every commit on its exact full SHA before anything can be approved.
+**Glassjaw** puts mutation testing on the overnight shift. **Omega** (`@future-agi/omega-core`, `omega-memory`, `omega-sdk` `1.9.0`) coordinates a four-role crash-safe crew, **Tirion** (`0.6.0.998`) authors minimal test-only fixes in isolated worktrees, and **SonarQube Cloud** gates both Glassjaw's own `main` branch and every generated PR on its exact full commit SHA.
 
-Local UI: `http://127.0.0.1:4042` · Pitch Deck: `/pitch` · Blindspot Ledger: `/ledger` · Run History: `/runs` · Integrity Spec: `/methodology`
+Local UI: `http://127.0.0.1:4042/` · Blindspot Ledger: `/ledger` · Run History: `/runs` · Integrity Spec: `/methodology` · Pitch Deck: `/pitch`
 
 ## Table of contents
 
-- [What it is](#what-it-is)
-- [Who it is for](#who-it-is-for)
-- [Night Shift fit](#night-shift-fit)
-- [Built with](#built-with)
-- [Prerequisites](#prerequisites)
-- [Quick start](#quick-start)
-- [Judge the gate in 90 seconds](#judge-the-gate-in-90-seconds)
+- [Proof it works](#proof-it-works)
+- [Try it in 2 minutes](#try-it-in-2-minutes)
+- [What it is & who it is for](#what-it-is--who-it-is-for)
+- [How a shift works](#how-a-shift-works)
+- [Why trust a fix](#why-trust-a-fix)
+- [Omega, Tirion, and SonarQube synergy](#omega-tirion-and-sonarqube-synergy)
 - [The blindspot Glassjaw catches](#the-blindspot-glassjaw-catches)
-- [How it works](#how-it-works)
-- [Omega, Tirion, and SonarQube integration](#omega-tirion-and-sonarqube-integration)
-- [Integrity guardrails](#integrity-guardrails)
-- [Honesty: limitations and current gaps](#honesty-limitations-and-current-gaps)
-- [CLI and HTTP API](#cli-and-http-api)
+- [Judge evaluations (`evals/`)](#judge-evaluations-evals)
+- [Honesty: limitations & what went wrong](#honesty-limitations--what-went-wrong)
+- [CLI, HTTP API, and configuration](#cli-http-api-and-configuration)
 - [Repository layout](#repository-layout)
 
-## What it is
+## Proof it works
 
-Glassjaw is a crash-resilient TypeScript mutation-testing engine and overnight agent crew. Point it at any real TypeScript or JavaScript repository and it returns:
+Every row below is backed by real, unedited artifacts committed in this repository or live public CI/SonarQube links:
 
-- A **Blindspot Ledger** (`runs/<runId>/ledger.json` and `index.html`) detailing every surviving mutant, mutation score before vs after, noise filtered, and an explicit **What Went Wrong** section.
-- Timestamped, append-only **run logs** (`runs/<runId>.jsonl`) with `resumed_from` markers proving crash recovery repeats zero completed mutants.
-- Minimal **test-only repair patches** (never touching production code) generated via headless Tirion when installed.
-- Exact full-SHA **SonarQube Cloud** gate checks refusing approval if a PR head commit changes after analysis.
-- A web interface with a separate editorial landing page (`/`), sidebar workspace (`/ledger`, `/runs`, `/methodology`), and a 10-slide studio pitch deck (`/pitch`).
-
-## Who it is for
-
-- **Platform engineers and SREs** who cannot afford 40-minute mutation runs inside PR CI, yet need real confidence in auth, billing, validation, and parsing logic.
-- **Maintainers of high-coverage TypeScript libraries** whose test suites execute code paths without asserting boundary conditions.
-- **Teams adopting AI coding agents**, where generated tests frequently inflate line coverage without checking meaningful behavior.
-- **Engineers reviewing overnight automation**, who need strict read-only production guardrails and honest reporting of refused or equivalent mutants.
-
-## Night Shift fit
-
-Glassjaw targets the **best-tier** integration bar for the WeMakeDevs Night Shift hackathon (Sonar × Future AGI):
-
-- **Real, non-generic chore:** Mutation testing is famously too slow for synchronous PR CI, making an unattended overnight run the only realistic execution window. Unlike order-dependent test flakiness or generic backlog triage, Glassjaw proves unguarded logic defects behind green line coverage.
-- **Best-tier tool synergy:** Omega coordinates four distinct roles (`Cartographer`, `Saboteur`, `Armorer`, `Gatekeeper`), delegates every test change to headless Tirion (`--prompt @brief`), and blocks merge approval unless SonarQube Cloud passes the exact PR head SHA.
-- **Crash-safe and judge-runnable:** Keyed mutant checkpoints, atomic temp-rename writes, an effect journal for Tirion calls, and Windows/POSIX process-tree kill ensure `npm run plug-test` resumes cleanly with zero repeated mutants.
-
-## Built with
-
-| Tool / package | Role in Glassjaw |
+| Claim | Verified Evidence |
 | --- | --- |
-| **@future-agi/omega-core** (`1.9.0`) | Agent runtime & workflow orchestration foundation |
-| **@future-agi/omega-memory** (`1.9.0`) | Cross-run recall of equivalent / unkillable mutant signatures |
-| **@future-agi/omega-sdk** (`1.9.0`) | Evaluation & tracing integration (telemetry strictly opt-in via `OMEGA_TELEMETRY=1`) |
-| **Tirion** (Sonar) | Primary coding agent and headless `tirion --prompt` worker for test-only repairs |
-| **SonarQube Cloud** | File complexity/hotspot ranking into Cartographer + exact full-SHA PR quality gate |
-| **TypeScript compiler API** | Exact AST-based mutation generation with Mutagenesis-style noise filtering |
-| **React 19 + Vite + GSAP** | Editorial landing page, Blindspot Ledger workspace, and `/pitch` studio deck |
-| **Vitest + ESLint** | Unit tests, coverage reports (`coverage/lcov.info`), and strict static checks |
+| Passes unweakened SonarQube Cloud gate on `main` | [SonarCloud `toufiqfarhan0_night-s`](https://sonarcloud.io/summary/new_code?id=toufiqfarhan0_night-s) — **Quality Gate: `OK`** (`ignoredConditions: false`), **0 bugs, 0 vulnerabilities, 0 code smells, 0 security hotspots, 0 open issues** (down from 18 real issues fixed without suppressions in `61de643` and `a07e277`). **`new_coverage: 81.4%`** (≥80%), **`new_duplicated_lines_density: 0.0%`**. |
+| Real CI green on `main` | GitHub Actions run [`51149573185`](https://github.com/toufiqfarhan0/night-s/actions/runs/51149573185) passed in `2m17s` (`tsc`, `eslint`, `vitest --coverage`, `web:build`, SonarQube Cloud scan). |
+| Finds real blindspots in popular OSS TypeScript repos | **`unjs/defu@82632b6`** (`defu-verified-scan`): `23/23` upstream Vitest tests passed; `40` AST mutants evaluated → `36` killed, **`4` real surviving blindspots** (`90.0%`), including prototype-pollution guard `M-4bcbfe93` / `M-9d296a77` (`key === "__proto__" \|\| key === "constructor"` at `src/defu.ts:13`). Live multi-repo shift `overnight-2026-12-23` additionally found **`3` survivors in `unjs/destr`** (`26` evaluated, `88.5%`) and **`1` survivor in `unjs/scule`** (`33` evaluated, `97.0%`) in Cycle 1. |
+| Pull-the-plug crash recovery repeats zero work | `plug-test-1797965004300` on `unjs/defu`: `3` mutants persisted before mid-batch stop, `3` reused on restart, `3` freshly executed, **`resumed_from` marker logged**, **`0` repeated mutants**. Interrupted mutants also write an atomic backup file restored automatically on restart. |
+| Judge-runnable evaluation harness (`evals/`) | `npm run eval` passes both locally and inside Docker (`glassjaw:local`): caught planted boundary mutant `src/approve.js:2 >= → >`, **`0` false positives** on clean control `src/control.js`, generated real Omega SDK `trace.jsonl` and `eval.json` (`83.3%`). |
+| Verified hardened Docker image | `docker build -t glassjaw:local .` builds a `130 MB` non-root (`USER node`) image with `read_only`, `cap_drop: [ALL]`, `no-new-privileges`, `127.0.0.1:4042:4042`, and `HEALTHCHECK`. |
+| Automated test suite | **9 test files, 25/25 tests passing**, **`81.79%` line coverage** (`92.53%` functions). |
 
-*Disclosure of other AI coding tools used (per Night Shift rules):* Parts of this repository scaffold, engine, frontend, and documentation were authored with **Antigravity (Gemini Helium)**. Tirion CLI must be used to verify/extend builds and execute headless repair runs prior to final hackathon submission — see [`docs/AUDIT_E2E.md`](docs/AUDIT_E2E.md) for exact status.
+## Try it in 2 minutes
 
-## Prerequisites
-
-- **Node.js `>= 22.18`** (verified on `v22.20.0`)
-- **Git** and **GitHub CLI (`gh`)** (for PR flows)
-- **Tirion CLI** (required for autonomous test-authoring via `Armorer`; scans & plug-test work locally without it)
-- **SonarQube Cloud account & token** (`SONAR_TOKEN`, `SONAR_PROJECT_KEY`) for live risk weighting & PR gating
-
-Copy `.env.example` to `.env` and fill in your credentials. Never commit `.env`.
-
-## Quick start
+### Option A — With Docker (no local setup needed)
 
 ```bash
-npm install
-npm --prefix web install
-npm run build
-npm run web:build
-npm test
-```
-
-Run a real scan on any local TypeScript or JavaScript repository (no API keys required):
-
-```bash
-npm run scan -- --repo /path/to/ts-repo --max-mutants 30
-```
-
-Launch the local web app and inspect your recorded findings:
-
-```bash
-npm run serve
-```
-
-- Landing page: `http://127.0.0.1:4042/`
-- Blindspot Ledger: `http://127.0.0.1:4042/ledger`
-- Run History: `http://127.0.0.1:4042/runs`
-- Integrity Spec: `http://127.0.0.1:4042/methodology`
-- Pitch Deck: `http://127.0.0.1:4042/pitch`
-
-## Judge the gate in 90 seconds
-
-1. Run the full verification suite (`tsc`, `eslint`, `vitest --coverage`, `web:build`):
-
-```bash
-npm run verify
-```
-
-2. Run the standalone judge evaluation harness (`evals/`) against `evals/fixtures/boundary-auth`:
-
-```bash
-npm run eval
-```
-
-3. Run the deterministic pull-the-plug recovery test against any fast-test TypeScript repository:
-
-```bash
-npm run plug-test -- --repo /path/to/ts-repo --max-mutants 6
-```
-
-It executes half the batch, stops mid-run cleanly after persisting keyed checkpoints, restarts the same `runId`, and asserts:
-- `resumed_from` marker written to `runs/<runId>.jsonl`
-- `Reused on restart` matches `Saved before restart`
-- Zero completed mutants re-executed.
-
-4. Run the web app and API inside a hardened non-root Docker container (`127.0.0.1:4042`):
-
-```bash
+git clone https://github.com/toufiqfarhan0/night-s.git && cd night-s
 docker compose up --build
 ```
+
+Then open `http://127.0.0.1:4042/` (landing page), `/ledger` (Blindspot Ledger), `/runs` (Run History), `/methodology` (Integrity Spec), or `/pitch` (10-slide studio pitch deck).
+
+Run the reproducible judge evaluation inside the container:
+
+```bash
+docker run --rm --entrypoint node glassjaw:local evals/run-eval.mjs
+```
+
+### Option B — Local Node 22.18+
+
+```bash
+npm install && npm --prefix web install
+npm run verify      # tsc + eslint + 25 tests with coverage + web build
+npm run eval        # real ground-truth boundary-auth evaluation
+npm run serve       # http://127.0.0.1:4042
+```
+
+Run a real scan or crash-recovery test against any fast-test TypeScript/JavaScript repo:
+
+```bash
+npm run scan -- --repo /path/to/ts-repo --max-mutants 40
+npm run plug-test -- --repo /path/to/ts-repo --max-mutants 6
+npm run shift -- --config evals/targets.json --hours 6.2 --interval-min 25
+```
+
+## What it is & who it is for
+
+Glassjaw is a crash-resilient TypeScript mutation-testing engine and overnight multi-agent crew built for:
+
+- **Platform engineers and SREs** who cannot afford 40-minute mutation runs inside PR CI, yet need real confidence in auth, billing, validation, and parsing logic.
+- **Maintainers of high-coverage TypeScript libraries** whose test suites execute branches without asserting exact boundaries.
+- **Teams adopting AI coding agents**, where generated tests routinely inflate line coverage without checking meaningful behavior.
+- **Engineers reviewing overnight automation**, who require strict read-only production guardrails and honest reporting of refused or equivalent mutants.
+
+## How a shift works
+
+<p align="center"><img src="docs/images/pipeline.svg" alt="Glassjaw four-agent pipeline: Cartographer ranks risk, Saboteur proves blindspots, Armorer dispatches headless Tirion, and Gatekeeper enforces test-only diffs and exact-SHA SonarQube gates" width="820"></p>
+
+1. **Cartographer (`src/core/mutators.ts`)** — Parses TypeScript/JavaScript ASTs across 7 high-signal operators (`EqualityOperator`, `LogicalOperator`, `ArithmeticOperator`, `ConditionalExpression`, `BooleanLiteral`, `UnaryOperator`, `ReturnBoundary`), applies Mutagenesis-style noise filtering (logs, error messages, type-only nodes, test files), and weights modules using SonarQube complexity and hotspot data.
+2. **Saboteur (`src/core/runner.ts`, `src/store/mutant-store.ts`)** — Executes ranked mutants after confirming the unmutated baseline passes. Writes an atomic backup before each edit (restored automatically after abrupt kills), terminates timed-out suites via Windows `taskkill /F /T` or POSIX process-group `SIGKILL`, and checkpoints keyed outcomes atomically so restarts never repeat completed mutants.
+3. **Armorer (`src/workers/tirion.ts`, `src/store/memory.ts`)** — Dispatches minimal repair briefs to headless Tirion (`--prompt @brief --session-id <id> --resume-existing --prompt-permission-mode fail-on-ask --shell-sandbox required`) with allowlisted env scrubbing, per-session cost cap (`tirion-settings.toml`), drained stdout/stderr pipes, clean worktree reset after patch capture, and cross-run equivalent-mutant recall in `@future-agi/omega-memory`.
+4. **Gatekeeper (`src/core/integrity.ts`, `src/workers/sonar.ts`, `src/workers/github.ts`)** — Enforces test-only diffs, runs 3/3 replicate kill proofs (unmutated passes 3/3, mutated fails 3/3), polls **exact full-SHA** SonarQube Cloud gates, feeds failed PR issues back into Tirion attempt 2, and opens/reuses PRs via arg-array `gh` calls (`zero shell interpolation`).
+
+## Why trust a fix
+
+<p align="center"><img src="docs/images/evidence-chain.svg" alt="Five mandatory trust gates: Baseline Green, Prod Read-Only, 3x Kill Proof, Exact-SHA Gate, and Human Decides" width="820"></p>
+
+- **Production code is strictly read-only.** Diffs touching any non-test file or containing `..` traversal paths (including quoted filenames with spaces) are rejected before execution.
+- **Zero cheat escapes.** Word-boundary AST/diff rules reject `.skip`, `.only`, `NOSONAR`, `@ts-ignore`, `@ts-expect-error`, `eslint-disable`, removed tests, weakened assertion counts, and tautological assertions (`expect(true).toBe(true)`).
+- **Exact full-SHA SonarQube Cloud verification.** Stale analyses from older pushes count as `pending`, never `passed`. `safeMergeAllowed()` refuses approval if the PR head SHA drifts.
+- **Human always decides.** Glassjaw never auto-merges. Every morning handover (`runs/<runId>/index.html` and `/ledger`) highlights both verified wins and honest **What Went Wrong** notes.
+
+## Omega, Tirion, and SonarQube synergy
+
+<p align="center"><img src="docs/images/omega-synergy.svg" alt="Three @future-agi/omega-* v1.9.0 packages: omega-core for checkpointed workflows, omega-memory for secret-guarded recall, and omega-sdk for tracing and evaluation" width="820"></p>
+
+- **`@future-agi/omega-core` (`1.9.0`)** — Runs the 4-step `defineWorkflow` pipeline (`baseline` → `cartographer` → `saboteur` → `armorer_gatekeeper`) via `AgentWorkflowRunner` + `ToolRegistry` + `OmegaRuntime` + `FileWorkflowRunStore` (`state/omega-runs.json`).
+- **`@future-agi/omega-memory` (`1.9.0`)** — Persists proven-equivalent/unkillable mutant signatures in `FileMemoryStore`, screened by `scanSecretsAndPii` and `redactFindings` so zero credentials or PII enter memory or logs.
+- **`@future-agi/omega-sdk` (`1.9.0`)** — Wraps every step in `withTraceSink` + `traced()` (`runs/<runId>/trace.jsonl`) and scores completed shifts with `evaluate()` (`runs/<runId>/eval.json`). Telemetry defaults to `0` (strictly opt-in via `OMEGA_TELEMETRY=1`).
+- **Tirion (`0.6.0.998`)** — Installed locally and wired as Armorer's headless worker (`TIRION_BIN`), with retryable exit-75 handling and micro-USD cost tracking.
+- **SonarQube Cloud** — Feeds complexity/hotspot risk into Cartographer, gates `main` (currently **`OK`**, 0 issues), and gates generated PRs on their exact commit SHA.
+
+*Disclosure of other AI coding tools used (per Night Shift rules):* Parts of this scaffold, engine, frontend, and documentation were authored with **Antigravity (Gemini Helium)** alongside **Tirion CLI** (`0.6.0.998`). See [`docs/AUDIT_E2E.md`](docs/AUDIT_E2E.md) for the exact live status.
 
 ## The blindspot Glassjaw catches
 
@@ -145,43 +125,36 @@ export function canApprove(total: number, limit: number): "REVIEW" | "ALLOW" {
 }
 ```
 
-Line coverage reports **100%** if a test calls `canApprove(10, 100)` and `canApprove(150, 100)`. Yet flipping `>=` to `>` lets exact-limit transactions bypass review while every existing assertion stays green.
+A test suite calling `canApprove(50, 100)` and `canApprove(150, 100)` reports **100% line coverage** — yet flipping `>=` to `>` lets exact-limit transactions bypass review while every existing assertion stays green.
 
-Industry evidence motivating this workflow:
-- **Google Research (Mutagenesis, 2B LOC / 150M+ daily tests):** 85% of raw reported mutants were classified as unproductive noise until heuristics suppressed logging, timeouts, and trivial patterns. Glassjaw mirrors this directly and reports every filtered site in the ledger.
+Industry context motivating overnight mutation testing:
+- **Google Research (Mutagenesis, 2B LOC / 150M+ daily tests):** 85% of raw reported mutants were unproductive noise before heuristic filtering. Glassjaw mirrors those heuristics directly and reports every filtered site.
 - **Published mutation audits:** High-coverage production suites routinely leave 25–30% of mutants surviving.
 
-## How it works
+## Judge evaluations (`evals/`)
 
-1. **Cartographer (`src/core/mutators.ts`)** — Parses TypeScript/JavaScript ASTs, generates 7 high-signal mutation operators (`EqualityOperator`, `LogicalOperator`, `ArithmeticOperator`, `ConditionalExpression`, `BooleanLiteral`, `UnaryOperator`, `ReturnBoundary`), filters logging/error-message/type-only/test noise, and weights files by risk heuristics + SonarQube complexity/hotspots.
-2. **Saboteur (`src/core/runner.ts`, `src/store/mutant-store.ts`)** — Executes each mutant in-place with safe `finally` restoration and Windows/POSIX process-tree kill (`taskkill /F /T` / process-group `SIGKILL`). Stores keyed outcomes atomically so crashes never repeat completed work.
-3. **Armorer (`src/workers/tirion.ts`, `src/store/memory.ts`)** — Builds a minimal repair brief, scrubs secret env vars (`SONAR_TOKEN`, `GITHUB_TOKEN`, API keys), enforces a per-session cost cap (`tirion-settings.toml`), reconciles prior patches before retry, and dispatches headless Tirion (max 2 attempts). Unkillable/equivalent mutants are recorded in Omega Memory.
-4. **Gatekeeper (`src/core/integrity.ts`, `src/workers/sonar.ts`, `src/workers/github.ts`)** — Rejects any patch touching production code or adding `.skip`, `.only`, `NOSONAR`, `@ts-ignore`, `eslint-disable`, or tautological assertions. Verifies `3/3` unmutated passes and `3/3` mutant kills, and requires an exact full-SHA match from SonarQube Cloud before human approval.
+```text
+evals/
+  README.md                  How to reproduce all checks in under 60 seconds
+  ground-truth.json          Exact expected survivor + clean control definition
+  run-eval.mjs               Runs real CLI scan and asserts trace.jsonl + eval.json
+  targets.json               Queue of 5 real unjs/* OSS repos for overnight shift
+  fixtures/boundary-auth/    100%-covered boundary bug + strong control module
+```
 
-## Omega, Tirion, and SonarQube integration
+## Honesty: limitations & what went wrong
 
-- **Omega:** Core packages (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory` at `1.9.0`; never `@omega` scope). Telemetry defaults to `0` (opt-in only).
-- **Tirion:** Headless CLI invocation via `-C <worktree> --prompt @<brief> --format jsonl --result-file <file> --session <id> --access workspace --shell-sandbox required`, handling retryable exit code `75` and micro-USD cost tracking.
-- **SonarQube Cloud:** `fetchFileRisks()` feeds `complexity`, `cognitive_complexity`, `security_hotspots`, and `bugs` into Cartographer; `checkExactCommitGate()` enforces strict full-SHA revision matching before passing; `fetchPrIssues()` feeds concrete issues back into attempt 2.
+- **Live 6.2-hour shift currently in progress:** `overnight-2026-12-23` started at `2026-12-22T19:32:56Z` (`01:02 AM IST`) across `defu`, `destr`, `scule`, `pathe`, and `ufo` (estimated finish ~`07:15 AM IST`). Check [`docs/AUDIT_E2E.md`](docs/AUDIT_E2E.md) before submitting.
+- **Tirion provider auth pending:** Tirion `0.6.0.998` is installed, and `tirion auth login --setup` still needs to be completed by the owner before headless Armorer repairs run live (until then, committed scans ran with `--no-repair` or report `tirion_unavailable` honestly in repair mode rather than fabricating patches).
+- **Tirion Vortex org setting:** `tirion vortex setup` reported that Vortex is not yet enabled for organization `toufiqfarhan0` on SonarQube Cloud (documented honestly for the Night Shift feedback form).
+- **In-place mutation with crash backup:** Target runs mutate files in-place with atomic backup restore (`active-mutant-backup.json`) on clean clones; never point `glassjaw` at uncommitted local work.
 
-## Integrity guardrails
-
-- Production source files are **strictly read-only** during repair.
-- Empty patches, removed tests, reduced assertion counts, `.skip`/`.only`, `NOSONAR`, `@ts-ignore`, `eslint-disable`, and `expect(true).toBe(true)` are rejected automatically.
-- Human approval (`safeMergeAllowed`) refuses any PR whose head SHA drifted after SonarQube passed.
-
-## Honesty: limitations and current gaps
-
-- **Real 6-hour run still pending:** No logs are faked or staged. Check [`docs/AUDIT_E2E.md`](docs/AUDIT_E2E.md) for the exact checklist of remaining account/submission tasks (installing Tirion CLI, connecting SonarQube Cloud, executing the 6 consecutive hour unattended run, recording the <=3:00 video).
-- **In-place mutation:** Current `Saboteur` restores source files in `finally` blocks on the target repo path; run against clean cloned worktrees/forks, never uncommitted local work.
-- **Tirion fallback:** In repair mode (`glassjaw run` / `glassjaw shift`), when `tirion` is not installed or signed in, Glassjaw honestly records `tirion_unavailable` in the ledger and `What Went Wrong` rather than synthesizing fake patches (scan-only mode `--no-repair` / `glassjaw scan` skips repair entirely).
-
-## CLI and HTTP API
+## CLI, HTTP API, and configuration
 
 ```text
 glassjaw scan       --repo <path> [--max-mutants 40] [--run-id <id>]
 glassjaw run        --repo <path> [--max-mutants 120] [--no-repair] [--run-id <id>]
-glassjaw shift      --config evals/targets.json [--hours 6.2] [--interval-min 15] [--run-id <id>]
+glassjaw shift      --config evals/targets.json [--hours 6.2] [--interval-min 25] [--run-id <id>]
 glassjaw resume     --repo <path> --run-id <id> [--max-mutants 120]
 glassjaw plug-test  --repo <path> [--max-mutants 8]
 glassjaw report     [--run-id <id>]
@@ -189,26 +162,29 @@ glassjaw serve      [--port 4042] [--host 127.0.0.1]
 ```
 
 HTTP endpoints served by `npm run serve`:
-- `GET /api/health` — Live check for `tirionInstalled`, `sonarConfigured`, `omegaTelemetry`, and crew roster
-- `GET /api/ledgers` / `GET /api/ledgers/:runId` — Persisted Blindspot Ledger JSON
-- `GET /api/runs` / `GET /api/runs/:runId/events` — Append-only JSONL run event streams
-- `GET /api/status` — Heartbeat and run counts
+- `GET /api/health` — Live `tirionInstalled`, `sonarConfigured`, `omegaTelemetry`, crew roster
+- `GET /api/ledgers` / `GET /api/ledgers/:runId` — Persisted Blindspot Ledger JSON (real scans prioritized ahead of `plug-test-*`)
+- `GET /api/runs` / `GET /api/runs/:runId/events` — Append-only JSONL event streams
+- `GET /api/status` — Live heartbeat and run counts
+
+Copy `.env.example` to `.env` (gitignored, allowlisted loader in `src/cli.ts`). Never commit `.env`.
 
 ## Repository layout
 
 ```text
 src/
-  core/        types, AST mutators + Mutagenesis filter, integrity rules, runner
-  store/       keyed mutant store, effect journal, JSONL run log, omega-memory wrapper
-  workers/     headless Tirion worker, exact-SHA SonarQube client, PR safety helpers
-  omega/       4-agent Glassjaw shift workflow
-  report/      HTML + JSON Blindspot Ledger generator
-  server.ts    HTTP API + static web bundle server
-  cli.ts       glassjaw CLI (scan, run, resume, plug-test, report, serve)
-tests/         Vitest unit & integration suite
-web/           React 19 + Vite + GSAP landing page, sidebar workspace, and /pitch deck
-docs/          DEMO_SCRIPT.md (2:59 timed narration), AUDIT_E2E.md (honest verification audit)
-runs/          Real timestamped JSONL logs and rendered ledgers
+  core/        AST mutators, noise filter, integrity guard, safety helpers, bin resolver, runner
+  store/       keyed mutant store, effect journal, JSONL run log, omega-memory store
+  workers/     headless Tirion 0.6.0.998 worker, exact-SHA SonarQube client, safe gh PR helper
+  omega/       4-step Omega workflow, SDK trace/evaluate helpers, multi-repo overnight shift runner
+  report/      XSS-safe HTML + JSON Blindspot Ledger generator
+  server.ts    hardened HTTP API + static web server
+  cli.ts       glassjaw CLI
+tests/         9 Vitest suites (25/25 passing, 81.79% line coverage)
+evals/         reproducible ground-truth eval harness & OSS target queue
+web/           React 19 + Vite + GSAP landing page, sidebar workspace, and /pitch studio deck
+docs/          images/ (hero + 3 SVGs), DEMO_SCRIPT.md (2:59), AUDIT_E2E.md
+runs/          real timestamped JSONL logs, trace.jsonl, eval.json, and rendered ledgers
 ```
 
 ## License

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" role="img" aria-label="Glassjaw integrity and exact-SHA SonarQube verification chain">
+  <rect width="960" height="220" fill="#f5f2eb"/>
+  <rect x="0" y="0" width="960" height="4" fill="#141413"/>
+  <text x="40" y="38" fill="#141413" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.8">WHY TRUST AN OVERNIGHT FIX · FIVE MANDATORY GATES BEFORE HUMAN REVIEW</text>
+
+  <!-- Gate 1 -->
+  <line x1="40" y1="68" x2="196" y2="68" stroke="#141413" stroke-width="2"/>
+  <text x="40" y="90" fill="#6b675d" font-family="ui-monospace, monospace" font-size="11">GATE 01</text>
+  <text x="40" y="116" fill="#141413" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Baseline Green</text>
+  <text x="40" y="138" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">Upstream test suite</text>
+  <text x="40" y="154" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">must exit 0 before</text>
+  <text x="40" y="170" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">any mutant runs.</text>
+
+  <!-- Gate 2 -->
+  <line x1="220" y1="68" x2="376" y2="68" stroke="#141413" stroke-width="2"/>
+  <text x="220" y="90" fill="#6b675d" font-family="ui-monospace, monospace" font-size="11">GATE 02</text>
+  <text x="220" y="116" fill="#141413" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Prod Read-Only</text>
+  <text x="220" y="138" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">Non-test edits, skips,</text>
+  <text x="220" y="154" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">NOSONAR &amp; traversal</text>
+  <text x="220" y="170" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">paths fail instantly.</text>
+
+  <!-- Gate 3 -->
+  <line x1="400" y1="68" x2="556" y2="68" stroke="#141413" stroke-width="2"/>
+  <text x="400" y="90" fill="#6b675d" font-family="ui-monospace, monospace" font-size="11">GATE 03</text>
+  <text x="400" y="116" fill="#141413" font-family="system-ui, sans-serif" font-size="16" font-weight="800">3× Kill Proof</text>
+  <text x="400" y="138" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">Base passes 3/3 and</text>
+  <text x="400" y="154" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">mutated code fails</text>
+  <text x="400" y="170" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">3/3 with zero flakes.</text>
+
+  <!-- Gate 4 -->
+  <line x1="580" y1="68" x2="736" y2="68" stroke="#141413" stroke-width="2"/>
+  <text x="580" y="90" fill="#6b675d" font-family="ui-monospace, monospace" font-size="11">GATE 04</text>
+  <text x="580" y="116" fill="#141413" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Exact-SHA Gate</text>
+  <text x="580" y="138" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">SonarQube Cloud must</text>
+  <text x="580" y="154" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">pass exact PR head</text>
+  <text x="580" y="170" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">SHA (never stale).</text>
+
+  <!-- Gate 5 -->
+  <line x1="760" y1="68" x2="920" y2="68" stroke="#b91c1c" stroke-width="3"/>
+  <text x="760" y="90" fill="#b91c1c" font-family="ui-monospace, monospace" font-size="11" font-weight="700">GATE 05</text>
+  <text x="760" y="116" fill="#141413" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Human Decides</text>
+  <text x="760" y="138" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">Zero auto-merge.</text>
+  <text x="760" y="154" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">Honest Blindspot</text>
+  <text x="760" y="170" fill="#4f4d47" font-family="system-ui, sans-serif" font-size="12">Ledger at morning.</text>
+
+  <rect x="0" y="216" width="960" height="4" fill="#f5d200"/>
+</svg>
