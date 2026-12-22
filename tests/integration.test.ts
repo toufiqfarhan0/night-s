@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { generateMutants } from "../src/core/mutators.js";
-import { detectTestCommand, executeMutantInPlace, extractFailureExcerpt, runCommandWithTreeKill } from "../src/core/runner.js";
+import { detectTestCommand, executeMutantInPlace, extractFailureExcerpt, runCommandWithTreeKill, stripAnsi } from "../src/core/runner.js";
 import { EffectJournal } from "../src/store/effects.js";
 import { runGlassjawShift, GLASSJAW_CREW, omegaPackagesLoaded } from "../src/omega/workflow.js";
 import { runTirionForMutant } from "../src/workers/tirion.js";
@@ -40,7 +40,10 @@ describe("runner and workflow integration", () => {
   });
 
   it("extracts failure excerpts and runs real mutation + crash-safe resume", async () => {
-    expect(extractFailureExcerpt("FAIL tests/a.test.ts\nAssertionError: expected 1", "")).toContain("FAIL");
+    const excerpt = extractFailureExcerpt("\u001b[31mFAIL\u001b[39m tests/a.test.ts\nAssertionError: expected 1", "");
+    expect(excerpt).toContain("FAIL");
+    expect(excerpt).not.toContain("\u001b[");
+    expect(stripAnsi("\u001b[1;31merror\u001b[0m")).toBe("error");
     expect(extractFailureExcerpt("", "")).toBe("");
 
     const repo = makeTemp("gj-repo-");

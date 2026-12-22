@@ -131,8 +131,27 @@ function isCompileError(output: string): boolean {
   );
 }
 
+export function stripAnsi(input: string): string {
+  let out = "";
+  let i = 0;
+  while (i < input.length) {
+    if (input.charCodeAt(i) === 27 && input[i + 1] === "[") {
+      i += 2;
+      while (i < input.length) {
+        const c = input.charCodeAt(i);
+        i += 1;
+        if ((c >= 65 && c <= 90) || (c >= 97 && c <= 122)) break;
+      }
+      continue;
+    }
+    out += input[i];
+    i += 1;
+  }
+  return out;
+}
+
 export function extractFailureExcerpt(stdout: string, stderr: string): string {
-  const combined = `${stderr}\n${stdout}`.trim();
+  const combined = stripAnsi(`${stderr}\n${stdout}`).trim();
   if (!combined) return "";
   const lines = combined
     .split(/\r?\n/)
