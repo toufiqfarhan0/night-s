@@ -3,10 +3,10 @@ FROM node:22-bookworm-slim AS build
 
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 COPY web/package.json web/package-lock.json ./web/
-RUN npm --prefix web ci
+RUN npm --prefix web ci --ignore-scripts
 
 COPY tsconfig.json eslint.config.js vitest.config.ts ./
 COPY src ./src
@@ -34,7 +34,7 @@ COPY --chown=node:node --from=build /app/node_modules ./node_modules
 COPY --chown=node:node --from=build /app/dist ./dist
 COPY --chown=node:node --from=build /app/web/dist ./web/dist
 COPY --chown=node:node --from=build /app/evals ./evals
-COPY --chown=node:node --from=build /app/LICENSE /app/README.md ./
+COPY --chown=node:node LICENSE README.md ./
 
 USER node
 EXPOSE 4042
