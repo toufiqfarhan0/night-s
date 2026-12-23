@@ -368,6 +368,7 @@ evals/
 - **[Real Experiment Log (`EXPERIMENTS.md`)](EXPERIMENTS.md)** — Unedited Cycle 1–4 OSS metrics (`302` mutants, `45` survivors), Docker/clone evals, and plug-test verdicts
 - **[End-to-End Verification Audit](docs/AUDIT_E2E.md)** — Live rule-by-rule Night Shift compliance and honest gaps
 - **[2:55 Demo Video Script](docs/DEMO_SCRIPT.md)** — Timed shot list and spoken teleprompter script
+- **[Dev.to Engineering Write-Up](https://dev.to/toufiq_farhan/your-100-green-test-suite-just-passed-a-broken-security-guard-building-an-autonomous-overnight-4plb)** — Full technical deep dive covering the 5-repo OSS experiment, `unjs/defu` fix, `6.201h` shift, and honest bugs fixed
 
 ## Honesty: limitations & what went wrong
 
