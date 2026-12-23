@@ -25,6 +25,7 @@ Local UI: `http://127.0.0.1:4042/` · Live: [`glassjaw-teal.vercel.app`](https:/
 
 - [The idea in 15 seconds](#the-idea-in-15-seconds)
 - [Screenshots](#screenshots)
+- [Morning Report (Blindspot Ledger)](#morning-report-blindspot-ledger)
 - [Proof it works](#proof-it-works)
 - [Live Web Research Confirmation](#live-web-research-confirmation)
 - [Real OSS experiment: 5 libraries, 302 mutants](#real-oss-experiment-5-libraries-302-mutants)
@@ -66,6 +67,21 @@ Local UI: `http://127.0.0.1:4042/` · Live: [`glassjaw-teal.vercel.app`](https:/
 | **Blindspot Ledger & Repo Scanner (`/ledger`)** | ![Glassjaw Blindspot Ledger](docs/images/ledger.png) |
 | **Documentation (`/docs`)** | ![Glassjaw Documentation](docs/images/docs.png) |
 | **Pitch Deck (`/pitch`)** | ![Glassjaw Pitch Deck](docs/images/pitch.png) |
+
+## Morning Report (Blindspot Ledger)
+
+After every unattended shift, Glassjaw leaves a **short, honest morning handover** — both as a standalone XSS-safe `runs/<runId>/index.html` and live on the web workspace ([**glassjaw-teal.vercel.app/ledger?run=defu-tirion-repair**](https://glassjaw-teal.vercel.app/ledger?run=defu-tirion-repair)).
+
+![Glassjaw Morning Report showing mutation score delta, Tirion repaired blindspot, and honest What Went Wrong notes](docs/images/morning-report.png)
+
+What the Morning Report gives you at 07:00 AM:
+
+| Section | What it shows |
+| --- | --- |
+| **Mutation Score Delta** | Exact before → after jump (`90.7% → 93%` on `unjs/defu@82632b6`), surviving count, noise filtered, and `0` repeated on crash recovery |
+| **Proven Blindspots & Repairs** | Every surviving mutant with file, line, operator flip (`\|\|` → `&&`), risk score, source context, and `REPAIRED` / `EQUIVALENT_SUSPECTED` verdict |
+| **What Went Wrong & Honest Notes** | Refused patches, quota failures, baseline timeouts, and equivalent skips reported verbatim — never hidden to look good |
+| **Human-Only Handover** | Zero auto-merged PRs; every verified test patch waits for human review after passing the exact full-SHA SonarQube gate |
 
 ## Proof it works
 
