@@ -82,6 +82,7 @@ runs.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 writeJson(join(outDir, "health.json"), {
   ok: true,
   service: "glassjaw",
+  readOnly: true,
   tirionInstalled: false,
   sonarConfigured: Boolean(process.env.SONAR_TOKEN && process.env.SONAR_PROJECT_KEY),
   webhookConfigured: Boolean(process.env.MORNING_WEBHOOK_URL),

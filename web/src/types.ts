@@ -83,6 +83,7 @@ export interface HealthInfo {
   sonarConfigured: boolean;
   webhookConfigured?: boolean;
   allowRemoteClone?: boolean;
+  readOnly?: boolean;
   omegaTelemetry: boolean;
 }
 

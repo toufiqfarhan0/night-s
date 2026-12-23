@@ -307,6 +307,21 @@ export default function LedgerWorkspace({ activeRoute, onNavigate }: WorkspacePr
 
             {(scanOpen || hasActiveScan) && (
               <section className="scan-panel" aria-label="Workspace repository scanner">
+                {health?.readOnly ? (
+                  <div>
+                    <p style={{ margin: "0 0 8px", fontWeight: 600, fontSize: 14 }}>
+                      Hosted read-only snapshot — live scans run locally
+                    </p>
+                    <p style={{ margin: "0 0 12px", fontSize: 13.5, color: "var(--ink-2)" }}>
+                      This Vercel deployment serves real persisted ledgers and run logs from the repository. Executing target test suites, <code>git clone</code>, and headless Tirion requires a local Node or Docker runtime rather than a static CDN.
+                    </p>
+                    <pre className="cmd-pre" style={{ margin: 0 }}>
+{`git clone https://github.com/toufiqfarhan0/night-s.git && cd night-s
+GLASSJAW_ALLOW_REMOTE_CLONE=1 npm run serve`}
+                    </pre>
+                  </div>
+                ) : (
+                  <>
                 <form className="scan-form" onSubmit={handleStartScan}>
                   <div className="scan-field scan-field-wide">
                     <label htmlFor="scan-repo-input">
@@ -347,6 +362,8 @@ export default function LedgerWorkspace({ activeRoute, onNavigate }: WorkspacePr
                   {health?.allowRemoteClone ? "enabled (GLASSJAW_ALLOW_REMOTE_CLONE=1)" : "disabled by default — set GLASSJAW_ALLOW_REMOTE_CLONE=1 to opt in"}.
                   {" "}Slack/Discord alert: {health?.webhookConfigured ? "server webhook configured" : "unset (set MORNING_WEBHOOK_URL in .env)"}.
                 </p>
+                  </>
+                )}
                 {scanError && (
                   <p className="scan-error" role="alert">
                     {scanError}
