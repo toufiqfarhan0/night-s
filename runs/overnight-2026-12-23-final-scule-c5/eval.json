@@ -1,0 +1,76 @@
+{
+  "name": "glassjaw-overnight-2026-12-23-final-scule-c5",
+  "startedAt": "2026-12-22T23:04:44.901Z",
+  "durationMs": 0.0731999995186925,
+  "aborted": false,
+  "results": [
+    {
+      "index": 0,
+      "example": {
+        "id": "overnight-2026-12-23-final-scule-c5",
+        "input": {
+          "repoName": "scule",
+          "commitSha": "5bc68048caad7c0e7de35842c83a510e8e1a7c4f",
+          "mutantsEvaluated": 33,
+          "mutantsFiltered": 0
+        },
+        "reference": {
+          "zeroRepeatedMutants": true,
+          "readOnlyProduction": true
+        }
+      },
+      "output": {
+        "mutationScoreBefore": 97,
+        "mutationScoreAfter": 97,
+        "survivedCount": 1,
+        "repairedCount": 0,
+        "refusedCount": 0,
+        "repeatedMutants": 0,
+        "filteredNoiseRatio": 0
+      },
+      "scores": [
+        {
+          "key": "crash_safety_zero_repeats",
+          "score": 1
+        },
+        {
+          "key": "mutation_score_after",
+          "score": 0.97
+        },
+        {
+          "key": "survivor_triage_rate",
+          "score": 0
+        }
+      ],
+      "evaluatorErrors": [],
+      "durationMs": 0.049399999901652336
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "notRun": 0,
+    "evaluatorErrors": {},
+    "scores": {
+      "crash_safety_zero_repeats": {
+        "count": 1,
+        "mean": 1,
+        "min": 1,
+        "max": 1
+      },
+      "mutation_score_after": {
+        "count": 1,
+        "mean": 0.97,
+        "min": 0.97,
+        "max": 0.97
+      },
+      "survivor_triage_rate": {
+        "count": 1,
+        "mean": 0,
+        "min": 0,
+        "max": 0
+      }
+    }
+  }
+}

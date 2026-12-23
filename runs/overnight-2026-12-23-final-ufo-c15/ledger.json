@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "runId": "overnight-2026-12-23-final-ufo-c15",
+  "generatedAt": "2026-12-23T03:15:25.825Z",
+  "repoName": "ufo",
+  "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+  "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+  "startedAt": "2026-12-23T03:15:22.305Z",
+  "endedAt": "2026-12-23T03:15:25.825Z",
+  "durationSeconds": 3.52,
+  "resumedCount": 0,
+  "repeatedMutants": 0,
+  "filesScanned": 8,
+  "mutantsGenerated": 120,
+  "mutantsFiltered": 0,
+  "filteredByReason": {},
+  "mutantsEvaluated": 120,
+  "killedCount": 96,
+  "survivedCount": 24,
+  "timeoutCount": 0,
+  "compileErrorCount": 0,
+  "repairedCount": 0,
+  "refusedCount": 0,
+  "equivalentCount": 0,
+  "mutationScoreBefore": 80,
+  "mutationScoreAfter": 80,
+  "totalCostUsd": 0,
+  "survivors": [
+    {
+      "mutant": {
+        "id": "M-dc7ae568",
+        "key": "dc7ae5689f528d0087ab9a97",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/parse.ts",
+        "line": 69,
+        "column": 49,
+        "start": 1964,
+        "end": 1965,
+        "operator": "ArithmeticOperator",
+        "original": "+",
+        "replacement": "-",
+        "contextSnippet": "68:   if (!hasProtocol(input, { acceptRelative: true })) {\n69:     return defaultProto ? parseURL(defaultProto + input) : parsePath(input);\n70:   }",
+        "riskScore": 40,
+        "riskReasons": [
+          "high-risk-module:parse"
+        ]
+      },
+      "execution": {
+        "mutantKey": "dc7ae5689f528d0087ab9a97",
+        "status": "survived",
+        "durationMs": 2271,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:38:27.644Z",
+        "reused": true
+      },
+      "impactSummary": "Arithmetic flip + to - in src/parse.ts:69 went undetected."
+    },
+    {
+      "mutant": {
+        "id": "M-ff01cbb6",
+        "key": "ff01cbb686100e61af9e32da",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/parse.ts",
+        "line": 93,
+        "column": 25,
+        "start": 2621,
+        "end": 2630,
+        "operator": "UnaryOperator",
+        "original": "!protocol",
+        "replacement": "protocol",
+        "contextSnippet": "92:     hash,\n93:     [protocolRelative]: !protocol,\n94:   };",
+        "riskScore": 40,
+        "riskReasons": [
+          "high-risk-module:parse"
+        ]
+      },
+      "execution": {
+        "mutantKey": "ff01cbb686100e61af9e32da",
+        "status": "survived",
+        "durationMs": 2415,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:38:34.882Z",
+        "reused": true
+      },
+      "impactSummary": "Negation dropped (!protocol -> protocol) in src/parse.ts:93 without triggering a failure."
+    },
+    {
+      "mutant": {
+        "id": "M-761f4c51",
+        "key": "761f4c51d2b152884815adec",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/punycode.ts",
+        "line": 21,
+        "column": 54,
+        "start": 588,
+        "end": 589,
+        "operator": "EqualityOperator",
+        "original": ">",
+        "replacement": ">=",
+        "contextSnippet": "20:   let r = 0;\n21:   for (n = o ? e(n / 700) : n >> 1, n += e(n / t); n > 455; r += 36) {\n22:     n = e(n / 35);",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "761f4c51d2b152884815adec",
+        "status": "survived",
+        "durationMs": 2288,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:39:06.027Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip > to >= in src/punycode.ts:21 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-364cb2bb",
+        "key": "364cb2bbac2a06c3f356b116",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/punycode.ts",
+        "line": 51,
+        "column": 46,
+        "start": 1439,
+        "end": 1441,
+        "operator": "LogicalOperator",
+        "original": "&&",
+        "replacement": "||",
+        "contextSnippet": "50:                 const r = n.charCodeAt(o++);\n51:                 if (r >= 55296 && r <= 56319 && o < e) {\n52:                   const e = n.charCodeAt(o++);",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "364cb2bbac2a06c3f356b116",
+        "status": "survived",
+        "durationMs": 2452,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:39:17.662Z",
+        "reused": true
+      },
+      "impactSummary": "Condition guard && flipped to || in src/punycode.ts:51 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-529b05af",
+        "key": "529b05afca7242abf1d41e03",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/punycode.ts",
+        "line": 51,
+        "column": 32,
+        "start": 1425,
+        "end": 1427,
+        "operator": "LogicalOperator",
+        "original": "&&",
+        "replacement": "||",
+        "contextSnippet": "50:                 const r = n.charCodeAt(o++);\n51:                 if (r >= 55296 && r <= 56319 && o < e) {\n52:                   const e = n.charCodeAt(o++);",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "529b05afca7242abf1d41e03",
+        "status": "survived",
+        "durationMs": 2365,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:39:20.047Z",
+        "reused": true
+      },
+      "impactSummary": "Condition guard && flipped to || in src/punycode.ts:51 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-f35af556",
+        "key": "f35af5567caeff3c7d1d26f3",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/punycode.ts",
+        "line": 51,
+        "column": 23,
+        "start": 1416,
+        "end": 1418,
+        "operator": "EqualityOperator",
+        "original": ">=",
+        "replacement": ">",
+        "contextSnippet": "50:                 const r = n.charCodeAt(o++);\n51:                 if (r >= 55296 && r <= 56319 && o < e) {\n52:                   const e = n.charCodeAt(o++);",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "f35af5567caeff3c7d1d26f3",
+        "status": "survived",
+        "durationMs": 2657,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:39:22.709Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip >= to > in src/punycode.ts:51 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-269e1122",
+        "key": "269e1122386bafc995022ed2",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/punycode.ts",
+        "line": 51,
+        "column": 37,
+        "start": 1430,
+        "end": 1432,
+        "operator": "EqualityOperator",
+        "original": "<=",
+        "replacement": "<",
+        "contextSnippet": "50:                 const r = n.charCodeAt(o++);\n51:                 if (r >= 55296 && r <= 56319 && o < e) {\n52:                   const e = n.charCodeAt(o++);",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "269e1122386bafc995022ed2",
+        "status": "survived",
+        "durationMs": 2305,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:39:25.024Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip <= to < in src/punycode.ts:51 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-c49f55af",
+        "key": "c49f55af34e59be03ff6fdb6",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/punycode.ts",
+        "line": 51,
+        "column": 51,
+        "start": 1444,
+        "end": 1445,
+        "operator": "EqualityOperator",
+        "original": "<",
+        "replacement": "<=",
+        "contextSnippet": "50:                 const r = n.charCodeAt(o++);\n51:                 if (r >= 55296 && r <= 56319 && o < e) {\n52:                   const e = n.charCodeAt(o++);",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "c49f55af34e59be03ff6fdb6",
+        "status": "survived",
+        "durationMs": 2490,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:39:27.524Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip < to <= in src/punycode.ts:51 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-b0e35940",
+        "key": "b0e359400d215d1cf9fb317b",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/punycode.ts",
+        "line": 53,
+        "column": 31,
+        "start": 1530,
+        "end": 1532,
+        "operator": "EqualityOperator",
+        "original": "==",
+        "replacement": "!=",
+        "contextSnippet": "52:                   const e = n.charCodeAt(o++);\n53:                   (64512 & e) == 56320\n54:                     ? t.push(((1023 & r) << 10) + (1023 & e) + 65536)",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "b0e359400d215d1cf9fb317b",
+        "status": "survived",
+        "durationMs": 2480,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:39:30.024Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip == to != in src/punycode.ts:53 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-2961b075",
+        "key": "2961b0757f67766512cb4361",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/punycode.ts",
+        "line": 66,
+        "column": 17,
+        "start": 1922,
+        "end": 1923,
+        "operator": "EqualityOperator",
+        "original": "<",
+        "replacement": "<=",
+        "contextSnippet": "65:             for (const o of n) {\n66:               o < 128 && t.push(r(o));\n67:             }",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "2961b0757f67766512cb4361",
+        "status": "survived",
+        "durationMs": 2972,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:39:35.666Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip < to <= in src/punycode.ts:66 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-c5630d03",
+        "key": "c5630d03fb58501f53b35ad2",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/punycode.ts",
+        "line": 73,
+        "column": 29,
+        "start": 2164,
+        "end": 2165,
+        "operator": "EqualityOperator",
+        "original": "<",
+        "replacement": "<=",
+        "contextSnippet": "72:               for (const t of n) {\n73:                 t >= f && t < o && (o = t);\n74:               }",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "c5630d03fb58501f53b35ad2",
+        "status": "survived",
+        "durationMs": 2388,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:39:51.389Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip < to <= in src/punycode.ts:73 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-bc0e769e",
+        "key": "bc0e769e12a7b74391214cb1",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/punycode.ts",
+        "line": 76,
+        "column": 22,
+        "start": 2251,
+        "end": 2252,
+        "operator": "EqualityOperator",
+        "original": ">",
+        "replacement": ">=",
+        "contextSnippet": "75:               const a = p + 1;\n76:               (o - f > e((2147483647 - i) / a) && s(\"overflow\"),\n77:                 (i += (o - f) * a),",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "bc0e769e12a7b74391214cb1",
+        "status": "survived",
+        "durationMs": 2532,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:39:56.734Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip > to >= in src/punycode.ts:76 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-dcacdb88",
+        "key": "dcacdb88771b156b86598b78",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/punycode.ts",
+        "line": 80,
+        "column": 35,
+        "start": 2430,
+        "end": 2431,
+        "operator": "EqualityOperator",
+        "original": ">",
+        "replacement": ">=",
+        "contextSnippet": "79:               for (const o of n) {\n80:                 if ((o < f && ++i > 2147483647 && s(\"overflow\"), o == f)) {\n81:                   let n = i;",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "dcacdb88771b156b86598b78",
+        "status": "survived",
+        "durationMs": 2734,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:40:08.034Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip > to >= in src/punycode.ts:80 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-d49eebb5",
+        "key": "d49eebb501ceca2505883239",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/punycode.ts",
+        "line": 83,
+        "column": 46,
+        "start": 2597,
+        "end": 2599,
+        "operator": "EqualityOperator",
+        "original": ">=",
+        "replacement": ">",
+        "contextSnippet": "82:                   for (let o = 36; ; o += 36) {\n83:                     const s = o <= l ? 1 : o >= l + 26 ? 26 : o - l;\n84:                     if (n < s) {",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "d49eebb501ceca2505883239",
+        "status": "survived",
+        "durationMs": 2350,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:40:16.135Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip >= to > in src/punycode.ts:83 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-38651330",
+        "key": "38651330d1f557589cc32b35",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/query.ts",
+        "line": 58,
+        "column": 18,
+        "start": 1575,
+        "end": 1576,
+        "operator": "EqualityOperator",
+        "original": "<",
+        "replacement": "<=",
+        "contextSnippet": "57:     const s = parameter.match(/([^=]+)=?(.*)/) || [];\n58:     if (s.length < 2) {\n59:       continue;",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "38651330d1f557589cc32b35",
+        "status": "survived",
+        "durationMs": 2770,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:40:30.015Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip < to <= in src/query.ts:58 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-86450f2e",
+        "key": "86450f2e8e35ec58289eac6e",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/query.ts",
+        "line": 62,
+        "column": 29,
+        "start": 1674,
+        "end": 1676,
+        "operator": "LogicalOperator",
+        "original": "||",
+        "replacement": "&&",
+        "contextSnippet": "61:     const key = decodeQueryKey(s[1]);\n62:     if (key === \"__proto__\" || key === \"constructor\") {\n63:       continue;",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "86450f2e8e35ec58289eac6e",
+        "status": "survived",
+        "durationMs": 2469,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:40:32.492Z",
+        "reused": true
+      },
+      "impactSummary": "Condition guard || flipped to && in src/query.ts:62 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-7d34c725",
+        "key": "7d34c725ec4c695b47009455",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/url.ts",
+        "line": 61,
+        "column": 49,
+        "start": 1486,
+        "end": 1489,
+        "operator": "EqualityOperator",
+        "original": "===",
+        "replacement": "!==",
+        "contextSnippet": "60:   get isAbsolute() {\n61:     return this.hasProtocol || this.pathname[0] === \"/\";\n62:   }",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "7d34c725ec4c695b47009455",
+        "status": "survived",
+        "durationMs": 2508,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:41:09.195Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip === to !== in src/url.ts:61 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-507da214",
+        "key": "507da21478f88e127aa40ad8",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/url.ts",
+        "line": 66,
+        "column": 21,
+        "start": 1592,
+        "end": 1593,
+        "operator": "EqualityOperator",
+        "original": ">",
+        "replacement": ">=",
+        "contextSnippet": "65:     const q = stringifyQuery(this.query);\n66:     return q.length > 0 ? \"?\" + q : \"\";\n67:   }",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "507da21478f88e127aa40ad8",
+        "status": "survived",
+        "durationMs": 1814,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:41:11.017Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip > to >= in src/url.ts:66 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-536fb1d0",
+        "key": "536fb1d030ec7b355c784b93",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/url.ts",
+        "line": 112,
+        "column": 29,
+        "start": 2781,
+        "end": 2783,
+        "operator": "LogicalOperator",
+        "original": "&&",
+        "replacement": "||",
+        "contextSnippet": "111:       encodeHost(this.host);\n112:     return this.hasProtocol && this.isAbsolute\n113:       ? originWithAuth + this.fullpath",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "536fb1d030ec7b355c784b93",
+        "status": "survived",
+        "durationMs": 2833,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:41:15.810Z",
+        "reused": true
+      },
+      "impactSummary": "Condition guard && flipped to || in src/url.ts:112 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-0adac61d",
+        "key": "0adac61d42045d355f4ec859",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/utils.ts",
+        "line": 107,
+        "column": 21,
+        "start": 2709,
+        "end": 2711,
+        "operator": "LogicalOperator",
+        "original": "&&",
+        "replacement": "||",
+        "contextSnippet": "106: export function isScriptProtocol(protocol?: string) {\n107:   return !!protocol && PROTOCOL_SCRIPT_RE.test(protocol);\n108: }",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "0adac61d42045d355f4ec859",
+        "status": "survived",
+        "durationMs": 2448,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:41:23.817Z",
+        "reused": true
+      },
+      "impactSummary": "Condition guard && flipped to || in src/utils.ts:107 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-6abe9f80",
+        "key": "6abe9f809b2af3909f35caa1",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/utils.ts",
+        "line": 406,
+        "column": 15,
+        "start": 9995,
+        "end": 9997,
+        "operator": "LogicalOperator",
+        "original": "||",
+        "replacement": "&&",
+        "contextSnippet": "405: export function isEmptyURL(url: string) {\n406:   return !url || url === \"/\";\n407: }",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "6abe9f809b2af3909f35caa1",
+        "status": "survived",
+        "durationMs": 2386,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:42:13.627Z",
+        "reused": true
+      },
+      "impactSummary": "Condition guard || flipped to && in src/utils.ts:406 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-1a90f8b5",
+        "key": "1a90f8b5ccbfdd2260bed256",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/utils.ts",
+        "line": 467,
+        "column": 12,
+        "start": 11288,
+        "end": 11290,
+        "operator": "LogicalOperator",
+        "original": "||",
+        "replacement": "&&",
+        "contextSnippet": "466:   for (const i of input) {\n467:     if (!i || i === \"/\") {\n468:       continue;",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "1a90f8b5ccbfdd2260bed256",
+        "status": "survived",
+        "durationMs": 2641,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:42:27.411Z",
+        "reused": true
+      },
+      "impactSummary": "Condition guard || flipped to && in src/utils.ts:467 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-ac0b84c8",
+        "key": "ac0b84c8f1a6e6eb4c9393ff",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/utils.ts",
+        "line": 644,
+        "column": 44,
+        "start": 15543,
+        "end": 15546,
+        "operator": "EqualityOperator",
+        "original": "!==",
+        "replacement": "===",
+        "contextSnippet": "643:     // Override hash\n644:     if (urlSegment.hash && urlSegment.hash !== \"#\") {\n645:       url.hash = urlSegment.hash;",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "ac0b84c8f1a6e6eb4c9393ff",
+        "status": "survived",
+        "durationMs": 3132,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:43:08.484Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip !== to === in src/utils.ts:644 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-abf2f7ac",
+        "key": "abf2f7ac1a31f8bff505ccb3",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/ufo",
+        "commitSha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+        "filePath": "src/utils.ts",
+        "line": 649,
+        "column": 27,
+        "start": 15647,
+        "end": 15649,
+        "operator": "LogicalOperator",
+        "original": "&&",
+        "replacement": "||",
+        "contextSnippet": "648:     // Append search\n649:     if (urlSegment.search && urlSegment.search !== \"?\") {\n650:       if (url.search && url.search !== \"?\") {",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "abf2f7ac1a31f8bff505ccb3",
+        "status": "survived",
+        "durationMs": 2536,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:43:11.036Z",
+        "reused": true
+      },
+      "impactSummary": "Condition guard && flipped to || in src/utils.ts:649 without failing tests."
+    }
+  ],
+  "whatWentWrong": [],
+  "sonarProjectKey": "toufiqfarhan0_night-s"
+}

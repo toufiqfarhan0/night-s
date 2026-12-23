@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "runId": "overnight-2026-12-23-final-pathe-c12",
+  "generatedAt": "2026-12-23T02:00:13.862Z",
+  "repoName": "pathe",
+  "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+  "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+  "startedAt": "2026-12-23T02:00:01.096Z",
+  "endedAt": "2026-12-23T02:00:13.862Z",
+  "durationSeconds": 12.77,
+  "resumedCount": 0,
+  "repeatedMutants": 0,
+  "filesScanned": 5,
+  "mutantsGenerated": 80,
+  "mutantsFiltered": 0,
+  "filteredByReason": {},
+  "mutantsEvaluated": 80,
+  "killedCount": 62,
+  "survivedCount": 14,
+  "timeoutCount": 1,
+  "compileErrorCount": 3,
+  "repairedCount": 0,
+  "refusedCount": 0,
+  "equivalentCount": 0,
+  "mutationScoreBefore": 81.6,
+  "mutationScoreAfter": 81.6,
+  "totalCostUsd": 0,
+  "survivors": [
+    {
+      "mutant": {
+        "id": "M-34f7e41a",
+        "key": "34f7e41aa97572836fe81686",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+        "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+        "filePath": "src/_glob.ts",
+        "line": 67,
+        "column": 39,
+        "start": 2254,
+        "end": 2256,
+        "operator": "LogicalOperator",
+        "original": "&&",
+        "replacement": "||",
+        "contextSnippet": "66:   const capturing =\n67:     _CAPTURING_RE.test(target.source) && typeof handler === \"function\" && handler.length >= 2;\n68:   return (state) => {",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "34f7e41aa97572836fe81686",
+        "status": "survived",
+        "durationMs": 7461,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:29:12.040Z",
+        "reused": true
+      },
+      "impactSummary": "Condition guard && flipped to || in src/_glob.ts:67 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-375f76d9",
+        "key": "375f76d9e93ca94a835ecbbc",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+        "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+        "filePath": "src/_glob.ts",
+        "line": 164,
+        "column": 19,
+        "start": 4944,
+        "end": 4946,
+        "operator": "LogicalOperator",
+        "original": "&&",
+        "replacement": "||",
+        "contextSnippet": "163:   const state: State = { input, index: 0, output: [] };\n164:   if (rule(state) && state.index === input.length) {\n165:     return state.output;",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "375f76d9e93ca94a835ecbbc",
+        "status": "survived",
+        "durationMs": 8251,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:29:49.183Z",
+        "reused": true
+      },
+      "impactSummary": "Condition guard && flipped to || in src/_glob.ts:164 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-f70c99bd",
+        "key": "f70c99bd7be45acce60eb5b0",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+        "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+        "filePath": "src/_glob.ts",
+        "line": 228,
+        "column": 28,
+        "start": 6626,
+        "end": 6627,
+        "operator": "EqualityOperator",
+        "original": ">",
+        "replacement": ">=",
+        "contextSnippet": "227:   let source = node.regex ? node.regex.source : \"\";\n228:   if (node.children.length > 0) {\n229:     const seen = new Set<string>();",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "f70c99bd7be45acce60eb5b0",
+        "status": "survived",
+        "durationMs": 7676,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:30:14.753Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip > to >= in src/_glob.ts:228 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-120dc82e",
+        "key": "120dc82e8dbc602b37d68eac",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+        "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+        "filePath": "src/_glob.ts",
+        "line": 236,
+        "column": 19,
+        "start": 6864,
+        "end": 6865,
+        "operator": "EqualityOperator",
+        "original": ">",
+        "replacement": ">=",
+        "contextSnippet": "235:     }\n236:     if (seen.size > 0) {\n237:       const children = [...seen];",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "120dc82e8dbc602b37d68eac",
+        "status": "survived",
+        "durationMs": 7099,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:30:21.861Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip > to >= in src/_glob.ts:236 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-4ba84ebe",
+        "key": "4ba84ebe1f40af19a20f5c29",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+        "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+        "filePath": "src/_glob.ts",
+        "line": 279,
+        "column": 11,
+        "start": 8097,
+        "end": 8098,
+        "operator": "EqualityOperator",
+        "original": "<",
+        "replacement": "<=",
+        "contextSnippet": "278: const makeRangeInt = (start: number, end: number): number[] => {\n279:   if (end < start) {\n280:     return makeRangeInt(end, start);",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "4ba84ebe1f40af19a20f5c29",
+        "status": "survived",
+        "durationMs": 7095,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:30:42.547Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip < to <= in src/_glob.ts:279 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-128d83f8",
+        "key": "128d83f84e90833c9050c7e6",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+        "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+        "filePath": "src/_glob.ts",
+        "line": 462,
+        "column": 19,
+        "start": 14618,
+        "end": 14619,
+        "operator": "EqualityOperator",
+        "original": ">",
+        "replacement": ">=",
+        "contextSnippet": "461:   _cache.set(glob, re);\n462:   if (_cache.size > CACHE_MAX) {\n463:     const oldest = _cache.keys().next().value;",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "128d83f84e90833c9050c7e6",
+        "status": "survived",
+        "durationMs": 7089,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:30:59.227Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip > to >= in src/_glob.ts:462 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-9a514e0a",
+        "key": "9a514e0abd38deed8935ecf0",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+        "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+        "filePath": "src/_glob.ts",
+        "line": 464,
+        "column": 16,
+        "start": 14697,
+        "end": 14700,
+        "operator": "EqualityOperator",
+        "original": "!==",
+        "replacement": "===",
+        "contextSnippet": "463:     const oldest = _cache.keys().next().value;\n464:     if (oldest !== undefined) {\n465:       _cache.delete(oldest);",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "9a514e0abd38deed8935ecf0",
+        "status": "survived",
+        "durationMs": 7002,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:31:06.250Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip !== to === in src/_glob.ts:464 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-52544a3d",
+        "key": "52544a3d1d7948379072ac0c",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+        "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+        "filePath": "src/_internal.ts",
+        "line": 17,
+        "column": 17,
+        "start": 402,
+        "end": 404,
+        "operator": "EqualityOperator",
+        "original": ">=",
+        "replacement": ">",
+        "contextSnippet": "16:     normalized[2] === \"/\" &&\n17:     driveLetter >= \"a\" &&\n18:     driveLetter <= \"z\"",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "52544a3d1d7948379072ac0c",
+        "status": "survived",
+        "durationMs": 7837,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:32:21.304Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip >= to > in src/_internal.ts:17 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-0dd68f9f",
+        "key": "0dd68f9f4b0ff073c9b3f3a4",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+        "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+        "filePath": "src/_internal.ts",
+        "line": 18,
+        "column": 17,
+        "start": 429,
+        "end": 431,
+        "operator": "EqualityOperator",
+        "original": "<=",
+        "replacement": "<",
+        "contextSnippet": "17:     driveLetter >= \"a\" &&\n18:     driveLetter <= \"z\"\n19:   ) {",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "0dd68f9f4b0ff073c9b3f3a4",
+        "status": "survived",
+        "durationMs": 7677,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:32:28.992Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip <= to < in src/_internal.ts:18 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-7a82361d",
+        "key": "7a82361de980eae19f622be4",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+        "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+        "filePath": "src/_path.ts",
+        "line": 80,
+        "column": 30,
+        "start": 2065,
+        "end": 2067,
+        "operator": "LogicalOperator",
+        "original": "||",
+        "replacement": "&&",
+        "contextSnippet": "79:       } else {\n80:         path += pathTrailing || segLeading ? seg : `/${seg}`;\n81:       }",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "7a82361de980eae19f622be4",
+        "status": "survived",
+        "durationMs": 7625,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:33:39.198Z",
+        "reused": true
+      },
+      "impactSummary": "Condition guard || flipped to && in src/_path.ts:80 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-48ffa3fe",
+        "key": "48ffa3fedb5ad7e777b3780f",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+        "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+        "filePath": "src/_path.ts",
+        "line": 91,
+        "column": 38,
+        "start": 2244,
+        "end": 2246,
+        "operator": "LogicalOperator",
+        "original": "&&",
+        "replacement": "||",
+        "contextSnippet": "90: function cwd() {\n91:   if (typeof process !== \"undefined\" && typeof process.cwd === \"function\") {\n92:     return process.cwd().replace(/\\\\/g, \"/\");",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "48ffa3fedb5ad7e777b3780f",
+        "status": "survived",
+        "durationMs": 7727,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:33:46.939Z",
+        "reused": true
+      },
+      "impactSummary": "Condition guard && flipped to || in src/_path.ts:91 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-c3801cf3",
+        "key": "c3801cf33c7bb3dbb87f688e",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+        "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+        "filePath": "src/_path.ts",
+        "line": 168,
+        "column": 26,
+        "start": 4853,
+        "end": 4855,
+        "operator": "LogicalOperator",
+        "original": "||",
+        "replacement": "&&",
+        "contextSnippet": "167:         if (\n168:           res.length < 2 ||\n169:           lastSegmentLength !== 2 ||",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "c3801cf33c7bb3dbb87f688e",
+        "status": "survived",
+        "durationMs": 7400,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:36:24.387Z",
+        "reused": true
+      },
+      "impactSummary": "Condition guard || flipped to && in src/_path.ts:168 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-a380cb0a",
+        "key": "a380cb0a576d561c6bdd22b0",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+        "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+        "filePath": "src/_path.ts",
+        "line": 169,
+        "column": 35,
+        "start": 4891,
+        "end": 4893,
+        "operator": "LogicalOperator",
+        "original": "||",
+        "replacement": "&&",
+        "contextSnippet": "168:           res.length < 2 ||\n169:           lastSegmentLength !== 2 ||\n170:           res[res.length - 1] !== \".\" ||",
+        "riskScore": 30,
+        "riskReasons": [
+          "boolean-branch"
+        ]
+      },
+      "execution": {
+        "mutantKey": "a380cb0a576d561c6bdd22b0",
+        "status": "survived",
+        "durationMs": 7928,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:36:39.749Z",
+        "reused": true
+      },
+      "impactSummary": "Condition guard || flipped to && in src/_path.ts:169 without failing tests."
+    },
+    {
+      "mutant": {
+        "id": "M-4b6182f4",
+        "key": "4b6182f40087dfdba034218d",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/pathe",
+        "commitSha": "bc7477a01f0bd60ada017add8142c9f9d69ccdc5",
+        "filePath": "src/_path.ts",
+        "line": 173,
+        "column": 26,
+        "start": 5014,
+        "end": 5015,
+        "operator": "EqualityOperator",
+        "original": ">",
+        "replacement": ">=",
+        "contextSnippet": "172:         ) {\n173:           if (res.length > 2) {\n174:             const lastSlashIndex = res.length - lastSegmentLength - 1;",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "4b6182f40087dfdba034218d",
+        "status": "survived",
+        "durationMs": 7927,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:37:18.473Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip > to >= in src/_path.ts:173 slipped past every test."
+    }
+  ],
+  "whatWentWrong": [
+    "1 mutant(s) hit the 25000ms timeout and were killed by process-tree termination.",
+    "3 mutant(s) caused TypeScript/runtime compile errors and were excluded from survivors."
+  ],
+  "sonarProjectKey": "toufiqfarhan0_night-s"
+}

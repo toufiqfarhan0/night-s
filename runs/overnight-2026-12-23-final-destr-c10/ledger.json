@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "runId": "overnight-2026-12-23-final-destr-c10",
+  "generatedAt": "2026-12-23T01:09:55.309Z",
+  "repoName": "destr",
+  "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/destr",
+  "commitSha": "541b6f9aeada9fc30de9c5a7e086dbfc1c6fcdc7",
+  "startedAt": "2026-12-23T01:09:51.121Z",
+  "endedAt": "2026-12-23T01:09:55.309Z",
+  "durationSeconds": 4.19,
+  "resumedCount": 0,
+  "repeatedMutants": 0,
+  "filesScanned": 4,
+  "mutantsGenerated": 26,
+  "mutantsFiltered": 0,
+  "filteredByReason": {},
+  "mutantsEvaluated": 26,
+  "killedCount": 23,
+  "survivedCount": 3,
+  "timeoutCount": 0,
+  "compileErrorCount": 0,
+  "repairedCount": 0,
+  "refusedCount": 0,
+  "equivalentCount": 0,
+  "mutationScoreBefore": 88.5,
+  "mutationScoreAfter": 88.5,
+  "totalCostUsd": 0,
+  "survivors": [
+    {
+      "mutant": {
+        "id": "M-4d027c24",
+        "key": "4d027c24dd3a49441b48bb56",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/destr",
+        "commitSha": "541b6f9aeada9fc30de9c5a7e086dbfc1c6fcdc7",
+        "filePath": "src/index.ts",
+        "line": 37,
+        "column": 14,
+        "start": 1148,
+        "end": 1151,
+        "operator": "EqualityOperator",
+        "original": "===",
+        "replacement": "!==",
+        "contextSnippet": "36:   if (\n37:     value[0] === '\"' &&\n38:     value[value.length - 1] === '\"' &&",
+        "riskScore": 30,
+        "riskReasons": [
+          "boundary-condition"
+        ]
+      },
+      "execution": {
+        "mutantKey": "4d027c24dd3a49441b48bb56",
+        "status": "survived",
+        "durationMs": 4261,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:26:16.702Z",
+        "reused": true
+      },
+      "impactSummary": "Boundary flip === to !== in src/index.ts:37 slipped past every test."
+    },
+    {
+      "mutant": {
+        "id": "M-746a628d",
+        "key": "746a628dc5c30d561f96c2b7",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/destr",
+        "commitSha": "541b6f9aeada9fc30de9c5a7e086dbfc1c6fcdc7",
+        "filePath": "src/index.ts",
+        "line": 37,
+        "column": 5,
+        "start": 1139,
+        "end": 1230,
+        "operator": "ConditionalExpression",
+        "original": "value[0] === '\"' &&\r\n    value[value.length - 1] === '\"' &&\r\n    value.indexOf(\"\\\\\") === -1",
+        "replacement": "false",
+        "contextSnippet": "36:   if (\n37:     value[0] === '\"' &&\n38:     value[value.length - 1] === '\"' &&",
+        "riskScore": 20,
+        "riskReasons": []
+      },
+      "execution": {
+        "mutantKey": "746a628dc5c30d561f96c2b7",
+        "status": "survived",
+        "durationMs": 2137,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:26:38.501Z",
+        "reused": true
+      },
+      "impactSummary": "Branch at src/index.ts:37 forced to false passed the full test suite."
+    },
+    {
+      "mutant": {
+        "id": "M-0b999231",
+        "key": "0b999231974e0ef6d710d782",
+        "repoPath": "C:/Users/toufi/Desktop/glassjaw-targets/destr",
+        "commitSha": "541b6f9aeada9fc30de9c5a7e086dbfc1c6fcdc7",
+        "filePath": "src/index.ts",
+        "line": 38,
+        "column": 24,
+        "start": 1183,
+        "end": 1184,
+        "operator": "ArithmeticOperator",
+        "original": "-",
+        "replacement": "+",
+        "contextSnippet": "37:     value[0] === '\"' &&\n38:     value[value.length - 1] === '\"' &&\n39:     value.indexOf(\"\\\\\") === -1",
+        "riskScore": 20,
+        "riskReasons": []
+      },
+      "execution": {
+        "mutantKey": "0b999231974e0ef6d710d782",
+        "status": "survived",
+        "durationMs": 2286,
+        "exitCode": 0,
+        "failureExcerpt": "",
+        "executedAt": "2026-12-22T21:26:40.797Z",
+        "reused": true
+      },
+      "impactSummary": "Arithmetic flip - to + in src/index.ts:38 went undetected."
+    }
+  ],
+  "whatWentWrong": [],
+  "sonarProjectKey": "toufiqfarhan0_night-s"
+}

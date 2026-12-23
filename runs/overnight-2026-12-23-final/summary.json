@@ -1,0 +1,675 @@
+{
+  "schemaVersion": 1,
+  "shiftId": "overnight-2026-12-23-final",
+  "startedAt": "2026-12-22T21:24:27.807Z",
+  "endedAt": "2026-12-23T03:36:29.893Z",
+  "elapsedSeconds": 22322.1,
+  "cyclesCompleted": 15,
+  "reposEvaluated": 73,
+  "totalMutantsEvaluated": 4370,
+  "totalSurvived": 662,
+  "totalRepaired": 0,
+  "reports": [
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c1",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c1",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c1",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "pathe",
+      "runId": "overnight-2026-12-23-final-pathe-c1",
+      "mutantsEvaluated": 80,
+      "survivedCount": 14,
+      "repairedCount": 0,
+      "mutationScoreBefore": 81.6,
+      "mutationScoreAfter": 81.6
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c1",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    },
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c2",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c2",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c2",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c2",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    },
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c3",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c3",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c3",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "pathe",
+      "runId": "overnight-2026-12-23-final-pathe-c3",
+      "mutantsEvaluated": 80,
+      "survivedCount": 14,
+      "repairedCount": 0,
+      "mutationScoreBefore": 81.6,
+      "mutationScoreAfter": 81.6
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c3",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    },
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c4",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c4",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c4",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "pathe",
+      "runId": "overnight-2026-12-23-final-pathe-c4",
+      "mutantsEvaluated": 80,
+      "survivedCount": 14,
+      "repairedCount": 0,
+      "mutationScoreBefore": 81.6,
+      "mutationScoreAfter": 81.6
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c4",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    },
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c5",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c5",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c5",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "pathe",
+      "runId": "overnight-2026-12-23-final-pathe-c5",
+      "mutantsEvaluated": 80,
+      "survivedCount": 14,
+      "repairedCount": 0,
+      "mutationScoreBefore": 81.6,
+      "mutationScoreAfter": 81.6
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c5",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    },
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c6",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c6",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c6",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "pathe",
+      "runId": "overnight-2026-12-23-final-pathe-c6",
+      "mutantsEvaluated": 80,
+      "survivedCount": 14,
+      "repairedCount": 0,
+      "mutationScoreBefore": 81.6,
+      "mutationScoreAfter": 81.6
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c6",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    },
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c7",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c7",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c7",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "pathe",
+      "runId": "overnight-2026-12-23-final-pathe-c7",
+      "mutantsEvaluated": 80,
+      "survivedCount": 14,
+      "repairedCount": 0,
+      "mutationScoreBefore": 81.6,
+      "mutationScoreAfter": 81.6
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c7",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    },
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c8",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c8",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c8",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "pathe",
+      "runId": "overnight-2026-12-23-final-pathe-c8",
+      "mutantsEvaluated": 80,
+      "survivedCount": 14,
+      "repairedCount": 0,
+      "mutationScoreBefore": 81.6,
+      "mutationScoreAfter": 81.6
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c8",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    },
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c9",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c9",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c9",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "pathe",
+      "runId": "overnight-2026-12-23-final-pathe-c9",
+      "mutantsEvaluated": 80,
+      "survivedCount": 14,
+      "repairedCount": 0,
+      "mutationScoreBefore": 81.6,
+      "mutationScoreAfter": 81.6
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c9",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    },
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c10",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c10",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c10",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c10",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    },
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c11",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c11",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c11",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "pathe",
+      "runId": "overnight-2026-12-23-final-pathe-c11",
+      "mutantsEvaluated": 80,
+      "survivedCount": 14,
+      "repairedCount": 0,
+      "mutationScoreBefore": 81.6,
+      "mutationScoreAfter": 81.6
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c11",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    },
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c12",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c12",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c12",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "pathe",
+      "runId": "overnight-2026-12-23-final-pathe-c12",
+      "mutantsEvaluated": 80,
+      "survivedCount": 14,
+      "repairedCount": 0,
+      "mutationScoreBefore": 81.6,
+      "mutationScoreAfter": 81.6
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c12",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    },
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c13",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c13",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c13",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "pathe",
+      "runId": "overnight-2026-12-23-final-pathe-c13",
+      "mutantsEvaluated": 80,
+      "survivedCount": 14,
+      "repairedCount": 0,
+      "mutationScoreBefore": 81.6,
+      "mutationScoreAfter": 81.6
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c13",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    },
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c14",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c14",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c14",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "pathe",
+      "runId": "overnight-2026-12-23-final-pathe-c14",
+      "mutantsEvaluated": 80,
+      "survivedCount": 14,
+      "repairedCount": 0,
+      "mutationScoreBefore": 81.6,
+      "mutationScoreAfter": 81.6
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c14",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    },
+    {
+      "repoName": "defu",
+      "runId": "overnight-2026-12-23-final-defu-c15",
+      "mutantsEvaluated": 43,
+      "survivedCount": 4,
+      "repairedCount": 0,
+      "mutationScoreBefore": 90.7,
+      "mutationScoreAfter": 90.7
+    },
+    {
+      "repoName": "destr",
+      "runId": "overnight-2026-12-23-final-destr-c15",
+      "mutantsEvaluated": 26,
+      "survivedCount": 3,
+      "repairedCount": 0,
+      "mutationScoreBefore": 88.5,
+      "mutationScoreAfter": 88.5
+    },
+    {
+      "repoName": "scule",
+      "runId": "overnight-2026-12-23-final-scule-c15",
+      "mutantsEvaluated": 33,
+      "survivedCount": 1,
+      "repairedCount": 0,
+      "mutationScoreBefore": 97,
+      "mutationScoreAfter": 97
+    },
+    {
+      "repoName": "pathe",
+      "runId": "overnight-2026-12-23-final-pathe-c15",
+      "mutantsEvaluated": 80,
+      "survivedCount": 14,
+      "repairedCount": 0,
+      "mutationScoreBefore": 81.6,
+      "mutationScoreAfter": 81.6
+    },
+    {
+      "repoName": "ufo",
+      "runId": "overnight-2026-12-23-final-ufo-c15",
+      "mutantsEvaluated": 120,
+      "survivedCount": 24,
+      "repairedCount": 0,
+      "mutationScoreBefore": 80,
+      "mutationScoreAfter": 80
+    }
+  ],
+  "errors": [
+    "pathe (cycle 2): Baseline test suite failed (exit 1); refusing to run mutants against a broken baseline.\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 1 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m test/glob.spec.ts\u001b[2m > \u001b[22mZeptomatch\u001b[2m > \u001b[22mfuzz_tests\n\u001b[31m\u001b[1mError\u001b[22m: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\u001b[39m\n\u001b[36m \u001b[2m❯\u001b[22m register test/glob.spec.ts:\u001b[2m54:7\u001b[22m\u001b[39m\n    \u001b[9",
+    "pathe (cycle 10): Baseline test suite failed (exit 1); refusing to run mutants against a broken baseline.\n\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 1 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m test/glob.spec.ts\u001b[2m > \u001b[22mZeptomatch\u001b[2m > \u001b[22mfuzz_tests\n\u001b[31m\u001b[1mError\u001b[22m: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\u001b[39m\n\u001b[36m \u001b[2m❯\u001b[22m register test/glob.spec.ts:\u001b[2m54:7\u001b[22m\u001b[39m\n    \u001b[9"
+  ]
+}
