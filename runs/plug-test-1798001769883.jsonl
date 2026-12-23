@@ -1,0 +1,18 @@
+{"ts":"2026-12-23T04:56:10.047Z","runId":"plug-test-1798001769883","step":"workflow","status":"started","detail":"Starting Glassjaw Omega workflow on defu@82632b6 (max 6 mutants)."}
+{"ts":"2026-12-23T04:56:14.031Z","runId":"plug-test-1798001769883","step":"baseline","status":"completed","detail":"Unmutated baseline test suite passed in 3832ms.","durationMs":3832}
+{"ts":"2026-12-23T04:56:14.184Z","runId":"plug-test-1798001769883","step":"cartographer","status":"completed","detail":"Scanned 5 files: 6 ranked mutants, 0 unproductive filtered."}
+{"ts":"2026-12-23T04:56:17.656Z","runId":"plug-test-1798001769883","step":"saboteur","status":"completed","mutantId":"M-0b572e38","detail":"killed: src/_utils.ts:4 (|| -> &&)","durationMs":3411}
+{"ts":"2026-12-23T04:56:21.863Z","runId":"plug-test-1798001769883","step":"saboteur","status":"completed","mutantId":"M-7f55cb3c","detail":"killed: src/_utils.ts:4 (=== -> !==)","durationMs":4178}
+{"ts":"2026-12-23T04:56:28.431Z","runId":"plug-test-1798001769883","step":"saboteur","status":"completed","mutantId":"M-8f8a1554","detail":"killed: src/_utils.ts:4 (!== -> ===)","durationMs":6532}
+{"ts":"2026-12-23T04:56:28.433Z","runId":"plug-test-1798001769883","step":"saboteur","status":"stopped","detail":"Clean stop requested after 3/6 mutants."}
+{"ts":"2026-12-23T04:56:28.764Z","runId":"plug-test-1798001769883","step":"workflow","status":"completed","detail":"Finished Omega run workflow_run_10274468-8e7f-4fcb-8828-4d49ded28cb6: 3 killed, 0 survived (0 repaired), score 100% -> 100%, reused 0 cached.","durationMs":18882,"costUsd":0}
+{"ts":"2026-12-23T04:56:29.028Z","runId":"plug-test-1798001769883","step":"workflow","status":"resumed_from","detail":"Resuming run plug-test-1798001769883 with 3 cached mutant results."}
+{"ts":"2026-12-23T04:56:34.199Z","runId":"plug-test-1798001769883","step":"baseline","status":"completed","detail":"Unmutated baseline test suite passed in 5103ms.","durationMs":5103}
+{"ts":"2026-12-23T04:56:34.321Z","runId":"plug-test-1798001769883","step":"cartographer","status":"completed","detail":"Scanned 5 files: 6 ranked mutants, 0 unproductive filtered."}
+{"ts":"2026-12-23T04:56:34.374Z","runId":"plug-test-1798001769883","step":"saboteur","status":"checkpoint","mutantId":"M-0b572e38","detail":"Reused cached killed for src/_utils.ts:4 (|| -> &&)."}
+{"ts":"2026-12-23T04:56:34.385Z","runId":"plug-test-1798001769883","step":"saboteur","status":"checkpoint","mutantId":"M-7f55cb3c","detail":"Reused cached killed for src/_utils.ts:4 (=== -> !==)."}
+{"ts":"2026-12-23T04:56:34.394Z","runId":"plug-test-1798001769883","step":"saboteur","status":"checkpoint","mutantId":"M-8f8a1554","detail":"Reused cached killed for src/_utils.ts:4 (!== -> ===)."}
+{"ts":"2026-12-23T04:56:41.396Z","runId":"plug-test-1798001769883","step":"saboteur","status":"completed","mutantId":"M-8fa98fcf","detail":"killed: src/_utils.ts:10 (&& -> ||)","durationMs":6963}
+{"ts":"2026-12-23T04:56:47.145Z","runId":"plug-test-1798001769883","step":"saboteur","status":"completed","mutantId":"M-3fa1ee24","detail":"killed: src/_utils.ts:10 (!== -> ===)","durationMs":5704}
+{"ts":"2026-12-23T04:56:53.451Z","runId":"plug-test-1798001769883","step":"saboteur","status":"completed","mutantId":"M-94eb87e3","detail":"killed: src/_utils.ts:11 (&& -> ||)","durationMs":6263}
+{"ts":"2026-12-23T04:56:53.805Z","runId":"plug-test-1798001769883","step":"workflow","status":"completed","detail":"Finished Omega run workflow_run_515a2681-b837-4f0c-a30c-55e4cd1ccfb2: 6 killed, 0 survived (0 repaired), score 100% -> 100%, reused 3 cached.","durationMs":25020,"costUsd":0}
