@@ -26,6 +26,7 @@ Local UI: `http://127.0.0.1:4042/` · Live: [`glassjaw-teal.vercel.app`](https:/
 - [The idea in 15 seconds](#the-idea-in-15-seconds)
 - [Screenshots](#screenshots)
 - [Morning Report (Blindspot Ledger)](#morning-report-blindspot-ledger)
+- [6.2-Hour Unattended Run Log](#62-hour-unattended-run-log)
 - [Proof it works](#proof-it-works)
 - [Live Web Research Confirmation](#live-web-research-confirmation)
 - [Real OSS experiment: 5 libraries, 302 mutants](#real-oss-experiment-5-libraries-302-mutants)
@@ -82,6 +83,21 @@ What the Morning Report gives you at 07:00 AM:
 | **Proven Blindspots & Repairs** | Every surviving mutant with file, line, operator flip (`\|\|` → `&&`), risk score, source context, and `REPAIRED` / `EQUIVALENT_SUSPECTED` verdict |
 | **What Went Wrong & Honest Notes** | Refused patches, quota failures, baseline timeouts, and equivalent skips reported verbatim — never hidden to look good |
 | **Human-Only Handover** | Zero auto-merged PRs; every verified test patch waits for human review after passing the exact full-SHA SonarQube gate |
+
+## 6.2-Hour Unattended Run Log
+
+Full raw JSONL log committed at [**`runs/overnight-2026-12-23-final.jsonl`**](https://github.com/toufiqfarhan0/night-s/blob/main/runs/overnight-2026-12-23-final.jsonl) (`92` lines, `371` total artifacts, `2.42 MB`, `SECRET_SCAN=CLEAN`) and browsable live on [**glassjaw-teal.vercel.app/runs**](https://glassjaw-teal.vercel.app/runs).
+
+![Glassjaw Run History showing Cycles 13–15 and final completed event after 22322.1 seconds](docs/images/run-log.png)
+
+| Check | Exact Verified Value |
+| --- | --- |
+| **Start timestamp** | `2026-12-22T21:24:27.807Z` (`02:54:27 AM IST`) |
+| **End timestamp** | `2026-12-23T03:36:29.893Z` (`09:06:29 AM IST`) |
+| **Total uninterrupted span** | **`6.201` consecutive hours (`06:12:02.086`, `22,322.1s`)** |
+| **Cycles & mutant checks** | **`15` cycles · `4,370` mutant checks · `662` surviving observations** across `defu`, `destr`, `scule`, `pathe`, `ufo` |
+| **Honest baseline refusals** | **`2`** (Cycles 2 & 10 `pathe` `fuzz_tests` 5000ms timeout — refused cleanly) |
+| **`stderr` output** | **`0` bytes** |
 
 ## Proof it works
 
