@@ -267,6 +267,14 @@ export default function LedgerWorkspace({ activeRoute, onNavigate }: WorkspacePr
             >
               Pitch
             </a>
+            <a
+              href="https://github.com/toufiqfarhan0/night-s"
+              className="nav-text-link"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub &#8599;
+            </a>
           </nav>
         </header>
 

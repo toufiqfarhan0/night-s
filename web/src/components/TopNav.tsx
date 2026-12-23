@@ -26,6 +26,22 @@ export default function TopNav({ activePath = "/", onNavigate }: TopNavProps) {
         </a>
         <nav className="header-actions" aria-label="Primary">
           <a
+            href="/runs"
+            className={`nav-text-link${activePath === "/runs" ? " is-active" : ""}`}
+            aria-current={activePath === "/runs" ? "page" : undefined}
+            onClick={(e) => handleClientNav(e, "/runs", onNavigate)}
+          >
+            Runs
+          </a>
+          <a
+            href="/methodology"
+            className={`nav-text-link${activePath === "/methodology" ? " is-active" : ""}`}
+            aria-current={activePath === "/methodology" ? "page" : undefined}
+            onClick={(e) => handleClientNav(e, "/methodology", onNavigate)}
+          >
+            Integrity
+          </a>
+          <a
             href="/docs"
             className={`nav-text-link${activePath === "/docs" ? " is-active" : ""}`}
             aria-current={activePath === "/docs" ? "page" : undefined}
@@ -40,6 +56,14 @@ export default function TopNav({ activePath = "/", onNavigate }: TopNavProps) {
             onClick={(e) => handleClientNav(e, "/pitch", onNavigate)}
           >
             Pitch
+          </a>
+          <a
+            href="https://github.com/toufiqfarhan0/night-s"
+            className="nav-text-link"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub &#8599;
           </a>
           <a
             href="/ledger"

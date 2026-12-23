@@ -102,6 +102,11 @@ const TERMINAL_PROOFS: readonly TerminalProof[] = [
       { tone: "dim", text: `{"ts":"2026-12-22T21:25:38.286Z","runId":"overnight-2026-12-23-final","step":"shift_target","status":"completed","detail":"Cycle 1 defu: 43 evaluated, 4 survived, 0 repaired (90.7% -> 90.7%).","durationMs":70470,"costUsd":0}` },
       { tone: "dim", text: `{"ts":"2026-12-23T03:15:25.830Z","runId":"overnight-2026-12-23-final","step":"shift_target","status":"completed","detail":"Cycle 15 ufo: 120 evaluated, 24 survived, 0 repaired (80% -> 80%).","durationMs":3520,"costUsd":0}` },
       { tone: "ok", text: `{"ts":"2026-12-23T03:36:29.893Z","runId":"overnight-2026-12-23-final","step":"shift","status":"completed","detail":"Overnight shift finished after 22322.1s (15 cycles, 4370 mutant checks, 662 survived, 0 repaired).","durationMs":22322104}` },
+      { tone: "prompt", text: `PS C:\\Users\\toufi\\Desktop\\night-s> Get-Content runs\\overnight-final-stdout.log -Tail 3` },
+      { tone: "dim", text: `[Shift] Starting cycle 15 (5 repositories)...` },
+      { tone: "ok", text: `Overnight shift overnight-2026-12-23-final complete: 15 cycles, 4370 evaluated, 662 survived.` },
+      { tone: "prompt", text: `PS C:\\Users\\toufi\\Desktop\\night-s> (Get-Item runs\\overnight-final-stderr.log).Length` },
+      { tone: "ok", text: `0` },
     ],
   },
 ];

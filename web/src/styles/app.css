@@ -1082,6 +1082,11 @@
     gap: 12px;
   }
 
+  .header-actions {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
   .site-nav {
     order: 3;
     width: 100%;

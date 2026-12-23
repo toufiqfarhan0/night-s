@@ -118,7 +118,7 @@ Clone https://github.com/toufiqfarhan0/night-s, run npm install && npm run build
 
 Actual Windows PowerShell transcripts captured while running Tirion `0.6.0.998`, live mutation + repair on `unjs/defu@82632b6`, and the detached 6.2-hour overnight shift across 5 real repositories.
 
-### 1. Detached 6.2-hour unattended shift launch
+### 1. Detached 6.2-hour unattended shift — launch & completed proof
 
 ```powershell
 PS C:\Users\toufi\Desktop\night-s> Start-Process node `
@@ -134,6 +134,12 @@ PS C:\Users\toufi\Desktop\night-s> Get-Content runs\overnight-2026-12-23-final.j
 ...
 {"ts":"2026-12-23T03:15:25.830Z","runId":"overnight-2026-12-23-final","step":"shift_target","status":"completed","detail":"Cycle 15 ufo: 120 evaluated, 24 survived, 0 repaired (80% -> 80%).","durationMs":3520,"costUsd":0}
 {"ts":"2026-12-23T03:36:29.893Z","runId":"overnight-2026-12-23-final","step":"shift","status":"completed","detail":"Overnight shift finished after 22322.1s (15 cycles, 4370 mutant checks, 662 survived, 0 repaired).","durationMs":22322104}
+PS C:\Users\toufi\Desktop\night-s> Get-Content runs\overnight-final-stdout.log -Tail 3
+[Shift] Starting cycle 15 (5 repositories)...
+
+Overnight shift overnight-2026-12-23-final complete: 15 cycles, 4370 evaluated, 662 survived.
+PS C:\Users\toufi\Desktop\night-s> (Get-Item runs\overnight-final-stderr.log).Length
+0
 ```
 
 ### 2. Tirion CLI `0.6.0.998` live authentication
