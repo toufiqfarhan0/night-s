@@ -13,7 +13,7 @@ Your test suite reports **95–100% line coverage** — then someone flips a sin
 
 **Glassjaw** puts mutation testing on the overnight shift. **Omega** (`@future-agi/omega-core`, `omega-memory`, `omega-sdk` `1.9.0`) coordinates a four-role crash-safe crew, **Tirion** (`0.6.0.998`) authors minimal test-only fixes in isolated worktrees, and **SonarQube Cloud** gates both Glassjaw's own `main` branch and every generated PR on its exact full commit SHA.
 
-Local UI: `http://127.0.0.1:4042/` · Docs: `/docs` · Blindspot Ledger & Repo Scanner: `/ledger` · Run History: `/runs` · Integrity Spec: `/methodology` · Pitch: `/pitch`
+Local UI: `http://127.0.0.1:4042/` · Live: [`glassjaw-teal.vercel.app`](https://glassjaw-teal.vercel.app) · Demo: [`youtu.be/gr_e6MGIynY`](https://youtu.be/gr_e6MGIynY) · Blog: [Dev.to](https://dev.to/toufiq_farhan/your-100-green-test-suite-just-passed-a-broken-security-guard-building-an-autonomous-overnight-4plb) · [X Post](https://x.com/velnoxvwwd/status/2135631653188067466?a=4RlE_Cg_8LkxLlnTx_U&s=20) · [LinkedIn Post](https://lnkd.in/p/gseAFXj4)
 
 <p align="center">
   <img src="web/public/logos/tirion.svg" alt="Tirion" width="18" height="18" /> <strong>Tirion</strong> &nbsp;&middot;&nbsp;
@@ -80,6 +80,7 @@ Every row below is backed by real, unedited artifacts committed in this reposito
 | Pull-the-plug crash recovery repeats zero work | `plug-test-1797965004300` on `unjs/defu`: `3` mutants persisted before mid-batch stop, `3` reused on restart, `3` freshly executed, **`resumed_from` marker logged**, **`0` repeated mutants**. Interrupted mutants also write an atomic backup file restored automatically on restart. |
 | Judge-runnable evaluation harness (`evals/`) | `npm run eval` passes both locally and inside Docker (`glassjaw:local`): caught planted boundary mutant `src/approve.js:2 >= → >`, **`0` false positives** on clean control `src/control.js`, generated real Omega SDK `trace.jsonl` and `eval.json` (`83.3%`). |
 | Verified hardened Docker image | `docker build -t glassjaw:local .` builds a non-root (`USER node`) image (`564MB` unpacked via `docker images`) with `read_only`, `cap_drop: [ALL]`, `no-new-privileges`, `127.0.0.1:4042:4042`, and `HEALTHCHECK`. |
+| Demo video & public write-up | **Demo:** [`youtu.be/gr_e6MGIynY`](https://youtu.be/gr_e6MGIynY) · **Dev.to:** [Full write-up](https://dev.to/toufiq_farhan/your-100-green-test-suite-just-passed-a-broken-security-guard-building-an-autonomous-overnight-4plb) · **Social:** [X thread](https://x.com/velnoxvwwd/status/2135631653188067466?a=4RlE_Cg_8LkxLlnTx_U&s=20) · [LinkedIn post](https://lnkd.in/p/gseAFXj4) |
 | Automated test suite | **12 test files, 37/37 tests passing**, **`83.22%` line coverage** (`92.81%` functions). |
 
 ## Live Web Research Confirmation
@@ -369,6 +370,7 @@ evals/
 - **[End-to-End Verification Audit](docs/AUDIT_E2E.md)** — Live rule-by-rule Night Shift compliance and honest gaps
 - **[2:55 Demo Video Script](docs/DEMO_SCRIPT.md)** — Timed shot list and spoken teleprompter script
 - **[Dev.to Engineering Write-Up](https://dev.to/toufiq_farhan/your-100-green-test-suite-just-passed-a-broken-security-guard-building-an-autonomous-overnight-4plb)** — Full technical deep dive covering the 5-repo OSS experiment, `unjs/defu` fix, `6.201h` shift, and honest bugs fixed
+- **[Demo Video](https://youtu.be/gr_e6MGIynY)** · **[X Thread](https://x.com/velnoxvwwd/status/2135631653188067466?a=4RlE_Cg_8LkxLlnTx_U&s=20)** · **[LinkedIn Post](https://lnkd.in/p/gseAFXj4)** — Public Night Shift launch links
 
 ## Honesty: limitations & what went wrong
 
