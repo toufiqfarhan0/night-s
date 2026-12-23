@@ -10,8 +10,8 @@ Honest, evidence-backed audit against every Night Shift hackathon rule, judging 
 | 2 | Built during Dec 17–23, 2026 window | PASS | Workspace started Dec 22, 2026 |
 | 3 | Built with **Tirion** & agents run on **Omega** | **PASS (LIVE PROOF)** | **Tirion CLI `0.6.0.998`** authenticated (`google` / `gemini-3-5-flash`) and **verified live in `defu-tirion-repair`**: authored real 1-line test-only security fix `M-4bcbfe93-attempt-1.diff` (`sess_50bacc120c593b63`, `$0.087552`), killing `unjs/defu`'s prototype-pollution guard **3/3 replicates** (`90.7% → 93.0%`). **Omega `1.9.0`** (`AgentWorkflowRunner`, `FileWorkflowRunStore`, `FileMemoryStore`, `withTraceSink`, `traced()`, `evaluate()`) orchestrated `workflow_run_23005d87-70d5-4d94-8007-c17d526280e0`. |
 | 4 | Public repo, OSS license, README, no secrets | PASS (local) | MIT `LICENSE`, `demo.studio`-style `README.md`, `.env.example`, hardened `.gitignore` (`.env`, `.env.*`, `!.env.example`). Zero commits/pushes made automatically. |
-| 5 | `main` passes unweakened SonarQube Cloud gate | **PASS (LIVE)** | [SonarQube Cloud `toufiqfarhan0_night-s`](https://sonarcloud.io/summary/new_code?id=toufiqfarhan0_night-s) quality gate is **`OK`** (`ignoredConditions: false`, default unweakened gate): **0 bugs, 0 vulnerabilities, 0 code smells, 0 security hotspots, 0 open issues**, **`new_coverage: 80.9%`** (threshold 80%), **`new_duplicated_lines_density: 0.0%`**. GitHub Actions CI run `51163083120` passed in `1m21s`. |
-| 6 | Unattended **6+ consecutive hours** run log | **PARTIAL (`~1h16m`) — NEEDS FULL 6.2H DETACHED RUN** | `overnight-2026-12-23` completed Cycles 1–4 across 5 real OSS TS repos (`2026-12-22T19:32:56Z` → `2026-12-22T20:48:42Z`, `~1h16m`; `302` mutants evaluated, **`45` surviving blindspots** in Cycle 1; Cycles 2–3 reused checkpoints in `3–9s/repo`; Cycle 4 `pathe` honestly refused a contended baseline timeout) before the agent background task was canceled at `20:50:42Z`. Run the detached OS terminal command below so it finishes uninterrupted. |
+| 5 | `main` passes unweakened SonarQube Cloud gate | **PASS (LIVE)** | [SonarQube Cloud `toufiqfarhan0_night-s`](https://sonarcloud.io/summary/new_code?id=toufiqfarhan0_night-s) quality gate is **`OK`** (`ignoredConditions: false`, default unweakened gate): **0 bugs, 0 vulnerabilities, 0 code smells, 0 security hotspots, 0 open issues**, **`new_coverage: 81.8%`** (threshold 80%), **`new_duplicated_lines_density: 0.0%`**, **`new_security_hotspots_reviewed: 100.0%`**. GitHub Actions CI run `51178703590` passed (`sonarqube-scan-action@v6`). |
+| 6 | Unattended **6+ consecutive hours** run log | **PASS (LIVE `6.201h`)** | **`overnight-2026-12-23-final`** ran uninterrupted from `2026-12-22T21:24:27.807Z` (`02:54 AM IST`) to `2026-12-23T03:36:29.893Z` (`09:06 AM IST`) = **`06:12:02` (`22,322.1s`)**, **`15` cycles**, **`4,370` mutant checks**, **`662` surviving observations**, **`0` bytes `stderr`**, `371` committed files (`2.42 MB`). Cycles 2 & 10 `pathe` baseline timeouts were honestly refused instead of mutating a broken baseline. |
 | 7 | Demo video `<= 3:00` + feedback form | ACTION REQUIRED | Timed `2:59` script in [`docs/DEMO_SCRIPT.md`](DEMO_SCRIPT.md) and 10-slide `/pitch` deck ready. **Remaining:** Record <=3:00 video and submit Tirion/Omega feedback form (include the real Vortex finding below!). |
 | 8 | No employer code/data/secrets | PASS | Uses only newly authored code, `evals/fixtures/boundary-auth`, and public OSS target `unjs/defu`. |
 | 9 | Zero faked logs / staged demos | PASS | Zero synthetic results or hardcoded scores. `repeatedMutants` is computed directly from `runs/<runId>.jsonl`. |
@@ -20,7 +20,7 @@ Honest, evidence-backed audit against every Night Shift hackathon rule, judging 
 
 | Check | Result |
 | --- | --- |
-| `npm run verify` | **PASS** — `tsc` clean, `eslint` clean, **36/36 tests passing**, **`82.37%` line coverage** (`92.16%` functions), `web:build` passing. |
+| `npm run verify` | **PASS** — `tsc` clean, `eslint` clean, **37/37 tests passing**, **`83.22%` line coverage** (`92.81%` functions), `web:build` passing. |
 | Docker (`glassjaw:local`) | **PASS** — Hardened non-root image (`564MB` unpacked via `docker images`, `USER node`, `read_only`, `cap_drop: [ALL]`, `no-new-privileges`, `127.0.0.1:4042:4042`, `HEALTHCHECK`). `evals/run-eval.mjs` passed cleanly inside container (`5` killed, `1` survived, `83.3%`). |
 | `npm run eval` (`evals/run-eval.mjs`) | **PASS** — Caught real blindspot `M-c2b12a60` (`src/approve.js:2 >= -> >`), `0` false positives on clean control `src/control.js`, generated real Omega SDK `trace.jsonl` and `eval.json` (`83.3%` score). |
 | Real OSS baseline (`unjs/defu@82632b6`) | **PASS** — `23/23` upstream Vitest tests passed in `666ms`. |
@@ -37,15 +37,9 @@ Honest, evidence-backed audit against every Night Shift hackathon rule, judging 
 
 ## 4. Exact Remaining Manual Steps Before Submission
 
-1. **Rotate pasted tokens after hackathon** (`SONAR_TOKEN` and `GITHUB_TOKEN` were pasted in chat — rotate both in SonarCloud and GitHub once done).
-2. **Sign in to a model provider in Tirion:** run `tirion auth login --setup`, then run `npm run run -- --repo C:\Users\toufi\Desktop\glassjaw-targets\defu --max-mutants 45` so Armorer creates a real Tirion-authored test patch.
-3. **Already pushed to GitHub & SonarCloud green:** `origin/main` passes CI and SonarQube Cloud quality gate `OK`.
-4. **Run the full detached 6.2h unattended shift in your own OS terminal:**
-   ```powershell
-   Start-Process -FilePath "node" -ArgumentList "dist/src/cli.js","shift","--config","evals/targets.json","--hours","6.2","--interval-min","25","--run-id","overnight-2026-12-23-final","--no-repair" -WorkingDirectory "c:\Users\toufi\Desktop\night-s" -RedirectStandardOutput "runs\overnight-stdout.log" -RedirectStandardError "runs\overnight-stderr.log" -WindowStyle Hidden
-   ```
-   Wait for completion (~6h12m), confirm first/last timestamps span `>= 6h`, and commit `runs/overnight-2026-12-23-final*`.
-5. **Record the `2:50 – 2:55` demo video** ([`docs/DEMO_SCRIPT.md`](DEMO_SCRIPT.md)), star `github.com/future-agi/omega` (optional draw), and submit the form + feedback (include the `toufiqfarhan0` Vortex org finding).
+1. **Rotate pasted tokens after hackathon** (`SONAR_TOKEN` and `GITHUB_TOKEN` were pasted in chat — rotate both in SonarCloud, GitHub, and Vercel once done).
+2. **Completed:** Live Tirion `0.6.0.998` repair (`defu-tirion-repair`: `M-4bcbfe93`, `90.7% → 93.0%`, `$0.087552`, `3/3`), SonarQube Cloud `OK` (`81.8%` new coverage, `0` issues), **6.201-hour unattended shift** (`overnight-2026-12-23-final`), and Vercel production deployment (`https://glassjaw-teal.vercel.app`).
+3. **Record the `2:50 – 2:58` demo video** (Variant A in [`docs/DEMO_SCRIPT.md`](DEMO_SCRIPT.md) using [`docs/DEMO_STORYBOARD_AND_EXAMPLES.md`](DEMO_STORYBOARD_AND_EXAMPLES.md)), star `github.com/future-agi/omega` (optional draw), and submit the form + feedback (include the `toufiqfarhan0` Vortex org finding and Gemini quota observation).
 
 ## 5. Verified Primary Research Citations
 

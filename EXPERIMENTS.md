@@ -55,7 +55,19 @@ We pointed Glassjaw at five popular, green-CI open-source TypeScript packages fr
 | Cycle 3 | `3.35s` | `2.89s` | `6.83s` | `9.04s` | `4.08s` | Reused all keyed checkpoints (`0` repeated mutants) |
 | Cycle 4 | `4.31s` | `3.99s` | `9.85s` | **refused** | `9.57s` | `pathe` `fuzz_tests` timed out at `5000ms` under CPU contention; Glassjaw honestly refused to run mutants against a broken baseline |
 
-*Honest note:* `overnight-2026-12-23` ran from `2026-12-22T19:32:56Z` to `2026-12-22T20:48:42Z` (`~1h16m`) before the agent background process was canceled. Full uninterrupted `6.2h` instructions are documented in [`RUN.md`](RUN.md#5-run-the-unattended-62-hour-overnight-shift).
+*Honest note:* `overnight-2026-12-23` ran from `2026-12-22T19:32:56Z` to `2026-12-22T20:48:42Z` (`~1h16m`) before the agent background process was canceled. We then executed a full uninterrupted **`6.201`-hour** detached shift (`overnight-2026-12-23-final`), recorded directly below.
+
+### Full Uninterrupted 6.2-Hour Shift (`overnight-2026-12-23-final`)
+
+| Metric | Verified Result |
+| --- | --- |
+| Start Timestamp | `2026-12-22T21:24:27.807Z` (`02:54:27 AM IST`) |
+| End Timestamp | `2026-12-23T03:36:29.893Z` (`09:06:29 AM IST`) |
+| Elapsed Window | **`6.201` consecutive hours (`06:12:02.086`, `22,322.1s`)** |
+| Cycles / Mutant Checks / Surviving Obs. | **`15` cycles · `4,370` checks · `662` surviving observations** |
+| Honest Failed Steps (`pathe` baseline timeout) | **`2`** — Cycle 2 (`21:50:03Z`) & Cycle 10 (`01:10:21Z`) refused cleanly |
+| `stderr` Bytes / Artifacts | **`0` bytes** · `371` files (`2.42 MB`, `SECRET_SCAN=CLEAN`) |
+| Master Log | [`runs/overnight-2026-12-23-final.jsonl`](runs/overnight-2026-12-23-final.jsonl) |
 
 ---
 
